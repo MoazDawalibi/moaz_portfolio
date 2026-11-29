@@ -1,4 +1,4 @@
-# Phase 1 architecture
+# Prototype architecture — Phase 1 / 1.1
 
 29 November 2026. Implementation decisions for the authorized local prototype; Phase 2 and production remain gated.
 
@@ -20,14 +20,18 @@ Future `apps/api`, `apps/admin` and `packages/shared` retain the discovery plan'
 
 ## Local-only assets and operation
 
-The portrait is a faithful resized WebP derivative of the owner-authorized BASMA founder PNG. Source pixels and natural facial features remain unchanged. Local use only; no publication clearance. Fonts are self-hosted through Fontsource packages with licenses retained. Preview binds loopback and emits noindex metadata. No Git repository exists at the canonical root as of initial inspection; no history or legacy source is changed.
+The portrait is a faithful resized WebP derivative of the owner-authorized BASMA founder PNG. Source pixels and natural facial features remain unchanged. Local use only; no publication clearance. Fonts are self-hosted through Fontsource packages with licenses retained. Preview binds loopback and emits noindex metadata. Git checkpoint 41aa04acbe744233b48cf51d5420e46163cd4a53 was created at the owner request before Phase 1.1 changes. The Phase 1 build is separately retained with verified hashes in evidence/phase-1-build-before-1-1. Legacy source and original portrait remain unchanged.
 
 ## Renderer lifecycle
 
-`ParticleStage` observes reduced-motion and viewport media queries. Reduced motion never imports Three.js. Entering or leaving the mobile breakpoint disposes the old engine before creating the appropriate particle budget. The engine uses an aspect-aware perspective camera, deterministic start/destination buffers and one shader-driven points draw call. Native scroll changes a damped uniform; it does not re-render React per frame. Fine-pointer input only changes small rotation targets. DPR caps and sustained-frame degradation bound GPU work. Intersection/visibility events stop animation scheduling; pause and unmount release GPU resources and listeners. Constructor failure, import failure and context loss keep the server-rendered SVG fallback visible. Reference: https://threejs.org/docs/pages/WebGLRenderer.
+`ParticleStage` observes reduced-motion and viewport media queries. Reduced motion never imports Three.js. Entering or leaving the mobile breakpoint disposes the old engine before creating the appropriate particle budget. The engine uses an aspect-aware perspective camera, deterministic start/destination buffers and two shader-driven draw calls: points plus longitudinal ribbon filaments. Both use matching source/destination buffers. The Phase 1.1 destination is connected architectural terraces with internal routes, replacing the simple paths. Native scroll changes a damped uniform; it does not re-render React per frame. Fine-pointer input only changes small rotation targets. DPR caps and sustained-frame degradation bound GPU work. Adaptive rendering hides filaments and draws 55% of the points; low-discrepancy ordering retains the complete shape in that prefix. Intersection/visibility events stop animation scheduling; pause and unmount release GPU resources and listeners. Constructor failure, import failure and context loss keep the server-rendered SVG fallback visible. Reference: https://threejs.org/docs/pages/WebGLRenderer.
 
 ## Verification and dependency selection
 
 Versions are exact in the manifests and npm lockfile: React/React DOM 19.3.1, React Router and its server/build packages 8.5.3, Vite 8.4.0, TypeScript 7.0.2, Three.js 0.187.0. These were resolved from the registry during implementation and checked against installed types. In this installed React Router version, route metadata receives `loaderData`; earlier `data` examples do not apply. Runtime imports from Three.js remain in a separate dynamic chunk. The framework server uses Express only to serve the SSR build and public files on loopback; it implements no business API.
 
-Tests cover typed source, pure geometry invariants, real Chromium navigation/fallbacks, ten responsive layouts and automated accessibility. Actual screenshots and lab measurements are linked in PHASE_1_REPORT.md. This is a prototype, not a completed security, accessibility or cross-device certification.
+Tests cover typed source, pure geometry invariants, real Chromium navigation/fallbacks, ten responsive layouts and automated accessibility. Baseline evidence is in PHASE_1_REPORT.md; refined screenshots, comparison and lab measurements are in PHASE_1_1_REPORT.md. This is a prototype, not a completed security, accessibility or cross-device certification.
+
+## Phase 1.1 refinement boundary
+
+SSR, routing, localization, package versions, fixture boundaries and server behavior are unchanged. Portrait removal is an editable SVG silhouette plus CSS transparency applied to the existing WebP; original RGB is retained. The extraction script is source-specific, not a general background-removal service. Three HTML/canvas studies live under public/studies for local review. Scene implementation remains isolated from React content, with no additional runtime dependency. See DESIGN_SYSTEM.md and assets/PORTRAIT_PHASE_1_1.md.

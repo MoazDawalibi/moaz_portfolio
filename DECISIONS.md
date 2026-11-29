@@ -1,5 +1,7 @@
 # Project decisions
 
+**Current approval: Phase 1.1 Direction B is owner-approved as the design foundation (29 November 2026). Phase 2 must not start in this conversation.**
+
 **Baseline recorded 29 November 2026.** The owner’s [original brief](MASTER_PROMPT.md) contains the complete requirements. This register distinguishes binding directions from choices still open for review.
 
 ## Owner-set decisions
@@ -20,7 +22,7 @@
 
 | Proposal or open item | Decision point |
 | --- | --- |
-| Phase 1 visual implementation: portrait-led layout, Geist / IBM Plex Sans Arabic and shared-stem MD particle transition | Implemented under the approved direction; final visual approval remains pending. Founder portrait has provisional local permission only. Public rights/provenance remain open. |
+| Current portrait and public-use rights | Direction B is approved; the portrait remains replaceable and authorized for local use only until final approval. Public rights are still open. |
 | Same-origin API deployment, storage adapter, cache policy and production infrastructure | Deferred to the relevant phase. React Router SSR and exact prototype package versions were selected during Phase 1 technical design below. |
 | Platform, Study Mate and BASMA Website as the initial featured cases | Confirm personal contributions, permission and cleared media before publication. |
 | Current résumé facts, contact destinations, hosting/domain and private-file retention | Resolve before publishing or provisioning the affected service. |
@@ -143,3 +145,38 @@ Approval state: **awaiting owner visual approval**. Phase 2 and production deplo
 Final evidence checkpoint: the final production build passed all 17 browser checks and ten layout/axe combinations. Isolated three-run mobile medians were LCP 1.608 s (EN) / 1.432 s (AR), CLS 0 / 0.00621 under the report's recorded conditions. These observations introduce no new scope or approval; physical-device, Lighthouse and field measurements remain future work.
 
 
+
+## 29 November 2026 — Phase 1.1 refinement and renewed review gate
+
+Source: owner's attached Phase 1.1 request. Phase 1's visual direction is explicitly **not approved**. Creative refinement only was authorized; its SSR architecture, localization, accessibility, tests, lifecycle and working behavior were to be preserved. This entry supersedes earlier wording that Phase 1 was simply awaiting initial review. Phase 2 and deployment remain unauthorized.
+
+| Decision | Source / rationale / affected paths |
+| --- | --- |
+| Create a Git checkpoint before major changes | Explicit owner instruction. Commit 41aa04acbe744233b48cf51d5420e46163cd4a53 retains Phase 1 source/docs. No prior repository existed. One-command author identity only; no global Git configuration change. |
+| Select B — Human × Technology after three rendered studies | Implementation judgment within the authorized scope, not owner approval. It balances originality, legibility, technical feasibility, performance and professional credibility better than the familiar composition of A or the competing environment of C. `public/studies`, PHASE_1_1_REPORT.md. |
+| Preserve photo RGB and remove the studio plane with a source-specific SVG silhouette | The generated extraction changed detail and was rejected. Original resized RGB, vector masking and CSS fade preserve identity/proportions. `public/media/portrait-silhouette-v2.svg`, `scripts/create-portrait-mask.mjs`, `assets/PORTRAIT_PHASE_1_1.md`. Local-only rights unchanged. |
+| Replace the smaller particle mark and paths with MD ribbon → connected architecture | Stronger volume and a meaningful transition were explicit owner goals. Two draw calls add filaments without increasing the 6,000 / 2,000 particle budgets. Adaptive mode uses one draw and retains the entire identity through distributed point ordering. `app/scene`. Supersedes Phase 1's one-draw/simple-path visual choice. |
+| Keep static composition and motion controls independent from the engine | A discrete section observer handles paused/reduced/unavailable modes; fallback art stays clear of About text. Reusable React and engine boundaries remain intact. `ParticleStage.tsx`, `global.css`. |
+| Preserve framework, packages, route contracts and content boundaries | No technical need to discard working infrastructure. No runtime dependencies added. Public/CMS/API expansion remains deferred. ARCHITECTURE.md. |
+
+Phase 1.1 delivered the refined prototype, three studies, EN/AR screenshots at five widths, actual motion recording, source-preservation verification and performance comparison. Strict TypeScript/build, five geometry tests and all 17 browser behavior checks passed; ten layouts returned zero overflow/axe violations. Final isolated LCP medians: EN 1.280 s, AR 1.348 s under the report's conditions. Tests and measurements do not constitute visual approval or physical-device certification.
+
+All original discovery reports, original portrait and Phase 1 evidence remain preserved. The permanent no-vibe-coded requirement above remains unchanged. The refined design, including Direction B, is **awaiting owner visual approval**. Next action: owner review or requested refinement. Record explicit approval and Phase 2 scope separately before proceeding; production deployment needs its own authorization.
+
+## 29 November 2026 — Owner visual approval and Phase 1.1 closure
+
+Source: owner message in this conversation: “Phase 1.1 — Direction B (Human × Technology) is visually approved as the design foundation.” The owner also instructed: “Do not begin Phase 2 in this conversation.”
+
+This is explicit visual approval of the current creative direction, typography, MD particle sculpture, architectural scroll transformation and visual identity. Preserve that foundation. It supersedes earlier pending-review entries for Phase 1.1; those entries and PHASE_1_1_REPORT.md remain historical records. No new visual approval of the same foundation is required. This closure authorizes documentation, a clean local Git checkpoint and technical handoff, not Phase 2 implementation in this chat or production deployment.
+
+### Owner-requested Phase 2 refinements
+
+1. Improve visual separation between the surname and the MD sculpture while preserving the editorial composition.
+2. Slightly improve particle depth and purple lighting without excessive glow.
+3. Increase the visual prominence of the professional description.
+4. Give the Founder of BASMA & BASMA Academy statement greater importance, preserving the distinction between the two organizations.
+5. Preserve the current portrait as a replaceable asset with local-only permission until final approval; design approval does not grant public portrait rights.
+
+These items are pending and were not implemented during closure. The remaining homepage sections must maintain the same editorial, cinematic and custom-designed language. Generic card grids, repetitive layouts, AI-generated aesthetics and conventional portfolio section templates are explicitly prohibited. The permanent quality requirement above, authored bilingual content, six-section order and technical constraints remain binding.
+
+Approval checkpoint: `phase-1.1-approved`, containing approved prototype source, assets, tests and closure records. Generated evidence/build snapshots and the supplied reference video remain locally retained outside Git; no originals were removed. The previous Phase 1 checkpoint `41aa04acbe744233b48cf51d5420e46163cd4a53` remains intact. Existing validation is unchanged: typecheck/build, five geometry tests, 17 browser checks and ten layout combinations passed during Phase 1.1; see PHASE_1_1_REPORT.md for conditions and limitations. Next: resume in a subsequent conversation from HANDOFF.md and the owner’s Phase 2 instruction.

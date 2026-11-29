@@ -11,3 +11,6 @@ apps/web/build/
 **/User Data/
 **/*browser-profile*/
 **/*qa-profile*/
+# Retained local review/build evidence and supplied reference media. Never delete as cleanup.
+/evidence/
+/assets/ScreenRecording_11-16-2026 18-22-52_1.mp4

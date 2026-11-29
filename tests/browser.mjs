@@ -2,7 +2,7 @@ import { chromium, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const base = 'http://127.0.0.1:5173';
+const base = process.env.TEST_BASE_URL ?? 'http://127.0.0.1:5173';
 const run = new Date().toISOString().replace(/[:.]/g, '-');
 const directory = `evidence/review-${run}`;
 await mkdir(directory, { recursive: true });
@@ -32,7 +32,7 @@ try {
         await page.waitForTimeout(1500);
         await page.screenshot({ path: `${directory}/${locale}-${width}-paths.png` });
         const progress = Number(await page.locator('[data-scene-status]').getAttribute('data-progress'));
-        report.checks.push({ name: `${locale} ${width} scroll morph reaches connected paths`, result: progress > .95 ? 'pass' : 'fail', progress });
+        report.checks.push({ name: `${locale} ${width} scroll morph reaches connected architecture`, result: progress > .95 ? 'pass' : 'fail', progress });
       }
       await context.close();
     }
@@ -51,6 +51,7 @@ try {
   const page = await context.newPage();
   await verify('Keyboard skip link and mobile menu: Enter, Escape and returned focus', async () => {
     await page.goto(`${base}/en`);
+    await expect(page.locator('[data-scene-status]')).toHaveAttribute('data-scene-status', 'live');
     await page.keyboard.press('Tab'); await expect(page.locator('.skip-link')).toBeFocused();
     await page.keyboard.press('Enter'); await expect(page.locator('#main')).toBeFocused();
     await page.locator('.menu-toggle').focus(); await page.keyboard.press('Enter');
@@ -106,7 +107,7 @@ try {
   await verify('Viewport changes select the mobile particle budget and offscreen rendering pauses', async () => {
     await page.setViewportSize({ width: 1440, height: 1000 });
     await expect(page.locator('[data-scene-status]')).toHaveAttribute('data-particle-count', '6000');
-    await page.setViewportSize({ width: 390, height: 500 });
+    await page.setViewportSize({ width: 390, height: 180 });
     await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
     await expect(page.locator('[data-scene-status]')).toHaveAttribute('data-particle-count', '2000');
     await expect(page.locator('[data-scene-status]')).toHaveAttribute('data-rendering', 'paused');
@@ -136,6 +137,9 @@ try {
       await expect(p.locator('canvas')).toHaveCount(0); await expect(p.locator('.static-sculpture')).toBeVisible();
       expect(requested.filter(url => url.includes('engine.client'))).toHaveLength(0);
       await p.screenshot({ path: `${directory}/${locale}-reduced-390.png`, fullPage: true });
+      await p.locator('.scroll-cue').click();
+      await expect(p.locator('.scene-rail')).toHaveAttribute('data-about-active', 'true');
+      await p.screenshot({ path: `${directory}/${locale}-reduced-about-390.png` });
       await reduced.close();
     });
   }

@@ -1,20 +1,22 @@
 # Moaz Dawalibi — design foundation
 
-29 November 2026 · Phase 1 proposal, awaiting owner visual approval.
+29 November 2026 · Phase 1.1 Direction B — Human × Technology is visually approved by the owner as the design foundation. This supersedes the rejected Phase 1 composition, retained at Git checkpoint `41aa04a`.
 
-## Art direction: the person and the system
+## Art direction: Human × Technology
 
-The portrait is the human anchor. Large, close-set name typography gives it an editorial counterweight. The MD sculpture shares the photograph's space and clears the face, then reorganizes into connected application paths. Black space separates ideas; violet identifies an interaction or a piece of light. The personal identity is independent from BASMA's company identity.
+An offset, oversized name crosses a volumetric MD ribbon. The original portrait occupies a different depth plane, with its face clear of the typography and sculpture. The first name, surname, person and introduction form an asymmetrical editorial sequence. The sculpture reorganizes into connected architectural terraces as the reader reaches About. The personal identity remains independent of BASMA and BASMA Academy.
 
-The composition uses no card grid, decorative badges, stock illustration, fake console, gradient page background or rounded-container system. Its visual assets are the supplied portrait and original vector/procedural geometry. The permanent quality policy in AGENTS.md applies to future phases as well.
+Three distinct rendered studies are retained at `apps/web/public/studies/phase-1-1.html`: A surrounds the portrait with an identity sculpture; B offsets name and person around a swept structure; C centers the person in a receding spatial environment. B best balances distinctiveness, a clear professional introduction, mobile adaptation and modest GPU work. These are lightweight HTML/canvas concept studies, not three completed WebGL implementations. PHASE_1_1_REPORT.md records the comparison and actual screenshots.
 
-## Identity
+No card system, decorative badges, stock illustrations, fake console, gradient page background or post-processing bloom is used. The permanent quality requirement in AGENTS.md governs later work. The owner has approved this foundation. Preserve the creative direction, typography, MD particle sculpture, architectural scroll transformation and visual identity as the site expands.
 
-`assets/md-explorations.svg` retains three editable studies. Separate stems made the mark too wide; an angular D lost letter recognition. The selected shared-stem form gives M and D one structural edge. A diagonal valley identifies the M, while a rounded open counter distinguishes D. The mark is never mirrored in Arabic.
+## Identity and portrait
 
-Masters: `apps/web/public/identity/md-monogram.svg` and `md-monogram-dark.svg`. Favicon: `md-favicon.svg`. The viewBox is 96 × 64, the master stroke 8 units. Clear space is at least one stroke around the mark. The square favicon strengthens the stroke to 9 units. Use monochrome at 16–32 px; violet belongs in the scene, not in every logo. The original editable paths remain in the files, not converted into a bitmap.
+The editable shared-stem MD identity is retained. `assets/md-explorations.svg` contains the original vector studies; public masters are `apps/web/public/identity/md-monogram.svg`, `md-monogram-dark.svg` and `md-favicon.svg`. The 96 × 64 master uses an 8-unit stroke, with at least one stroke of clear space. Small marks remain monochrome. The mark and portrait are never reflected in Arabic.
 
-The scene samples the same shared-stem construction with an elliptical approximation for the D curve. It is a volumetric interpretation of the mark rather than an unrelated decorative object.
+The sculpture uses the same M diagonals and shared D stem, swept into a twisted elliptical ribbon. Particles and longitudinal filaments reveal its volume; pale highlights and deeper violet distinguish depth. It remains recognizable as an interpretation of MD without explanatory labels.
+
+Portrait RGB comes from the same aspect-preserving WebP derivatives as Phase 1. `portrait-silhouette-v2.svg` removes the white studio background with a source-specific editable vector mask. A CSS opacity fade resolves the lower crop; a one-pixel violet edge shadow connects it to the environment. No new face, facial retouching, body distortion or synthetic portrait RGB is displayed. The rejected generative extraction trial is evidence only. The portrait remains a replaceable asset with local-only permission until final approval. Visual direction approval does not grant public portrait rights. Keep source/provenance and display treatment separate so an approved replacement can be fitted without changing the identity; the source-specific silhouette must be reviewed or regenerated for any replacement. See `assets/PORTRAIT_PHASE_1_1.md`.
 
 ## Color
 
@@ -28,63 +30,77 @@ The scene samples the same shared-stem construction with an elliptical approxima
 | `--color-border` | `#24242C` | Nonessential dividers |
 | `--color-accent` | `#A855F7` | Identity accent reference |
 | `--color-electric` | `#7C3AED` | Deeper particle light reference |
-| `--color-highlight` | `#C084FC` | Main CTA, keyboard focus, selected type |
+| `--color-highlight` | `#C084FC` | Main CTA, focus and selected type |
 
-CTA text is dark `#140820` on highlight violet; do not put small white text on the bright violet button. Border color is decorative, not the sole way to identify a control. Text links retain an underline. Hover adds a brighter border or text, never a glow around every element. Particle highlights vary from deep violet to pale lilac to reveal depth without post-processing bloom.
+The CTA uses dark `#140820` text on violet. Small white text must not be placed on the bright violet button. Text links retain an underline. Particle color varies with depth; brighter filaments define the sculpture without painting the whole interface purple. Gradients are used only for portrait transparency, not page decoration.
 
 ## Typography
 
-English uses self-hosted Geist Variable; Arabic uses self-hosted IBM Plex Sans Arabic at 400, 500 and 600. Fontsource license files remain with the pinned packages. No font service request is needed at runtime. Arabic names use larger line height and less negative tracking, and supporting copy is slightly larger to preserve joins and counters.
+English uses self-hosted Geist Variable. Arabic uses self-hosted IBM Plex Sans Arabic at 400, 500 and 600. Package licenses remain retained. Text, navigation and headings arrive in server HTML.
 
 | Role | English | Arabic |
 | --- | --- | --- |
-| Hero name, desktop | Fluid 93–149 px, 450 weight, .99 line height | Fluid 99–152 px, 500 weight, 1.15 line height |
-| Hero name, mobile | Fluid 69–102 px, 1.01 line height | 20vw, 1.13 line height |
-| Section title | Fluid 45–74 px, 1.12 line height | Same hierarchy, 1.4 line height |
-| Body | 16 px, 1.8 line height | 17–18 px, 1.9 mobile line height |
-| Navigation / controls | 14–16 px | 16 px |
-| Secondary captions | 12–13 px | 12–14 px |
+| Hero name, large desktop | 12vw, capped at 192 px; 440 weight; .96 line height | 12vw, capped at 192 px; 500 weight; 1.15 line height |
+| Hero name, mobile | 18vw, bounded 70.4–99.2 px; .98 line height | 20vw; 1.13 line height |
+| Section title | 43.2–72 px; 450 weight; 1.14 line height | 500 weight; 1.4 desktop / 1.35 mobile line height |
+| Body | 16 px, 1.85 desktop / 1.7 mobile line height | 17 px, 1.8 mobile line height |
+| Controls | 13–16 px | 15–16 px |
 
-All sizes are implemented with rem or fluid viewport expressions. Headings are text in HTML, not images. One h1 per page, then h2 for the About study. Supporting copy avoids unverified years, metrics, credentials, availability and client outcomes.
+The surname is deliberately offset from the first name. Arabic has its own offset, line height, portrait placement and supporting type. Copy stays concise and avoids unverified dates, project outcomes, availability or credentials. BASMA and BASMA Academy retain distinct roles.
 
-## Spacing, grid and responsive composition
+## Composition and responsive behavior
 
-Base spacing is 4 px. The named scale is 4, 8, 12, 16, 24, 32, 48, 64 and 96 px. Gutter is fluid from 20 to 80 px; maximum composition width is 1600 px. Desktop reserves roughly 59% for the name and copy, 29% for the portrait, and an overlapping 54% scene rail. Text remains above decorative imagery, and the face is unobstructed.
+The 4 px base spacing scale, fluid 20–80 px gutter and 1600 px maximum width are retained. Desktop has four overlapping spatial zones: first name high at the reading edge; surname crossing the upper center; person below the first name; introduction and CTA opposite the person. The large sculpture occupies the center. It moves to the side opposite the About prose on scroll.
 
 | Breakpoint | Behavior |
 | --- | --- |
-| Above 1600 px | Capped composition and increased hero height |
-| 1100 px | Tighter gaps and smaller portrait/scene |
-| 850 px | Disclosure navigation replaces desktop links |
-| 600 px | Name and actions first, portrait below, separate vertical scene space |
+| Above 1600 px | Capped composition, taller hero |
+| 1100 px | Smaller portrait and tighter supporting-copy zone |
+| 850 px | Disclosure navigation and tablet composition |
+| 600 px | Independently composed name, lateral portrait crop and compact sculpture; full-width introduction below |
 
-Acceptance widths are 1440, 1280, 768, 390 and 360 px in each language. Mobile is a new vertical composition. The About text and connected paths have separate vertical areas. Native scrolling is preserved, with no wheel interception or pinned narrative delay. RTL uses logical properties to relocate text and portrait without reflecting the mark, portrait or particle coordinates.
+Mobile deliberately crops the chair at the lateral edge, not the face. The name sits above the figure and sculpture; the primary action remains prominent beneath concise copy. About has a dedicated architecture area below its text. The silhouette is clipped within the hero and the transformed static SVG within the scene, preventing decorative overflow without hiding document overflow globally.
 
-## Controls and interaction states
+Review widths: 1440, 1280, 768, 390 and 360 px, in both languages. Logical properties relocate reading edges; geometry is not mirrored. Native scrolling controls progression without wheel interception or narrative locks.
 
-Primary action: solid violet, square edge, minimum 50–52 px height. Secondary action: text with a persistent fine underline. Header action: fine outlined button, minimum 44 px. Language and mobile menu controls have minimum 44 px touch areas. Focus is a 2 px violet outline with 6 px separation. Hover is supplemental; every destination works by keyboard and touch. No disabled fake links are used.
+## Controls and accessibility
 
-The mobile menu is a disclosure, not a modal: normal tab order, `aria-expanded`, `aria-controls`, Escape dismissal with focus return, outside-pointer dismissal, and close on navigation. Without JavaScript the links become a wrapping visible navigation row. The skip link focuses the main landmark. The current prototype CTA routes explain scope and collect no data.
+The primary CTA is square and solid violet, at least 52 px high. Secondary actions are underlined. Header actions, language controls, the menu and motion toggle have at least 44 px touch height. Focus uses a 2 px violet outline with 6 px separation. Hover and pressed states are supplemental to keyboard and touch operation.
 
-## Motion system
+The mobile menu remains a disclosure: normal tab order, aria-expanded/controls, Escape with returned focus, outside-pointer dismissal and close on navigation. Without JavaScript, navigation is visible. The skip link targets the main landmark. Prototype CTA destinations explain scope and collect no data.
 
-| Token / parameter | Value | Purpose |
-| --- | --- | --- |
-| Fast | 160 ms | Link and control feedback |
-| Base | 280 ms | Surface/border changes |
-| Reveal reference | 700 ms | Reserved, no entrance delay applied to essential text |
-| Ease out | `cubic-bezier(.22,1,.36,1)` | Settle interaction changes |
-| Damping | `1 - exp(-5 × delta)` | Frame-rate-independent camera, rotation and morph smoothing |
-| Pointer | ≤.12 rad horizontal, ≤.06 rad vertical | Restrained spatial response on fine pointers |
-| Ambient | Slow .15–.42 rate sine variation | Depth without distracting rapid motion |
-| Morph | Smoothstep 0–1 | MD volume → three connected paths |
+The motion control is separated from body copy and relocates below the architecture during the mobile transition. A discrete section observer positions static artwork clear of the About text even when the engine is paused, reduced or unavailable. Reduced motion skips the engine, renders the server-delivered SVG and removes animated transitions. Pause releases GPU resources; resume creates one scene. Renderer failure and context loss retain the static artwork and all content.
 
-Desktop starts with 6,000 particles and DPR ≤1.5; mobile 2,000 and DPR ≤1.25. Sustained slow frames lower DPR to 1 and draw count to 55%. One points draw call, no textures, no post-processing chain. Hidden pages and offscreen scenes stop requesting animation frames. Unmount removes listeners, observers and canvas, disposes geometry/material/renderer and releases the WebGL context.
+Target WCAG 2.2 AA; automated results are not certification. Maintain readable contrast, semantic headings, meaningful portrait alt text and decorative aria-hidden artwork. Do not restrict browser scaling. Review zoom, Arabic and fallback layouts whenever composition changes.
 
-The visible motion toggle releases the animated scene and shows a static SVG. Reduced-motion preference skips the dynamic engine entirely. Context loss and renderer creation failure retain static artwork. The static mark arrives in server HTML, so content never waits for WebGL.
+## Motion and rendering
 
-## Accessibility and extension rules
+| Parameter | Value / behavior |
+| --- | --- |
+| Interface timing | 160 ms fast; 280 ms base; cubic-bezier(.22,1,.36,1) |
+| Essential text | Immediately present; no reveal delay |
+| Scene damping | `1 - exp(-5 × delta)` |
+| Pointer response | Fine pointers only, ±.10 rad horizontal / ±.035 rad vertical |
+| Ambient motion | Low-amplitude depth displacement and slow rotation |
+| Scroll | Smoothstep MD ribbon → three terraces with internal routes and shared vertical spine |
+| Camera | Small continuous pullback and tilt; spatial relocation clear of About text |
+| Desktop | 6,000 points; 18 filaments × 360 samples; DPR ≤1.5 |
+| Mobile | 2,000 points; 10 filaments × 200 samples; DPR ≤1.25 |
+| Draw calls | Two: points and line segments; one after quality reduction |
+| Adaptive mode | DPR 1, 55% of points, filaments disabled after sustained slow frames |
 
-Target WCAG 2.2 AA; automated checks are evidence, not certification. Maintain 4.5:1 normal-text contrast, visible focus, semantic navigation, meaningful portrait alt text and decorative `aria-hidden` canvases. Keep CSS reading order consistent with DOM reading order. Test Arabic, mobile menu, anchors and fallbacks after every composition change. Preserve text at browser zoom; do not lock viewport scaling. A WebGL failure must never remove the primary actions.
+The point sequence distributes every prefix across the complete form, so adaptation does not lose the D. Geometry is deterministic. No textures or post-processing chain are required by the scene. Visibility and intersection pause rendering; disposal removes listeners, observers, both geometries/materials and the renderer/context. The static SVG remains deliberately quieter than the animated volume.
 
-Future sections remain exactly: Hero; About & Expertise; Selected Work; Beyond Development; My Journey; Let's Work Together. Their different editorial structures are described in PROJECT_AUDIT.md. Phase 1 implements only Hero and the About motion study. This design system is ready for review, not finally approved for site-wide expansion.
+## Approval and Phase 2 continuation
+
+The six-section production homepage remains Hero, About & Expertise, Selected Work, Beyond Development, My Journey and Let's Work Together. The current implementation remains the approved hero and About transition study. Phase 2 must not begin in this conversation; continuation belongs to a subsequent conversation under its owner instruction. Production deployment needs separate authorization. All remaining sections must preserve the same editorial, cinematic and custom-designed visual language, with intentional variation in composition. Avoid generic card grids, repetitive layouts, AI-generated aesthetics and conventional portfolio section templates.
+
+### Pending refinements — Phase 2 only
+
+1. Improve visual separation between the surname and the MD sculpture while preserving the editorial composition.
+2. Slightly improve particle depth and purple lighting without excessive glow.
+3. Increase the visual prominence of the professional description.
+4. Give the Founder of BASMA & BASMA Academy statement greater importance, preserving the distinction between the two organizations.
+5. Preserve the current portrait as a replaceable asset with local-only permission until final approval; design approval does not grant public portrait rights.
+
+Treat these as focused refinements of the approved design, not a new creative direction. Review their combined effect at 1440, 1280, 768, 390 and 360 px in both languages, including reduced-motion/static states. Retain point/DPR budgets and measure any rendering changes. The founder statement should become more prominent within the editorial hierarchy without adding decorative badges or a generic marketing section. These requirements are recorded only; the current prototype is unchanged.

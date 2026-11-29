@@ -18,5 +18,5 @@ const video = page.video();
 await context.close();
 const path = await video.path();
 await browser.close();
-await writeFile(`${directory}/README.txt`, 'Actual browser recording: English 1440×900, production build, pointer response, native scroll morph to connected paths and return. Captured locally in headless Chrome; desktop hardware, not a physical phone.\n' + path);
+await writeFile(`${directory}/README.txt`, 'Actual browser recording: English 1440×900, production build, pointer response, native scroll morph to connected architectural terraces and return. Captured locally in headless Chrome; desktop hardware, not a physical phone.\n' + path);
 console.log(path);
