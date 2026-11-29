@@ -1,0 +1,13 @@
+node_modules/
+.react-router/
+apps/web/build/
+.env
+.env.*
+!.env.example
+*.log
+# Browser-owned state is permanently excluded from project discovery.
+**/browser-profiles/
+**/pr-c1-cdp/
+**/User Data/
+**/*browser-profile*/
+**/*qa-profile*/

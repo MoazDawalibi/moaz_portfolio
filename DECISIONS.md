@@ -1,0 +1,145 @@
+# Project decisions
+
+**Baseline recorded 29 November 2026.** The owner’s [original brief](MASTER_PROMPT.md) contains the complete requirements. This register distinguishes binding directions from choices still open for review.
+
+## Owner-set decisions
+
+| Subject | Decision in force | Source |
+| --- | --- | --- |
+| Scope and phase gates | Deliver discovery first. Begin Phase 1 after owner approval. Present the working prototype and actual desktop/mobile screenshots for review before expanding it across the site. Production deployment requires explicit authorization. | Brief §§21–26 and current handoff request |
+| Workspace and preservation | Use the independent canonical portfolio directory. Preserve the original portfolio, assets and all four existing Phase 0 reports. | Laptop instructions, brief §23 and current handoff request |
+| Identity and conversion | Present Moaz Dawalibi / معاذ دواليبي as full-stack developer, tech entrepreneur, founder and technology creator. Distinguish BASMA and BASMA Academy. Preserve Custom × Template terminology. The primary action is Start a Project. | Brief §§3–4, 19 |
+| Public design | Dark-only presentation with the supplied initial black/violet palette, an original editable SVG MD monogram and a recognizable real portrait when available. The brief permits a documented portrait slot with temporary abstract 3D. | Brief §§5–7 |
+| Structure and languages | Exactly six homepage sections in the specified order: Hero, About & Expertise, Selected Work, Beyond Development, My Journey, Let’s Work Together. Provide dedicated project library, case-study, résumé and inquiry routes. Support English/LTR and Arabic/RTL, including dashboard, metadata and validation. | Brief §§8–10, 15 |
+| Rendering and accessibility | Integrate interactive particles with the story. Include reduced motion, a static fallback and independently accessible content. Important public content and metadata must be discoverable in HTML through SSR, prerendering or an equivalent strategy. | Brief §§7, 16–18 |
+| Architecture and security requirements | The brief names a preferred React/Vite/TypeScript and Node/Express/Prisma stack. It specifies PostgreSQL, reviewed migrations, a private authenticated CMS, protected attachments, and durable, reference-numbered inquiries with optional email notification. Document the technical reason before adopting an alternative architecture. | Brief §§10–14, 18, 23 |
+| Content and acceptance | Seed verified information, clear media and client disclosures, hide empty optional fields and keep localized content editable. Validate real user journeys, visual layouts, security and measured performance. | Brief §§12, 17, 20–25 |
+| Chat coordination | Preserve the full original brief and the four discovery reports. Future chats read relevant documentation before implementation and update PROJECT_STATUS.md, DECISIONS.md and HANDOFF.md after each completed phase. The original documentation-only scope was superseded by the owner's Phase 1 request below. | Owner’s 29 November 2026 follow-up and Phase 1 request |
+
+## Proposals awaiting selection
+
+| Proposal or open item | Decision point |
+| --- | --- |
+| Phase 1 visual implementation: portrait-led layout, Geist / IBM Plex Sans Arabic and shared-stem MD particle transition | Implemented under the approved direction; final visual approval remains pending. Founder portrait has provisional local permission only. Public rights/provenance remain open. |
+| Same-origin API deployment, storage adapter, cache policy and production infrastructure | Deferred to the relevant phase. React Router SSR and exact prototype package versions were selected during Phase 1 technical design below. |
+| Platform, Study Mate and BASMA Website as the initial featured cases | Confirm personal contributions, permission and cleared media before publication. |
+| Current résumé facts, contact destinations, hosting/domain and private-file retention | Resolve before publishing or provisioning the affected service. |
+
+## Recording later decisions
+
+Append a dated entry with the phase, decision, source or approving owner message, rationale, affected files and any prior decision superseded. Identify routine engineering choices as such. Record explicit phase or deployment approval with its exact scope. At phase completion, add a dated review entry even when the decisions are unchanged.
+
+## 29 November 2026 — Phase 0 approval and Phase 1 authorization
+
+Source: owner's attached Phase 1 execution request. Phase 0 is officially approved. Phase 1 only is authorized, including provisional local use of the founder portrait. Public portrait rights remain pending. Dark mode, strategic purple accents, original MD identity, real Three.js particles, bilingual layouts and the six-section production structure remain binding. Phase 1 must stop for visual approval before Phase 2. No production deployment is authorized.
+
+The following permanent quality requirement applies to every current and future implementation phase:
+
+## 2. Permanent Quality Requirement — No Vibe-Coded Appearance
+
+This is a mandatory, project-wide requirement that applies to every current and future implementation phase.
+
+The final website must not look, feel, or behave like a generic AI-generated or vibe-coded product.
+
+The website represents an experienced software developer, technology entrepreneur, and founder of BASMA and BASMA Academy. The quality of the website itself is part of his professional credibility.
+
+Add this permanent requirement to AGENTS.md and DECISIONS.md without removing or overriding existing approved requirements.
+
+### Visual Design Standards
+
+The website must demonstrate:
+
+- Original art direction.
+- Intentional visual composition.
+- Strong editorial typography.
+- Custom visual identity.
+- Exceptional spacing and alignment.
+- Controlled use of asymmetry.
+- Purposeful negative space.
+- Sophisticated motion design.
+- Meaningful 3D interactions.
+- Consistent visual hierarchy.
+- Carefully crafted micro-interactions.
+
+Strictly avoid:
+
+- Generic AI-generated landing-page aesthetics.
+- Repetitive card grids.
+- Excessive Bento layouts.
+- Excessive rounded corners.
+- Generic gradient backgrounds.
+- Purple gradients applied to every component.
+- Excessive neon glows.
+- Decorative floating badges.
+- Random geometric shapes.
+- Unnecessary glassmorphism.
+- Generic stock illustrations.
+- Emoji-based professional interfaces.
+- Fake terminal windows.
+- Typewriter effects used as a substitute for creative design.
+- Repetitive section layouts.
+- Generic marketing copy.
+- Animations added solely for visual complexity.
+
+Do not mistake visual complexity for premium design.
+
+The result should feel deliberately designed by an experienced creative studio.
+
+### Engineering Standards
+
+The implementation must also avoid vibe-coded engineering practices.
+
+Enforce:
+
+- Clear architectural boundaries.
+- Strict TypeScript.
+- Reusable, focused components.
+- Consistent naming conventions.
+- Maintainable styling architecture.
+- Proper state management.
+- Clean dependency management.
+- Explicit error handling.
+- Accessible semantic HTML.
+- Predictable animation lifecycles.
+- Proper resource disposal.
+- Documented architectural decisions.
+- Relevant automated testing.
+
+Avoid:
+
+- Massive monolithic components.
+- Duplicated logic.
+- Unnecessary abstractions.
+- Arbitrary dependencies.
+- Excessive use of any.
+- Suppressed TypeScript errors.
+- Hardcoded values scattered throughout the application.
+- Dead code.
+- Unused components.
+- Fake functionality.
+- Temporary fixes presented as permanent solutions.
+- Overengineering simple requirements.
+
+Every important implementation decision must have a clear technical or design justification.
+
+## 29 November 2026 — Phase 1 implementation decisions and review checkpoint
+
+Source: routine design and engineering decisions within the owner's Phase 1 authorization, documented before and during implementation. These select an implementation for review; they do not constitute owner visual approval.
+
+| Decision | Rationale and affected paths |
+| --- | --- |
+| React Router framework-mode SSR with Vite and strict TypeScript | Implements the Phase 0 recommendation and delivers identity, navigation and localized metadata in initial HTML. `apps/web`, ARCHITECTURE.md. Exact dependency versions and lockfile retained. |
+| Typed authored locale fixtures and native CSS tokens | The two-language prototype needs no dynamic pluralization or external state store. This replaces proposed i18next/Sass for this phase while preserving a future published-content loader boundary. `app/content`, `app/styles`. |
+| Shared-stem MD, Geist / IBM Plex Sans Arabic, square controls and editorial portrait plane | Three vector studies supported the selected geometry. The portrait and sculpture share a composition without changing the face or copying company identity. `assets/md-explorations.svg`, public identity assets, DESIGN_SYSTEM.md. Awaiting owner visual approval. |
+| Direct dynamically imported Three.js with one points draw call | Keeps rendering independent from core HTML, avoids an extra scene abstraction or animation library, and permits explicit resource disposal. Geometry, shaders and engine lifecycle remain isolated in `app/scene`. |
+| Responsive point/DPR budgets, aspect-aware camera and native scrolling | Maintains the mark within tablet bounds, reduces mobile work, separates mobile prose from the path study, and avoids scroll hijacking. Automatic fallback and a visible pause control remain available. |
+| Honest `/preview/` destinations | Allows navigation and language testing without implying that project pages, journey or inquiry persistence are implemented. No data is collected. |
+| Provisional local portrait derivative | Owner specifically authorized the located founder image for local prototyping. Only aspect-preserving resize/WebP encoding and CSS cropping were used. Public use is still pending; provenance is in `assets/PORTRAIT_PROVENANCE.json`. |
+
+Phase 1 delivered a working local prototype, design/architecture documentation and actual browser evidence. Typecheck, build, geometry checks, 17 browser behavior checks and ten layout/axe combinations passed. Remaining limitations are in PHASE_1_REPORT.md. The original discovery reports are retained as the baseline; this entry supersedes their pending Phase 0 authorization and undecided prototype-stack text only.
+
+Approval state: **awaiting owner visual approval**. Phase 2 and production deployment remain unauthorized. The next action is owner review or requested Phase 1 refinement, followed by explicit recording of any approval in all three living records.
+
+Final evidence checkpoint: the final production build passed all 17 browser checks and ten layout/axe combinations. Isolated three-run mobile medians were LCP 1.608 s (EN) / 1.432 s (AR), CLS 0 / 0.00621 under the report's recorded conditions. These observations introduce no new scope or approval; physical-device, Lighthouse and field measurements remain future work.
+
+

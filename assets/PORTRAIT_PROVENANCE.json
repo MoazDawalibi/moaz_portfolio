@@ -1,0 +1,14 @@
+{
+  "source": "C:/Projects/Basma/Internal/Website/src/assets/images/moaz-founder.png",
+  "sha256": "34e813dfb3eef612975ac8d5de6029455c6248e530ed84cd6bf6682741295992",
+  "authorization": "Owner Phase 1 request, 29 November 2026. Provisional local prototype only. Public permission pending.",
+  "operations": "Aspect-preserving resize and WebP encoding. No face generation, retouching, background removal or relighting. Display crop is CSS only.",
+  "derivatives": [
+    "apps/web/public/media/moaz-480.webp",
+    "apps/web/public/media/moaz-800.webp"
+  ],
+  "alt": {
+    "en": "Moaz Dawalibi seated in a dark suit in a studio portrait.",
+    "ar": "معاذ دواليبي جالس ببدلة داكنة في صورة استوديو شخصية."
+  }
+}
