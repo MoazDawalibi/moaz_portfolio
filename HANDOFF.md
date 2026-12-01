@@ -4,7 +4,7 @@
 
 ## Resume here
 
-Canonical root: `C:\Projects\Personal\moaz_portfolio`. Read `AGENTS.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `MASTER_PROMPT.md`, `PHASE_3_REPORT.md`, `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `SECURITY_REPORT.md`, `TEST_REPORT.md`, `FRONTEND_DATA_CONTRACTS.md` and `ARCHITECTURE.md`. The four Phase 0 reports remain the discovery baseline. Phase 1.1 is `cad6da2` / tag `phase-1.1-approved`; Phase 2 implementation checkpoint is `aa95347` with handoff `83c4acb`; the Phase 3 checkpoint is recorded in Git history after this handoff. Preserve all ignored evidence/build snapshots. Nothing was pushed or deployed.
+Canonical root: `C:\Projects\Personal\moaz_portfolio`. Read `AGENTS.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `MASTER_PROMPT.md`, `PHASE_3_REPORT.md`, `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `SECURITY_REPORT.md`, `TEST_REPORT.md`, `FRONTEND_DATA_CONTRACTS.md` and `ARCHITECTURE.md`. The four Phase 0 reports remain the discovery baseline. Phase 1.1 is `cad6da2` / tag `phase-1.1-approved`; Phase 2 implementation checkpoint is `aa95347` with handoff `83c4acb`; Phase 3 implementation checkpoint is `aba066e` on `codex/phase-3`. Preserve all ignored evidence/build snapshots. Nothing was pushed or deployed.
 
 ## Implemented boundaries
 
