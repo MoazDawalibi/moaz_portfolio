@@ -2,6 +2,7 @@ import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 const run = new Date().toISOString().replace(/[:.]/g, '-');
 const directory = `evidence/performance-${run}`;
+const base = process.env.TEST_BASE_URL ?? 'http://127.0.0.1:5173';
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const report = { browser: browser.version(), build: 'production, loopback Express, no HTTP compression', conditions: '390×844, DPR 1, mobile/touch emulation, 4× CPU slowdown, 150 ms latency, 1.6 Mbps download / 750 Kbps upload, cold contexts with cache disabled', runs: [] };
@@ -22,7 +23,7 @@ try {
       await session.send('Network.setCacheDisabled', { cacheDisabled: true });
       await session.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1600000 / 8, uploadThroughput: 750000 / 8 });
       await session.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-      await page.goto(`http://127.0.0.1:5173/${locale}`, { waitUntil: 'networkidle' });
+await page.goto(`${base}/${locale}`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1500);
       await page.locator('.menu-toggle').click(); await page.locator('.menu-toggle').click();
       await page.waitForTimeout(500);

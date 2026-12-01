@@ -1,5 +1,7 @@
-import type { Copy } from "../content/prototype";
-export function AboutStudy({ copy }: { copy: Copy }) {
+import type { Copy, Locale } from "../content/prototype";
+import { ui } from '../content/public';
+export function AboutStudy({ copy, locale }: { copy: Copy; locale: Locale }) {
+  const labels = ui[locale];
   return (
     <section
       className="about-study"
@@ -18,6 +20,11 @@ export function AboutStudy({ copy }: { copy: Copy }) {
       </div>
       <div className="study-caption">
         <p>{copy.aboutFoot}</p>
+      </div>
+      <div className="about-expertise">
+        <p className="eyebrow">{labels.capabilities}</p>
+        <ul>{labels.capabilityItems.map(item => <li key={item}>{item}</li>)}</ul>
+        <p className="expertise-tech"><span>{labels.technology}</span> React · TypeScript · Express · PostgreSQL · Git</p>
       </div>
     </section>
   );

@@ -1,5 +1,15 @@
 # Moaz Dawalibi — design foundation
 
+## Phase 2 extension — 30 November 2026
+
+The approved Human × Technology hero remains the visual anchor. The five requested hero refinements were implemented within its existing composition: more surname/scene separation, slightly wider violet depth range, a larger professional description, a stronger founder line and an unchanged, replaceable local-only portrait source. See `PHASE_2_REPORT.md` for screenshots and verification.
+
+The other five sections use varied editorial structures: capability lines beneath the Hero-to-About architectural transformation; three differently proportioned project features with original conceptual drawings; two typographic initiative treatments that keep BASMA and BASMA Academy distinct; a compact ruled journey; and a large typographic closing with a restrained MD callback. The library uses repeated data rows for scanning, while featured work varies scale and order. Drawings do not imply cleared screenshots.
+
+Dedicated pages use the same type, square controls, thin rules and restrained purple accents. The résumé switches to a white, ink-conscious print layout. The inquiry uses a clear four-step progression with visible unavailable-submission state. No generic card grid, decorative badge, stock illustration or new visual dependency was introduced.
+
+Actual EN/AR screenshots at 1440, 1280, 768, 390 and 360 px are retained under `evidence/phase-2-review-2026-12-01T23-05-26-294Z`. The first visual QA pass found an oversized mobile About gap and a contrast issue in purely decorative closing lettering. The mobile résumé scale and print introduction contrast were also corrected during extended page review. Future public media must be approved and fitted to these compositions, with localized alt text and crop review.
+
 29 November 2026 · Phase 1.1 Direction B — Human × Technology is visually approved by the owner as the design foundation. This supersedes the rejected Phase 1 composition, retained at Git checkpoint `41aa04a`.
 
 ## Art direction: Human × Technology

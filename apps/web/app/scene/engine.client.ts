@@ -12,17 +12,17 @@ void main(){
  vec4 mv=modelViewMatrix*vec4(p,1.);
  gl_Position=projectionMatrix*mv;
  gl_PointSize=clamp((1.7+seed*1.8)*pixelRatio*(8./-mv.z),1.,5.);
- vDepth=clamp((p.z+1.5)/3.,0.,1.);
- vLight=.40+seed*.60;
+ vDepth=clamp((p.z+1.8)/3.6,0.,1.);
+ vLight=.37+seed*.63;
 }`;
 const pointFragment = `
 varying float vLight; varying float vDepth;
 void main(){float d=length(gl_PointCoord-.5);if(d>.5)discard;
-vec3 color=mix(vec3(.36,.08,.72),vec3(.87,.66,1.),vDepth*.6+vLight*.4);
-gl_FragColor=vec4(color,smoothstep(.5,.1,d)*vLight*.95);}`;
+vec3 color=mix(vec3(.27,.045,.56),vec3(.91,.72,1.),vDepth*.68+vLight*.32);
+gl_FragColor=vec4(color,smoothstep(.5,.1,d)*vLight*.96);}`;
 const lineFragment = `
 varying float vLight; varying float vDepth;
-void main(){vec3 c=mix(vec3(.32,.055,.65),vec3(.77,.43,1.),vDepth);gl_FragColor=vec4(c,.28+vDepth*.33);}`;
+void main(){vec3 c=mix(vec3(.26,.045,.58),vec3(.82,.50,1.),vDepth);gl_FragColor=vec4(c,.25+vDepth*.34);}`;
 
 export function createScene(
   host: HTMLElement,

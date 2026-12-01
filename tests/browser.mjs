@@ -59,28 +59,29 @@ try {
     await page.keyboard.press('Escape'); await expect(page.locator('.menu-toggle')).toBeFocused();
     await expect(page.locator('#main-navigation')).toBeHidden();
   });
-  await verify('Language switch preserves prototype destination and hash', async () => {
-    await page.goto(`${base}/en/preview/projects`);
+  await verify('Language switch preserves project destination and hash', async () => {
+    await page.goto(`${base}/en/projects/study-mate`);
     await page.getByRole('link', { name: 'العربية', exact: true }).click();
-    await expect(page).toHaveURL(`${base}/ar/preview/projects`); await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page).toHaveURL(`${base}/ar/projects/study-mate`); await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await page.goto(`${base}/en#about`);
     await page.getByRole('link', { name: 'العربية', exact: true }).click();
     await expect(page).toHaveURL(`${base}/ar#about`);
   });
-  await verify('Hero CTAs show honest prototype scope and no collection form', async () => {
+  await verify('Hero CTAs reach real public frontend routes without implying submission', async () => {
     for (const [locale, start, work] of [['en', 'Start a Project', 'Explore My Work'], ['ar', 'لنبدأ مشروعك', 'استكشف أعمالي']]) {
       await page.goto(`${base}/${locale}`);
       await page.locator('.hero-actions').getByRole('link', { name: start, exact: true }).click();
-      await expect(page).toHaveURL(`${base}/${locale}/preview/start-a-project`);
-      await expect(page.locator('form')).toHaveCount(0);
+      await expect(page).toHaveURL(`${base}/${locale}/start-a-project`);
+      await expect(page.locator('form')).toHaveCount(1);
+      await expect(page.locator('.inquiry-page')).toContainText(locale === 'ar' ? 'الإرسال غير متاح' : 'Submission is unavailable');
       await page.goto(`${base}/${locale}`);
       await page.getByRole('link', { name: work, exact: true }).click();
-      await expect(page).toHaveURL(`${base}/${locale}/preview/projects`);
+      await expect(page).toHaveURL(`${base}/${locale}/projects`);
     }
   });
   await verify('Mobile navigation opens each implemented anchor and scope destination', async () => {
     for (const locale of ['en', 'ar']) {
-      for (const suffix of ['#home', '#about', '/preview/projects', '/preview/journey', '/preview/contact']) {
+      for (const suffix of ['#home', '#about', '/projects', '#journey', '#contact']) {
         await page.goto(`${base}/${locale}`);
         await page.locator('.menu-toggle').click();
         await page.locator(`#main-navigation a[href="/${locale}${suffix}"]`).click();
@@ -101,7 +102,7 @@ try {
   await verify('Unmount and remount disposes the scene without duplicate canvases', async () => {
     await page.locator('.hero-actions').getByRole('link', { name: 'Start a Project' }).click();
     await expect(page.locator('canvas')).toHaveCount(0);
-    await page.getByRole('link', { name: 'Back to the experience' }).click();
+    await page.locator('.brand').click();
     await expect(page.locator('.particle-stage canvas')).toHaveCount(1);
   });
   await verify('Viewport changes select the mobile particle budget and offscreen rendering pauses', async () => {
@@ -162,7 +163,7 @@ try {
     await expect(p.locator('h1')).toContainText('معاذ');
     await expect(p.locator('#main-navigation')).toBeVisible();
     await p.locator('.hero-actions .button').click();
-    await expect(p).toHaveURL(`${base}/ar/preview/start-a-project`);
+    await expect(p).toHaveURL(`${base}/ar/start-a-project`);
     await nojs.close();
   });
 } finally {

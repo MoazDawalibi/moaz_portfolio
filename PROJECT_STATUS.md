@@ -1,13 +1,29 @@
 # Project status
 
-**29 November 2026 · Phase 1.1 Direction B — Human × Technology is owner-approved as the design foundation. Phase 2 has not started and must not begin in this conversation.**
+**30 November 2026 · Phase 2 public frontend is locally implemented and technically verified. Owner visual approval is pending. Phase 3 and production deployment are not authorized.** The Phase 1.1 Direction B approval remains in force.
+
+## Phase 2 delivery and gate
+
+Coordinator: `02 - Frontend`; no parallel assignments. Delivered the exact six-section bilingual homepage, refined approved hero, searchable/filterable project library, dynamic case pages, interactive print résumé, four-step inquiry UI and bilingual privacy page. Typed development data and future API boundaries are in `FRONTEND_DATA_CONTRACTS.md`. The inquiry has no successful submission path until durable backend persistence exists. The portrait remains local-only; project media are conceptual drawings pending rights review. Current CV, contribution, contact, destination and privacy facts remain open.
+
+Evidence: `PHASE_2_REPORT.md`, `evidence/phase-2-review-2026-12-01T23-05-26-294Z`, `evidence/review-2026-11-29T20-55-03-607Z`, `evidence/phase-2-motion-2026-11-29T21-04-15-936Z`, and `evidence/performance-2026-11-29T21-02-54-635Z`. Typecheck, production build, five geometry tests, six Phase 2 behavior checks and all 17 retained browser checks passed. Twenty-six layout/route combinations had no horizontal overflow or automated axe violations. Lab median LCP: EN 2.136 s / AR 2.376 s, slower than Phase 1.1 but within 2.5 s under recorded conditions. Physical devices, other browser engines, screen readers, field performance and production content clearance remain unverified.
+
+Next action: owner visual review of Phase 2. Refine this phase in response to feedback, or obtain separate Phase 3 authorization. Do not publish the portrait or deploy the site. The `codex/phase-2` local Git checkpoint preserves the implementation; `phase-1.1-approved` remains intact.
+
+## Historical Phase 2 start — 29 November 2026
+
+Coordinator: `02 - Frontend` (this chat). The owner's attached Phase 2 execution request authorizes the complete local public frontend and its Git checkpoint. No parallel assignments are active. Owned scope: `apps/web` public content, components, routes and styles; frontend tests; `FRONTEND_DATA_CONTRACTS.md`, `PHASE_2_REPORT.md`, and the living records. Phase 1.1 approval at `cad6da2` / `phase-1.1-approved` remains the foundation. Branch: `codex/phase-2`. The retained Phase 1.1 build was copied and hash-verified under `evidence/phase-1-1-build-before-2` before regeneration. Phase 3, production persistence and deployment remain outside this authorization. This entry supersedes the historical opening line below for the current chat.
+
+## Historical Phase 1.1 closure
+
+**29 November 2026 · Phase 1.1 Direction B — Human × Technology was owner-approved as the design foundation. The Phase 2 prohibition applied to that earlier conversation.**
 
 | Phase | State | Evidence or next milestone |
 | --- | --- | --- |
 | 0 · Audit and discovery | Owner approved 29 November 2026 | Four discovery reports preserved and hash-verified |
 | 1 · Design system and creative prototype | Technically complete; visual direction rejected by owner | PHASE_1_REPORT.md and Git checkpoint 41aa04a retained |
 | 1.1 · Creative refinement | Visually approved by owner, 29 November 2026 | PHASE_1_1_REPORT.md; three studies; bilingual refined prototype, screenshots, motion and performance comparison |
-| 2 · Public website | Reserved for a subsequent conversation; not started | Six-section homepage and dedicated public pages |
+| 2 · Public website | Local implementation complete; owner visual review pending | PHASE_2_REPORT.md and actual EN/AR evidence |
 | 3 · Backend and database | Pending | APIs, persistence, sessions, media and inquiries |
 | 4 · Admin dashboard | Pending | Bilingual content and lead management |
 | 5 · Integration | Pending | Publishing, résumé and inquiry workflows |

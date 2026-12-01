@@ -1,5 +1,15 @@
 # Prototype architecture — Phase 1 / 1.1
 
+## Phase 2 public frontend — 30 November 2026
+
+The Phase 1.1 React Router SSR, Vite, strict TypeScript, Three.js lifecycle and CSS token architecture remain in place. Public routes now include `/:locale`, `/:locale/projects`, `/:locale/projects/:slug`, `/:locale/resume`, `/:locale/start-a-project` and `/:locale/privacy`. Obsolete `/preview/` paths redirect locally to their implemented destinations. Each route validates locale; unknown project slugs return 404. Every route emits localized title, description and Open Graph basics. Canonical/alternate URLs are conditional on a configured site URL; no production domain is assumed. Local preview remains noindex and loopback-only.
+
+`app/content/public.ts` defines development fixtures and localized UI text. `app/data/public-content.server.ts` is the typed read boundary used by server loaders. Presentation components receive project and milestone records through loader props. Phase 5 can replace this adapter with published-only API reads without rewriting the project views. `app/services/inquiries.ts` defines the typed submission boundary; the current adapter returns unavailable. The four-step form validates client input for navigation but has no successful submit path. Server validation, secure uploads and durable reference generation belong to Phase 3.
+
+The new component layer is `PublicShell`, `ProjectVisual` and `HomeSections`, with route-level composition for library, case study, résumé, inquiry and privacy. `phase2.css` extends the approved tokens and uses logical properties for RTL. Conceptual project drawings are CSS-native and do not disclose client media. The existing particle engine remains dynamically imported only on the homepage and retains pause, reduced-motion, fallback and disposal behavior.
+
+The site uses a development fixture source because the CMS/API do not yet exist. No fake endpoint, database, admin access, public upload, PDF file or production service was created. The precise contracts and integration requirements are in `FRONTEND_DATA_CONTRACTS.md`; actual verification and limitations are in `PHASE_2_REPORT.md`.
+
 29 November 2026. Implementation decisions for the authorized local prototype; Phase 2 and production remain gated.
 
 ## Public rendering

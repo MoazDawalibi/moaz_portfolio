@@ -1,5 +1,7 @@
 # Project decisions
 
+**Current state, 2 December 2026: Phase 2 is locally implemented and awaiting owner visual approval. Phase 3 and production deployment are not authorized. The historical approval statements below retain their original scope.**
+
 **Current approval: Phase 1.1 Direction B is owner-approved as the design foundation (29 November 2026). Phase 2 must not start in this conversation.**
 
 **Baseline recorded 29 November 2026.** The owner’s [original brief](MASTER_PROMPT.md) contains the complete requirements. This register distinguishes binding directions from choices still open for review.
@@ -180,3 +182,18 @@ This is explicit visual approval of the current creative direction, typography, 
 These items are pending and were not implemented during closure. The remaining homepage sections must maintain the same editorial, cinematic and custom-designed language. Generic card grids, repetitive layouts, AI-generated aesthetics and conventional portfolio section templates are explicitly prohibited. The permanent quality requirement above, authored bilingual content, six-section order and technical constraints remain binding.
 
 Approval checkpoint: `phase-1.1-approved`, containing approved prototype source, assets, tests and closure records. Generated evidence/build snapshots and the supplied reference video remain locally retained outside Git; no originals were removed. The previous Phase 1 checkpoint `41aa04acbe744233b48cf51d5420e46163cd4a53` remains intact. Existing validation is unchanged: typecheck/build, five geometry tests, 17 browser checks and ten layout combinations passed during Phase 1.1; see PHASE_1_1_REPORT.md for conditions and limitations. Next: resume in a subsequent conversation from HANDOFF.md and the owner’s Phase 2 instruction.
+
+## 2 December 2026 — Phase 2 local frontend delivery
+
+Source: the owner's Phase 2 continuation request attached in the `02 - Frontend` chat. It authorized complete local public frontend implementation and a Git checkpoint, while expressly excluding Phase 3 and deployment. The Phase 1.1 Direction B approval remains binding. The older statements above that Phase 2 was unauthorized applied to the preceding chat and are historical.
+
+| Decision | Source, rationale and affected paths |
+| --- | --- |
+| Extend the approved editorial design across exactly six sections | Explicit owner request; preserve the hero identity and use differentiated work, initiative, journey and closing compositions. `HomeSections.tsx`, `AboutStudy.tsx`, `phase2.css`, `DESIGN_SYSTEM.md`. |
+| Refine the hero without replacing its source assets | Explicit owner refinements: surname separation, depth/light adjustment, stronger role and founder hierarchy. Portrait RGB and source-specific mask remain local-only. `Hero.tsx`, `global.css`, `engine.client.ts`. |
+| Use conceptual CSS product drawings while publication rights remain unresolved | Routine editorial/design choice. They communicate product structure without implying a cleared screenshot or exposing client data. Product scope and unverified personal attribution are stated accurately. `ProjectVisual.tsx`, `content/public.ts`. |
+| Put development fixtures behind a typed server read interface | Routine engineering choice to preserve SSR and minimize Phase 5 presentation changes. No fake API or CMS was built. `data/public-content.server.ts`, route loaders, `FRONTEND_DATA_CONTRACTS.md`. |
+| Keep inquiry submission unavailable until durable backend persistence | Required by the owner request and original brief. A typed service boundary and client validation exist, but no success, upload or stored reference is simulated. `services/inquiries.ts`, `start-project.tsx`. |
+| Omit unapproved destinations and PDF, and condition canonical URLs on a configured site URL | Follows discovery evidence and the no-invention rule. The résumé can print; current PDFs, contacts, social links and production domain remain pending. `resume.tsx`, `content/public.ts`, `root.tsx`. |
+
+Phase 2 local implementation and automated verification are complete; the owner has **not yet visually approved Phase 2**. The report, actual captures, performance regression and unresolved publication requirements are in `PHASE_2_REPORT.md`. No new approval for portrait publication, client media, Phase 3, or deployment is inferred. Next action is visual review and any requested refinement.

@@ -5,4 +5,5 @@ app.disable('x-powered-by');
 app.use((_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
 app.use(express.static('build/client'));
 app.use(createRequestHandler({ build: () => import('./build/server/index.js') }));
-app.listen(5173, '127.0.0.1', () => console.log('Local prototype: http://127.0.0.1:5173'));
+const port = Number(process.env.PORT ?? 5173);
+app.listen(port, '127.0.0.1', () => console.log(`Local frontend: http://127.0.0.1:${port}`));

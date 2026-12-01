@@ -20,11 +20,11 @@ export function Hero({ locale, copy }: { locale: Locale; copy: Copy }) {
           <div className="hero-actions">
             <Link
               className="button button-primary"
-              to={`/${locale}/preview/start-a-project`}
+              to={`/${locale}/start-a-project`}
             >
               {copy.start}
             </Link>
-            <Link className="text-link" to={`/${locale}/preview/projects`}>
+            <Link className="text-link" to={`/${locale}/projects`}>
               {copy.explore}
             </Link>
           </div>
