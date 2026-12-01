@@ -1,6 +1,6 @@
 # Phase 2 — public website frontend
 
-2 December 2026. Local implementation on branch `codex/phase-2`, starting from approved commit `cad6da2` / tag `phase-1.1-approved`. The owner authorized Phase 2 in the attached continuation request. This report requests visual approval of the completed frontend; it does not imply production publication or authorize Phase 3.
+2 December 2026. Local implementation checkpoint `aa95347` on branch `codex/phase-2`, starting from approved commit `cad6da2` / tag `phase-1.1-approved`. The owner authorized Phase 2 in the attached continuation request. This report requests visual approval of the completed frontend; it does not imply production publication or authorize Phase 3.
 
 ## Delivered
 

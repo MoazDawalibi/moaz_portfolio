@@ -4,7 +4,7 @@
 
 ## Resume here
 
-Canonical root: `C:\Projects\Personal\moaz_portfolio`. Read `AGENTS.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `MASTER_PROMPT.md`, `PHASE_2_REPORT.md`, `FRONTEND_DATA_CONTRACTS.md`, `DESIGN_SYSTEM.md` and `ARCHITECTURE.md`. The four Phase 0 reports remain the discovery baseline. The Phase 1.1 checkpoint is `cad6da2` / tag `phase-1.1-approved`; preserve it and the ignored evidence/build snapshots. Phase 2 branch is `codex/phase-2` with a local checkpoint. Nothing was pushed or deployed.
+Canonical root: `C:\Projects\Personal\moaz_portfolio`. Read `AGENTS.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `MASTER_PROMPT.md`, `PHASE_2_REPORT.md`, `FRONTEND_DATA_CONTRACTS.md`, `DESIGN_SYSTEM.md` and `ARCHITECTURE.md`. The four Phase 0 reports remain the discovery baseline. The Phase 1.1 checkpoint is `cad6da2` / tag `phase-1.1-approved`; preserve it and the ignored evidence/build snapshots. Phase 2 implementation checkpoint is `aa95347` on `codex/phase-2`. Nothing was pushed or deployed.
 
 ## Implemented boundaries
 
