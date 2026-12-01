@@ -1,6 +1,12 @@
 # Project status
 
-**2 December 2026 · Phase 3 backend and database is locally implemented and technically verified on `codex/phase-3`.** The owner directed transition from the completed local Phase 2 in a new chat. Phase 2 visual approval remains pending; Phase 4 and production deployment are not authorized. The Phase 1.1 Direction B approval remains in force.
+**2 December 2026 · Phase 3 backend and database is locally implemented and reverified on `codex/phase-3`.** The owner authorized moving to Phase 4 in a separate chat after this verification. Phase 2 visual approval remains pending; production deployment and Phase 5 are not authorized. The Phase 1.1 Direction B approval remains in force.
+
+## Phase 4 authorization and coordination
+
+Source: owner's 2 December 2026 instruction: «اذا خالص المرحلة التالتة تاكد من كلشي وانتقل للمرحلة الرابعة ب شات لحالها». The Phase 3 checkout is clean at handoff `28f5c2b`. This chat rechecked API/web strict TypeScript, web production build, five geometry tests, Prisma schema, the retained backup SHA-256/archive and the three API tests against the exact isolated loopback PostgreSQL cluster; all passed. The cluster was stopped afterward. Four high advisories in the Prisma CLI chain remain a production gate, not a Phase 4 authorization blocker.
+
+Phase 4 coordinator: new chat `04 - Admin Dashboard`; no parallel assignments. Authorized local scope: `apps/admin` bilingual private CMS and the necessary `apps/api`/`packages/shared` extensions for real overview, profile, six homepage slots, projects, BASMA/BASMA Academy, journey, résumé, inquiries, media and settings, with tests and phase records. Preserve the Phase 2 public fixture boundary until Phase 5, and use only isolated test data and cleared assets. The new chat must inspect the current branch/worktree before creating its Phase 4 checkpoint. No production service, existing database, Docker state, portrait publication or Phase 5 integration is authorized.
 
 ## Phase 3 coordination
 
@@ -10,7 +16,7 @@ Delivered: `PHASE_3_REPORT.md`, `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `S
 
 Evidence: implementation checkpoint `aba066e` on `codex/phase-3`. Strict API TypeScript and HTTP/PostgreSQL integration tests passed; the existing web typecheck/build and five geometry tests passed. The isolated local PostgreSQL 16 target accepted both migrations. Checkpoint `pg_dump` checksum and a restore to a newly named database passed; 8 private and 11 public test media files were copied and hash-verified in a separate restore target. The test cluster was stopped and all evidence retained under `evidence/`. See `TEST_REPORT.md` for exact paths/results. Four high dependency advisories remain in the Prisma CLI chain and require remediation before production; see `SECURITY_REPORT.md`.
 
-Open: Phase 2 visual review, final content/asset rights, current résumé/contact details, retention, storage/host/domain, production secrets and independent deployment/security checks. Next action is owner review of this Phase 3 deliverable and the separate Phase 2 visual gate. Do not start Phase 4 or publish without authorization.
+Open: Phase 2 visual review, final content/asset rights, current résumé/contact details, retention, storage/host/domain, production secrets and independent deployment/security checks. Next action is Phase 4 implementation in the separate authorized chat while the Phase 2 visual gate remains open. Do not begin Phase 5 or publish without authorization.
 
 ## Phase 2 delivery and gate
 
@@ -35,7 +41,7 @@ Coordinator: `02 - Frontend` (this chat). The owner's attached Phase 2 execution
 | 1.1 · Creative refinement | Visually approved by owner, 29 November 2026 | PHASE_1_1_REPORT.md; three studies; bilingual refined prototype, screenshots, motion and performance comparison |
 | 2 · Public website | Local implementation complete; owner visual review pending | PHASE_2_REPORT.md and actual EN/AR evidence |
 | 3 · Backend and database | Local implementation complete; review pending | PHASE_3_REPORT.md, TEST_REPORT.md and isolated restore evidence |
-| 4 · Admin dashboard | Pending | Bilingual content and lead management |
+| 4 · Admin dashboard | Authorized in separate chat; implementation pending | Bilingual content and lead management |
 | 5 · Integration | Pending | Publishing, résumé and inquiry workflows |
 | 6 · Optimization | Pending | Performance, accessibility and SEO on target devices |
 | 7 · Testing and production preparation | Pending | Acceptance, operations and rollback/restore evidence |

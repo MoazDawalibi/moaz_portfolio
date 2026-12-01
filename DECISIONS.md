@@ -1,6 +1,10 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 3 is locally implemented and technically verified, awaiting review. Phase 2 is locally implemented and awaiting separate owner visual approval. Phase 4 and production deployment are not authorized. The historical approval statements below retain their original scope.**
+**Current state, 2 December 2026: Phase 3 is locally implemented and reverified; the owner authorized Phase 4 in a separate chat. Phase 2 is locally implemented and awaiting separate owner visual approval. Phase 5 and production deployment are not authorized. The historical approval statements below retain their original scope.**
+
+## 2 December 2026 — Phase 3 recheck and Phase 4 authorization
+
+Source: owner's instruction «اذا خالص المرحلة التالتة تاكد من كلشي وانتقل للمرحلة الرابعة ب شات لحالها». The Phase 3 checkout was clean at `28f5c2b`. API/web typechecks, web build, five geometry tests, Prisma validation, checkpoint backup SHA-256/archive inspection and all three API tests on the retained isolated PostgreSQL target passed; the target was stopped after testing. `TEST_REPORT.md` records this repeat check. This satisfies the condition for beginning the local Phase 4 CMS in the new chat `04 - Admin Dashboard`. It is not Phase 2 visual approval, publication-rights approval, Phase 5 integration authorization or production deployment authorization. The four Prisma CLI advisories remain a production gate.
 
 ## 2 December 2026 — Phase 3 authorization
 
