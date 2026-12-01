@@ -1,5 +1,7 @@
 # Phase 2 frontend data contracts
 
+**Phase 3 update, 2 December 2026:** `apps/api` and `packages/shared` now implement the published-data and durable-inquiry backend contracts described below. The Phase 2 frontend still uses development fixtures and deliberately disabled submission. Phase 5 will adapt these API response shapes to the existing `PublicContentRepository` and inquiry service after approved content and publication rights are available. See `API_DOCUMENTATION.md` and `DATABASE_SCHEMA.md`.
+
 30 November 2026. These contracts describe the local public frontend and the published-data boundary required for Phase 3 and Phase 5. No production API or database is implemented here.
 
 ## Source and read boundary

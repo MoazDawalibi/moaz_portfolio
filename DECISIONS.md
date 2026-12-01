@@ -1,6 +1,10 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 2 is locally implemented and awaiting owner visual approval. Phase 3 and production deployment are not authorized. The historical approval statements below retain their original scope.**
+**Current state, 2 December 2026: Phase 3 is locally implemented and technically verified, awaiting review. Phase 2 is locally implemented and awaiting separate owner visual approval. Phase 4 and production deployment are not authorized. The historical approval statements below retain their original scope.**
+
+## 2 December 2026 — Phase 3 authorization
+
+Source: owner's latest instruction in `02 - Frontend`: «اذا خالص كلشي من هي المرحلة انتقل للمرحلة التالتة ب شات جديدة». The local Phase 2 implementation and technical checks were complete, so this authorizes starting Phase 3 in a new chat. It does not record visual approval of Phase 2, public asset rights, Phase 4, or production deployment. The Phase 3 coordinator and scope are recorded in PROJECT_STATUS.md.
 
 **Current approval: Phase 1.1 Direction B is owner-approved as the design foundation (29 November 2026). Phase 2 must not start in this conversation.**
 
@@ -197,3 +201,18 @@ Source: the owner's Phase 2 continuation request attached in the `02 - Frontend`
 | Omit unapproved destinations and PDF, and condition canonical URLs on a configured site URL | Follows discovery evidence and the no-invention rule. The résumé can print; current PDFs, contacts, social links and production domain remain pending. `resume.tsx`, `content/public.ts`, `root.tsx`. |
 
 Phase 2 local implementation and automated verification are complete at Git checkpoint `aa95347` on `codex/phase-2`; the owner has **not yet visually approved Phase 2**. The report, actual captures, performance regression and unresolved publication requirements are in `PHASE_2_REPORT.md`. No new approval for portrait publication, client media, Phase 3, or deployment is inferred. Next action is visual review and any requested refinement.
+
+## 2 December 2026 — Phase 3 local implementation decisions and review
+
+Source: owner's Phase 3 transition authorization recorded above, plus routine engineering decisions within the original brief §§11–14 and 22–26. These are local implementation choices, not owner approval of deployment or Phase 4.
+
+| Decision | Rationale and affected paths |
+| --- | --- |
+| Independent Express API with shared Zod contracts and PostgreSQL/Prisma | Matches the preferred stack and preserves the Phase 2 SSR/fixture boundary until Phase 5. `apps/api`, `packages/shared`, `ARCHITECTURE.md`. |
+| Locale-specific draft/published revisions | Prevents unpublished content, slug, media and project order changes from leaking to public reads; stable project IDs support language switching. `apps/api/prisma/schema.prisma`, two reviewed migrations. |
+| Local filesystem media adapter outside the web root | Gives Phase 3 a testable private/public separation without selecting a final storage provider or inventing the pending `_LocalState` layout. Optimized images, versioned asset IDs, rights/alt gate and private authenticated downloads are implemented. Final provider/retention remain owner decisions. |
+| One-time admin bootstrap and database-backed controls | No hardcoded account; Argon2id, hashed revocable sessions, exact origin/CSRF checks and shared PostgreSQL throttling protect API access. Production proxy/origin/secrets need deployment review. |
+| Transactional inquiry receipt and idempotent retry | Returns success only after committed inquiry, initial history and attachment metadata; identical retry returns the original reference and changed payload conflicts. Email notification does not control success. |
+| Keep Phase 2 frontend disconnected | Phase 5 owns real content and form integration. This avoids publishing unapproved facts/media or changing privacy promises while retention remains open. |
+
+The local API, migrations and restore tests passed; `PHASE_3_REPORT.md` and `TEST_REPORT.md` contain evidence. Four high audit advisories remain in Prisma's CLI dependency chain after patching Multer and Zod. They are an explicit production gate in `SECURITY_REPORT.md`. Phase 2 visual approval, publication rights, retention and hosting decisions remain pending. No new owner approval was inferred from test success. Phase 4 and deployment require separate authorization.

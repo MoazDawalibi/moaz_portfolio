@@ -1,5 +1,13 @@
 # Prototype architecture — Phase 1 / 1.1
 
+## Phase 3 backend and database — 2 December 2026
+
+`apps/api` is an independent Express 5/strict TypeScript service with PostgreSQL 16 and Prisma 6.19.3. `packages/shared` owns Zod inquiry/project/locale contracts. The API separates configuration, security, publication reads, administrative mutations, inquiry transactions and media storage. The database uses locale-specific draft/published revisions for editable content and projects, stable project IDs, relational media/technology associations, protected inquiries, server-side sessions and audit history. SQL migrations are reviewed and additive after the initial schema. See `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md` and `SECURITY_REPORT.md`.
+
+Public routes expose only published revisions and approved media. Inquiries validate server-side, persist the reference/status/attachment metadata transactionally and return success only after commit. Private files are outside the web root and require an authenticated admin read. Admin mutations require a revocable cookie session, exact origin and CSRF token. Rate limits use a shared PostgreSQL counter. An isolated local PostgreSQL cluster and separate logical restore target verified the implementation; no existing project database/service or Docker state was changed.
+
+Phase 3 does not connect the Phase 2 frontend or create the Phase 4 dashboard. The development adapter and disabled form remain in place until Phase 5, when real published content and the submission service will be connected after owner content/rights review. Production hosting, retention, storage provider, trusted proxy settings and the remaining Prisma toolchain advisories require decisions and verification before deployment.
+
 ## Phase 2 public frontend — 30 November 2026
 
 The Phase 1.1 React Router SSR, Vite, strict TypeScript, Three.js lifecycle and CSS token architecture remain in place. Public routes now include `/:locale`, `/:locale/projects`, `/:locale/projects/:slug`, `/:locale/resume`, `/:locale/start-a-project` and `/:locale/privacy`. Obsolete `/preview/` paths redirect locally to their implemented destinations. Each route validates locale; unknown project slugs return 404. Every route emits localized title, description and Open Graph basics. Canonical/alternate URLs are conditional on a configured site URL; no production domain is assumed. Local preview remains noindex and loopback-only.

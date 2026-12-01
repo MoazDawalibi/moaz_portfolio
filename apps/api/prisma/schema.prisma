@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Locale {
+  en
+  ar
+}
+enum RevisionState {
+  DRAFT
+  PUBLISHED
+}
+enum ContentKind {
+  PROFILE
+  HOMEPAGE
+  EXPERTISE
+  INITIATIVE
+  JOURNEY
+  RESUME_EDUCATION
+  RESUME_EXPERIENCE
+  RESUME_CERTIFICATION
+  RESUME_SKILL
+  RESUME_LANGUAGE
+  SETTINGS
+}
+enum MediaState {
+  QUARANTINED
+  READY
+  PUBLISHED
+}
+enum InquiryStatus {
+  NEW
+  UNDER_REVIEW
+  CONTACTED
+  IN_DISCUSSION
+  ACCEPTED
+  REJECTED
+  ARCHIVED
+}
+
+model AdminUser {
+  id           String         @id @default(uuid()) @db.Uuid
+  email        String         @unique @db.VarChar(254)
+  passwordHash String         @map("password_hash")
+  active       Boolean        @default(true)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  updatedAt    DateTime       @updatedAt @map("updated_at")
+  sessions     AdminSession[]
+  audit        AuditLog[]
+  notes        InquiryNote[]
+  histories    InquiryStatusHistory[]
+}
+
+model AdminSession {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @map("user_id") @db.Uuid
+  tokenHash String    @unique @map("token_hash") @db.VarChar(64)
+  csrfHash  String    @map("csrf_hash") @db.VarChar(64)
+  expiresAt DateTime  @map("expires_at")
+  revokedAt DateTime? @map("revoked_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  user      AdminUser @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId, expiresAt])
+}
+
+model ContentItem {
+  id        String            @id @default(uuid()) @db.Uuid
+  kind      ContentKind
+  key       String            @db.VarChar(120)
+  sortOrder Int               @default(0) @map("sort_order")
+  archived  Boolean           @default(false)
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @updatedAt @map("updated_at")
+  revisions ContentRevision[]
+  @@unique([kind, key])
+  @@index([kind, archived, sortOrder])
+}
+
+model ContentRevision {
+  id          String        @id @default(uuid()) @db.Uuid
+  itemId      String        @map("item_id") @db.Uuid
+  locale      Locale
+  state       RevisionState
+  sortOrder   Int           @default(0) @map("sort_order")
+  title       String        @db.VarChar(250)
+  summary     String?       @db.Text
+  body        String?       @db.Text
+  data        Json?
+  seoTitle    String?       @map("seo_title") @db.VarChar(180)
+  seoDescription String?    @map("seo_description") @db.VarChar(300)
+  publishedAt DateTime?     @map("published_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+  item        ContentItem   @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  @@unique([itemId, locale, state])
+  @@index([locale, state])
+}
+
+model Project {
+  id        String            @id @default(uuid()) @db.Uuid
+  archived  Boolean           @default(false)
+  createdAt DateTime          @default(now()) @map("created_at")
+  updatedAt DateTime          @updatedAt @map("updated_at")
+  revisions ProjectRevision[]
+}
+
+model ProjectRevision {
+  id             String             @id @default(uuid()) @db.Uuid
+  projectId      String             @map("project_id") @db.Uuid
+  locale         Locale
+  state          RevisionState
+  slug           String             @db.VarChar(100)
+  title          String             @db.VarChar(180)
+  summary        String             @db.VarChar(500)
+  overview       String             @db.Text
+  value          String             @db.Text
+  attribution    String             @db.Text
+  challenge      String?            @db.Text
+  solution       String?            @db.Text
+  outcome        String?            @db.Text
+  category       String             @db.VarChar(80)
+  featured       Boolean            @default(false)
+  sortOrder      Int                @default(0) @map("sort_order")
+  seoTitle       String?            @map("seo_title") @db.VarChar(180)
+  seoDescription String?            @map("seo_description") @db.VarChar(300)
+  publishedAt    DateTime?          @map("published_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+  project        Project            @relation(fields: [projectId], references: [id], onDelete: Restrict)
+  technologies   ProjectTechnology[]
+  media          ProjectMedia[]
+  @@unique([projectId, locale, state])
+  @@unique([locale, state, slug])
+  @@index([locale, state, featured, sortOrder])
+}
+
+model Technology {
+  id        String              @id @default(uuid()) @db.Uuid
+  name      String              @unique @db.VarChar(80)
+  projects  ProjectTechnology[]
+}
+
+model ProjectTechnology {
+  revisionId   String          @map("revision_id") @db.Uuid
+  technologyId String          @map("technology_id") @db.Uuid
+  revision     ProjectRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  technology   Technology      @relation(fields: [technologyId], references: [id], onDelete: Restrict)
+  @@id([revisionId, technologyId])
+}
+
+model MediaAsset {
+  id            String          @id @default(uuid()) @db.Uuid
+  state         MediaState      @default(QUARANTINED)
+  storageKey    String          @unique @map("storage_key") @db.VarChar(200)
+  originalName  String          @map("original_name") @db.VarChar(255)
+  mimeType      String          @map("mime_type") @db.VarChar(100)
+  byteSize      Int             @map("byte_size")
+  sha256        String          @db.VarChar(64)
+  rightsSource  String?         @map("rights_source") @db.Text
+  rightsScope   String?         @map("rights_scope") @db.Text
+  altEn         String?         @map("alt_en") @db.VarChar(500)
+  altAr         String?         @map("alt_ar") @db.VarChar(500)
+  createdAt     DateTime        @default(now()) @map("created_at")
+  publishedAt   DateTime?       @map("published_at")
+  projectUsages ProjectMedia[]
+  documents     ResumeDocument[]
+}
+
+model ProjectMedia {
+  revisionId String          @map("revision_id") @db.Uuid
+  mediaId    String          @map("media_id") @db.Uuid
+  sortOrder  Int             @default(0) @map("sort_order")
+  revision   ProjectRevision @relation(fields: [revisionId], references: [id], onDelete: Cascade)
+  media      MediaAsset      @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  @@id([revisionId, mediaId])
+}
+
+model ResumeDocument {
+  id        String        @id @default(uuid()) @db.Uuid
+  locale    Locale
+  state     RevisionState
+  mediaId   String        @map("media_id") @db.Uuid
+  createdAt DateTime      @default(now()) @map("created_at")
+  media     MediaAsset    @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+  @@unique([locale, state])
+}
+
+model SocialLink {
+  id        String   @id @default(uuid()) @db.Uuid
+  label     String   @db.VarChar(100)
+  url       String   @db.VarChar(2048)
+  sortOrder Int      @default(0) @map("sort_order")
+  published Boolean  @default(false)
+}
+
+model ProjectInquiry {
+  id             String                 @id @default(uuid()) @db.Uuid
+  reference      String                 @unique @db.VarChar(40)
+  idempotencyKey String                 @unique @map("idempotency_key") @db.VarChar(100)
+  payloadHash    String                 @map("payload_hash") @db.VarChar(64)
+  locale         Locale
+  fullName       String                 @map("full_name") @db.VarChar(160)
+  company        String?                @db.VarChar(160)
+  email          String                 @db.VarChar(254)
+  phone          String?                @db.VarChar(40)
+  contactMethod  String                 @map("contact_method") @db.VarChar(10)
+  category       String                 @db.VarChar(80)
+  title          String                 @db.VarChar(180)
+  description    String                 @db.Text
+  objective      String                 @db.Text
+  referenceUrl   String?                @map("reference_url") @db.VarChar(2048)
+  services       String[]
+  budget         String                 @db.VarChar(80)
+  timeline       String                 @db.VarChar(80)
+  requirements   String?                @db.Text
+  consentAt      DateTime               @map("consent_at")
+  status         InquiryStatus          @default(NEW)
+  createdAt      DateTime               @default(now()) @map("created_at")
+  updatedAt      DateTime               @updatedAt @map("updated_at")
+  attachments    InquiryAttachment[]
+  notes          InquiryNote[]
+  history        InquiryStatusHistory[]
+  @@index([status, createdAt])
+  @@index([email])
+}
+
+model InquiryAttachment {
+  id           String         @id @default(uuid()) @db.Uuid
+  inquiryId    String         @map("inquiry_id") @db.Uuid
+  storageKey   String         @unique @map("storage_key") @db.VarChar(200)
+  originalName String         @map("original_name") @db.VarChar(255)
+  mimeType     String         @map("mime_type") @db.VarChar(100)
+  byteSize     Int            @map("byte_size")
+  sha256       String         @db.VarChar(64)
+  createdAt    DateTime       @default(now()) @map("created_at")
+  inquiry      ProjectInquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
+}
+
+model InquiryNote {
+  id        String         @id @default(uuid()) @db.Uuid
+  inquiryId String         @map("inquiry_id") @db.Uuid
+  authorId  String         @map("author_id") @db.Uuid
+  body      String         @db.Text
+  createdAt DateTime       @default(now()) @map("created_at")
+  inquiry   ProjectInquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
+  author    AdminUser      @relation(fields: [authorId], references: [id], onDelete: Restrict)
+}
+
+model InquiryStatusHistory {
+  id        String         @id @default(uuid()) @db.Uuid
+  inquiryId String         @map("inquiry_id") @db.Uuid
+  actorId   String?        @map("actor_id") @db.Uuid
+  from      InquiryStatus?
+  to        InquiryStatus
+  createdAt DateTime       @default(now()) @map("created_at")
+  inquiry   ProjectInquiry @relation(fields: [inquiryId], references: [id], onDelete: Restrict)
+  actor     AdminUser?     @relation(fields: [actorId], references: [id], onDelete: Restrict)
+}
+
+model AuditLog {
+  id        String    @id @default(uuid()) @db.Uuid
+  actorId   String?   @map("actor_id") @db.Uuid
+  action    String    @db.VarChar(120)
+  target    String    @db.VarChar(200)
+  createdAt DateTime  @default(now()) @map("created_at")
+  actor     AdminUser? @relation(fields: [actorId], references: [id], onDelete: Restrict)
+  @@index([createdAt])
+}
+
+model RateLimitWindow {
+  key       String   @id @db.VarChar(64)
+  count     Int
+  resetAt   DateTime @map("reset_at")
+}

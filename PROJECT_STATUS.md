@@ -1,6 +1,16 @@
 # Project status
 
-**30 November 2026 · Phase 2 public frontend is locally implemented and technically verified. Owner visual approval is pending. Phase 3 and production deployment are not authorized.** The Phase 1.1 Direction B approval remains in force.
+**2 December 2026 · Phase 3 backend and database is locally implemented and technically verified on `codex/phase-3`.** The owner directed transition from the completed local Phase 2 in a new chat. Phase 2 visual approval remains pending; Phase 4 and production deployment are not authorized. The Phase 1.1 Direction B approval remains in force.
+
+## Phase 3 coordination
+
+Coordinator: `03 - Backend & Database` (this chat); no parallel assignments. Scope: `apps/api`, `packages/shared`, PostgreSQL/Prisma schema and migrations, backend tests, API/security/schema documentation, and the three living records. Phase 2 public UI and development fixtures stay separate until Phase 5 integration. The owner's latest direction authorizes local Phase 3 implementation and a checkpoint, while retaining the Phase 2 visual review as an independent gate. No production service, existing database, Docker volume, private state or public portrait is a test target.
+
+Delivered: `PHASE_3_REPORT.md`, `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `SECURITY_REPORT.md`, `TEST_REPORT.md`, two Prisma migrations, shared validation contracts, an authenticated API, published-only EN/AR reads, secure media routes and durable inquiry persistence. The Phase 2 frontend is unchanged except for its documentation contract; its form stays disabled until Phase 5. No editorial seed, portrait or client image was published.
+
+Evidence: strict API TypeScript and HTTP/PostgreSQL integration tests passed; the existing web typecheck/build and five geometry tests passed. The isolated local PostgreSQL 16 target accepted both migrations. Checkpoint `pg_dump` checksum and a restore to a newly named database passed; 8 private and 11 public test media files were copied and hash-verified in a separate restore target. The test cluster was stopped and all evidence retained under `evidence/`. See `TEST_REPORT.md` for exact paths/results. Four high dependency advisories remain in the Prisma CLI chain and require remediation before production; see `SECURITY_REPORT.md`.
+
+Open: Phase 2 visual review, final content/asset rights, current résumé/contact details, retention, storage/host/domain, production secrets and independent deployment/security checks. Next action is owner review of this Phase 3 deliverable and the separate Phase 2 visual gate. Do not start Phase 4 or publish without authorization.
 
 ## Phase 2 delivery and gate
 
@@ -8,7 +18,7 @@ Coordinator: `02 - Frontend`; no parallel assignments. Delivered the exact six-s
 
 Evidence: `PHASE_2_REPORT.md`, `evidence/phase-2-review-2026-12-01T23-05-26-294Z`, `evidence/review-2026-11-29T20-55-03-607Z`, `evidence/phase-2-motion-2026-11-29T21-04-15-936Z`, and `evidence/performance-2026-11-29T21-02-54-635Z`. Typecheck, production build, five geometry tests, six Phase 2 behavior checks and all 17 retained browser checks passed. Twenty-six layout/route combinations had no horizontal overflow or automated axe violations. Lab median LCP: EN 2.136 s / AR 2.376 s, slower than Phase 1.1 but within 2.5 s under recorded conditions. Physical devices, other browser engines, screen readers, field performance and production content clearance remain unverified.
 
-Next action: owner visual review of Phase 2. Refine this phase in response to feedback, or obtain separate Phase 3 authorization. Do not publish the portrait or deploy the site. Local implementation checkpoint `aa95347` on `codex/phase-2` preserves the implementation; `phase-1.1-approved` remains intact.
+Next action for the Phase 2 visual gate: owner review and any requested refinement. The separate Phase 3 authorization is recorded above. Do not publish the portrait or deploy the site. Local implementation checkpoint `aa95347` on `codex/phase-2` preserves the implementation; `phase-1.1-approved` remains intact.
 
 ## Historical Phase 2 start — 29 November 2026
 
@@ -24,7 +34,7 @@ Coordinator: `02 - Frontend` (this chat). The owner's attached Phase 2 execution
 | 1 · Design system and creative prototype | Technically complete; visual direction rejected by owner | PHASE_1_REPORT.md and Git checkpoint 41aa04a retained |
 | 1.1 · Creative refinement | Visually approved by owner, 29 November 2026 | PHASE_1_1_REPORT.md; three studies; bilingual refined prototype, screenshots, motion and performance comparison |
 | 2 · Public website | Local implementation complete; owner visual review pending | PHASE_2_REPORT.md and actual EN/AR evidence |
-| 3 · Backend and database | Pending | APIs, persistence, sessions, media and inquiries |
+| 3 · Backend and database | Local implementation complete; review pending | PHASE_3_REPORT.md, TEST_REPORT.md and isolated restore evidence |
 | 4 · Admin dashboard | Pending | Bilingual content and lead management |
 | 5 · Integration | Pending | Publishing, résumé and inquiry workflows |
 | 6 · Optimization | Pending | Performance, accessibility and SEO on target devices |
