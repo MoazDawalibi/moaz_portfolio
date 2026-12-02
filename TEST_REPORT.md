@@ -1,5 +1,22 @@
 # Phase 3 test report
 
+## Phase 6 handoff recheck — 2 December 2026
+
+At clean `codex/phase-6` checkpoint `9a1380a`, the owner requested a full recheck and, if passing, local Phase 7 in a separate chat. Fresh isolated web/admin builds and strict web/API/admin TypeScript passed; Prisma schema validation and five geometry tests passed. The first admin build command failed because npm forwarded an absolute output path as a positional input; running Vite directly with `--outDir` succeeded without source changes.
+
+| Check | Result and evidence |
+| --- | --- |
+| API/security | 3/3 HTTP/PostgreSQL tests passed against the isolated loopback test target. `npm audit --omit=dev` still reports four high Prisma-chain advisories and no critical issue. |
+| Phase 5 integration | 11/11 real publish, rights, locale, inquiry, dashboard and outage/retry checks passed; ten EN/AR screenshots. `evidence/phase-5-integration-2026-12-02T00-56-46-032Z/report.json`. |
+| Admin browser | 11/11 workflows and 40 EN/AR layouts at 1440/390 px passed with no overflow, page exceptions or automated axe violations. `evidence/phase-4-admin-review-2026-12-02T00-57-08-806Z/report.json`. |
+| Public browser | 18/18 checks passed, including reduced motion, data saver, WebGL disposal/fallback, locale switching and no-JavaScript navigation. Ten EN/AR layouts at 1440/1280/768/390/360 px had no overflow, page exceptions or automated axe violations. `evidence/review-2026-12-02T00-58-01-014Z/results.json`. |
+| SEO | `tests/phase6-seo.mjs` passed with indexing disabled and enabled on a synthetic HTTPS URL, including published-only sitemap, security/compression headers and different EN/AR project slugs. |
+| Mobile lab | Three cold runs per locale with 390×844, DPR 1, 4× CPU slowdown, 150 ms latency, 1.6 Mbps download and 750 Kbps upload: median LCP 1,496 ms EN / 1,400 ms AR; CLS 0 / 0.0043; transfer 321,174 B / 518,528 B. `evidence/performance-2026-12-02T00-58-53-056Z/results.json`. Lab variation is visible against the Phase 6 delivery run. |
+| Recovery evidence | Retained Phase 5 recheck dump SHA-256 matched `E1DF8B71F5DA4C0E9448830764D3866D03329B828E2E27717D33FA8E82AB2B9D`; four migrations are complete in the previously restored isolated target. All 28 retained restore media files still match their exact test-source SHA-256. No new restore or source database migration was performed. |
+
+The public English hero screenshot contains an isolated synthetic CMS profile image, while the Arabic profile uses the static silhouette. This is test content, not evidence of final portrait approval or a CSS defect. No actual owner content, asset rights, visual approval, physical-device, screen-reader, non-Chromium, Lighthouse or field INP check is claimed. The isolated cluster and test servers were stopped. These technical passes satisfy the owner's condition for **local Phase 7 preparation in a separate chat**; they do not authorize deployment or indexing.
+
+
 ## Phase 6 local optimization — 2 December 2026
 
 Final web build: `evidence/phase-6-final-web-build-2026-12-02` (new isolated directory). Strict web/API/admin TypeScript, web build, Prisma validation and geometry 5/5 passed. The public browser report `evidence/review-2026-12-02T00-51-58-750Z/results.json` passed 18/18, including data saver, reduced motion and failure fallbacks. Ten EN/AR responsive layouts had no overflow, page error or automated axe WCAG A/AA violation. `tests/phase6-seo.mjs` passed against the isolated published API with indexing disabled and enabled, including true translated project slugs, robots/sitemap, structured metadata, compression and security headers. Mobile performance conditions and baseline comparison are in `PERFORMANCE_REPORT.md`; final evidence is `evidence/performance-2026-12-02T00-51-11-025Z/results.json`. API 3/3, admin 11/11 and Phase 5 integration 11/11 remain the immediately preceding handoff evidence; the Phase 6 changes did not alter those interfaces. No physical device, screen reader, non-Chromium engine, Lighthouse score or field INP was tested.

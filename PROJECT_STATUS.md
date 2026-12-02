@@ -1,5 +1,12 @@
 # Project status
 
+## Phase 7 local transition authorized after Phase 6 recheck — 2 December 2026
+
+Source: owner's instruction «تست كلشي واذا كل الامور تمام انتقل للمرحلة يلي بعدها بشات منفصلة». This Phase 6 coordination chat rechecked clean `9a1380a` and found no failing product workflow in the executed technical suite. API 3/3, integration 11/11, admin browser 11/11, public browser 18/18, geometry 5/5, SEO, strict TypeScript, Prisma validation and fresh isolated builds passed. EN/AR layout and automated accessibility checks passed without overflow or page exceptions. Mobile lab median LCP was 1,496 ms EN / 1,400 ms AR. The retained backup hash and 28 restored media hashes matched. Full paths and conditions are in `TEST_REPORT.md`. The isolated database cluster and test servers were stopped.
+
+The condition authorizes **local Phase 7 testing and production preparation in a separate chat**. The new chat is the Phase 7 coordinator; no parallel assignments are active. It must inspect Git and records before branching or editing. Four high Prisma-chain advisories, Phase 2/4 visual approval, actual content and image rights, privacy/retention, hosting/storage/domain, production backups and security remain open. The English test screenshot includes synthetic CMS profile media and is not visual approval. No production deployment or public indexing is authorized.
+
+
 ## Phase 6 local optimization delivered — 2 December 2026
 
 Coordinator: `06 - Optimization` on `codex/phase-6`, branched from the clean Phase 5 checkpoint `427655f`. No parallel assignments. Local scope covered WebGL/mobile scheduling and fallback, compressed and cached assets, social art, technical SEO, accessibility checks and public server security headers. No real portrait, client media or production data was published. See `PERFORMANCE_REPORT.md` and `SECURITY_REPORT.md`.

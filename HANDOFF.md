@@ -1,4 +1,18 @@
-# Technical handoff — Phase 6 local delivery
+# Technical handoff — Phase 7 local start
+
+**2 December 2026.** The owner requested a full Phase 6 recheck and, if technically passing, the next phase in a separate chat. The recheck passed; local Phase 7 testing and production preparation is authorized in the new chat. The new chat is coordinator, with no parallel assignments. It must inspect the current Git branch/HEAD, records and protected local state before work. Phase 2/4 visuals, real content/media rights, privacy/retention, indexing and deployment remain separate gates.
+
+## Resume from this evidence
+
+Canonical root: `C:\Projects\Personal\moaz_portfolio`. Read `AGENTS.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `MASTER_PROMPT.md` §§22–26, `TEST_REPORT.md`, `PERFORMANCE_REPORT.md`, `SECURITY_REPORT.md`, `ARCHITECTURE.md` and the relevant discovery/content/asset reports. The Phase 6 source checkpoint was `9a1380a` on `codex/phase-6`; the recheck record adds a local handoff commit. Fresh builds: `evidence/phase-6-recheck-web-build-2026-12-02` and `evidence/phase-6-recheck-admin-build-2026-12-02`.
+
+Final recheck evidence: `evidence/phase-5-integration-2026-12-02T00-56-46-032Z/report.json` (11/11), `evidence/phase-4-admin-review-2026-12-02T00-57-08-806Z/report.json` (11/11; 40 layouts), `evidence/review-2026-12-02T00-58-01-014Z/results.json` (18/18; ten layouts), and `evidence/performance-2026-12-02T00-58-53-056Z/results.json` (median LCP EN 1,496 ms / AR 1,400 ms). API 3/3, geometry 5/5, SEO indexable/noindex checks, strict web/API/admin TypeScript, Prisma validation and isolated builds passed. Backup SHA-256 and 28 media restore hashes matched; four migrations exist in the prior isolated restore. The test cluster and servers were stopped. The English hero capture shows synthetic CMS profile media, so it is not final visual approval.
+
+## Next authorized action and gates
+
+Start **local Phase 7** under the original brief: complete testing, visual review and fixes, production configuration and documentation, backup/restore procedures and final reporting. Do not deploy or enable public indexing. Four high Prisma-chain advisories, actual bilingual case claims/roles, portrait/client publication rights, current résumé/PDF, contact/Academy destinations, privacy/retention, storage/host/domain, offsite backups, visual approval and independent production security remain open. No physical device, screen reader, non-Chromium engine, Lighthouse score or field INP is claimed. Preserve original assets, all retained evidence, Git history and excluded browser/CDP data.
+
+## Historical Phase 6 delivery note
 
 **2 December 2026.** `codex/phase-6` contains the local optimization from clean Phase 5 checkpoint `427655f`. Coordinator: `06 - Optimization`; no parallel assignments. The phase is ready for owner review. Do not start Phase 7, enable public indexing or deploy without separate authorization.
 

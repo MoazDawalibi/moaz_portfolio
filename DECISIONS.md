@@ -1,6 +1,11 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 6 local optimization is delivered for owner review. Phase 2/4 visual approval, real content/media rights, retention policy, Prisma remediation and production deployment remain pending. Historical approvals retain their original scope.**
+**Current state, 2 December 2026: Phase 6 was locally rechecked and the owner's condition authorizes local Phase 7 in a separate chat. Phase 2/4 visual approval, real content/media rights, retention policy, Prisma remediation and production deployment remain pending. Historical approvals retain their original scope.**
+
+## 2 December 2026 — Phase 6 recheck and Phase 7 local authorization
+
+Source: owner's instruction «تست كلشي واذا كل الامور تمام انتقل للمرحلة يلي بعدها بشات منفصلة». The clean `9a1380a` handoff passed the executed API, integration, admin/public browser, SEO, performance, typecheck/build, Prisma, geometry and retained recovery-hash checks described in `TEST_REPORT.md`. A failed admin build command was a CLI argument error; a fresh isolated build passed with the correct invocation. The English public screenshot contains synthetic CMS media and does not resolve visual or portrait rights approval. This meets the condition for **local Phase 7 testing and production preparation in a new chat**. It does not approve real content, public indexing, production security or deployment. Four high Prisma-chain advisories remain a production gate. This recheck introduces no new product or architectural decision.
+
 
 ## 2 December 2026 — Phase 6 local implementation decisions
 
