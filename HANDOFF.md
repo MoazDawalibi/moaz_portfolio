@@ -1,4 +1,12 @@
-# Technical handoff — Phase 7 local start
+# Technical handoff — Phase 7 local preparation complete
+
+**2 December 2026.** Coordinator `07 - Testing and Production Preparation` delivered local Phase 7 on `codex/phase-7` from clean handoff `451c0ca`; no parallel assignments. Read `FINAL_PROJECT_REPORT.md`, `TEST_REPORT.md`, `PERFORMANCE_REPORT.md`, `SECURITY_REPORT.md`, `DEPLOYMENT_GUIDE.md` and `BACKUP_RESTORE.md` first. The original portfolio, prior evidence and test database/media remain retained. No production deployment or indexing was performed.
+
+Final local checks: API 3/3, integration 11/11 (`evidence/phase-5-integration-2026-12-02T01-04-23-706Z/report.json`), admin 11/11 and 40 layouts (`evidence/phase-4-admin-review-2026-12-02T01-10-54-497Z`), public 18/18 and ten bilingual layouts (`evidence/review-2026-12-02T01-07-49-228Z/results.json`), SEO, geometry 5/5, strict TypeScript, Prisma validation and fresh isolated builds. Two mobile performance series are retained at `evidence/performance-2026-12-02T01-09-07-970Z/results.json` and `evidence/performance-2026-12-02T01-14-12-473Z/results.json`; one lab interaction spike did not recur. Retained dump SHA-256 and archive listing rechecked; previous isolated restore and 28-media hash proof remain retained. Isolated PostgreSQL cluster and test servers stopped.
+
+The admin browser runner now supports `ADMIN_TEST_PORT` (default 5194) and preflights its ports; an unrelated service occupied 5174 during the first failed attempt. Visual captures contain synthetic CMS media and accumulated generated records. Owner Phase 2/4 visual approval, real claims/asset rights, current résumé and destinations, privacy/retention, four high Prisma advisories, selected host/storage/domain, offsite recovery, independent security and explicit production release/indexing authorization remain open. Next action: owner reviews those gates and the concrete runbooks; after resolution, perform production-specific validation and seek separate exact-target release approval.
+
+## Historical Phase 7 start handoff
 
 **2 December 2026.** The owner requested a full Phase 6 recheck and, if technically passing, the next phase in a separate chat. The recheck passed; local Phase 7 testing and production preparation is authorized in the new chat. The new chat is coordinator, with no parallel assignments. It must inspect the current Git branch/HEAD, records and protected local state before work. Phase 2/4 visuals, real content/media rights, privacy/retention, indexing and deployment remain separate gates.
 

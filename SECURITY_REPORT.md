@@ -1,5 +1,11 @@
 # Phase 3 security review
 
+## Phase 7 local recheck — 2 December 2026
+
+The isolated API suite passed 3/3, and integration/admin browser checks passed 11/11 each. The public browser suite passed 18/18 with no automated axe A/AA violations in ten EN/AR layouts. The SEO check proved default noindex behavior and an explicitly configured synthetic indexable state; no public indexing was enabled. `npm audit --omit=dev` again reported **four high, zero critical** advisories in `prisma`, `@prisma/config`, `deepmerge-ts` and `effect`. No dependency upgrade was applied without migration and compatibility review.
+
+Production acceptance remains blocked by those advisories, an actual host/proxy and same-site cookie/CORS review, final CSP, independent security/abuse testing, approved retention/deletion policy, offsite recovery, secrets/ACL verification and real asset/content rights. The prepared `DEPLOYMENT_GUIDE.md` is a review draft, not evidence of deployed security.
+
 ## Phase 6 local review — 2 December 2026
 
 The public web server now sends `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a restrictive camera/microphone/geolocation `Permissions-Policy`. Search indexing remains disabled unless an explicit flag and valid HTTPS site URL are both configured. Published-only sitemap content and canonical links were tested against isolated synthetic data. Existing API authentication, validation, private media and inquiry controls were not changed.

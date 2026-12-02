@@ -1,5 +1,14 @@
 # Project status
 
+## Phase 7 local preparation delivered — 2 December 2026
+
+Coordinator: `07 - Testing and Production Preparation` on `codex/phase-7`, branched from clean Phase 6 handoff `451c0ca`. No parallel assignments. Scope: full local recheck, actual screenshot review, repair of admin browser test port collision, production configuration/deployment and backup/isolated-restore runbooks, final acceptance record and local checkpoint. The original portfolio, prior Git history, retained evidence, database and media were preserved; browser/CDP exclusions remained in force. No production service, public indexing or real publication content was changed.
+
+Evidence: strict web/API/admin TypeScript, fresh isolated builds, Prisma validation and geometry 5/5 passed. API 3/3, integration 11/11, admin 11/11 across 40 layouts, public browser 18/18 across ten EN/AR layouts, and SEO noindex/synthetic-indexable checks passed. The two three-run mobile labs measured median LCP 1,916/1,580 ms and 1,244/1,400 ms EN/AR under recorded throttling; one 664 ms Arabic lab interaction spike did not repeat. The retained PostgreSQL archive hash and readable table of contents were reverified; the prior isolated restore/28-media proof is retained. The test cluster was stopped. Full paths and conditions: `TEST_REPORT.md`, `PERFORMANCE_REPORT.md`, `FINAL_PROJECT_REPORT.md`.
+
+Visual review sampled rendered desktop/mobile public and admin captures. The English test hero uses a synthetic dark CMS image; repeated tests populated extra project/social records. These are test-data limitations, not owner visual approval. `DEPLOYMENT_GUIDE.md` and `BACKUP_RESTORE.md` are reviewable drafts; no selected host or production restore was exercised. Approval state: local Phase 7 preparation is complete, **production acceptance remains pending**. Four high Prisma-chain advisories; owner Phase 2/4 visual approval, real bilingual claims/roles, portrait/client rights, current résumé/contact/Academy destinations, privacy/retention, hosting/storage/domain, offsite backups, independent security and actual deployment/indexing permission remain open. Next action is owner review and resolution of these exact gates, then production-specific validation and separate release approval.
+
+
 ## Phase 7 local transition authorized after Phase 6 recheck — 2 December 2026
 
 Source: owner's instruction «تست كلشي واذا كل الامور تمام انتقل للمرحلة يلي بعدها بشات منفصلة». This Phase 6 coordination chat rechecked clean `9a1380a` and found no failing product workflow in the executed technical suite. API 3/3, integration 11/11, admin browser 11/11, public browser 18/18, geometry 5/5, SEO, strict TypeScript, Prisma validation and fresh isolated builds passed. EN/AR layout and automated accessibility checks passed without overflow or page exceptions. Mobile lab median LCP was 1,496 ms EN / 1,400 ms AR. The retained backup hash and 28 restored media hashes matched. Full paths and conditions are in `TEST_REPORT.md`. The isolated database cluster and test servers were stopped.
@@ -91,8 +100,8 @@ Coordinator: `02 - Frontend` (this chat). The owner's attached Phase 2 execution
 | 3 · Backend and database | Local implementation complete; review pending | PHASE_3_REPORT.md, TEST_REPORT.md and isolated restore evidence |
 | 4 · Admin dashboard | Local implementation complete; owner review pending | PHASE_4_REPORT.md, TEST_REPORT.md and bilingual screenshots |
 | 5 · Integration | Local technical implementation complete; owner review pending | PHASE_5_REPORT.md, TEST_REPORT.md and isolated EN/AR integration evidence |
-| 6 · Optimization | Pending | Performance, accessibility and SEO on target devices |
-| 7 · Testing and production preparation | Pending | Acceptance, operations and rollback/restore evidence |
+| 6 · Optimization | Local delivery complete; release gates open | `PERFORMANCE_REPORT.md`, `SECURITY_REPORT.md` |
+| 7 · Testing and production preparation | Local preparation complete; production acceptance pending | `FINAL_PROJECT_REPORT.md`, `DEPLOYMENT_GUIDE.md`, `BACKUP_RESTORE.md` |
 
 ## Coordination and delivered scope
 

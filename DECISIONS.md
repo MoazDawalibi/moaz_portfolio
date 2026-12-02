@@ -1,6 +1,13 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 6 was locally rechecked and the owner's condition authorizes local Phase 7 in a separate chat. Phase 2/4 visual approval, real content/media rights, retention policy, Prisma remediation and production deployment remain pending. Historical approvals retain their original scope.**
+**Current state, 2 December 2026: Local Phase 7 testing and production preparation are delivered for review. Production acceptance, Phase 2/4 visuals, real content/media rights, retention policy, Prisma remediation and deployment/indexing approval remain pending. Historical approvals retain their original scope.**
+
+## 2 December 2026 — Phase 7 local decisions and unresolved owner gates
+
+Source: the owner's conditional instruction to begin the next phase in a separate chat after the passing Phase 6 recheck. This phase introduced no new owner product, hosting, publication or deployment approval. Routine test decision: give `tests/admin-browser.mjs` a selectable isolated admin port (default 5194) and fail before test writes when the admin or API port is occupied; an unrelated service on 5174 caused a false test target. `TEST_REPORT.md` records the failure and passing rerun. Routine documentation decision: keep production configuration, migration, backup/restore and rollback as review drafts in `DEPLOYMENT_GUIDE.md` and `BACKUP_RESTORE.md` until exact resources and approvals exist.
+
+The final acceptance record is `FINAL_PROJECT_REPORT.md`. Visual approval needs an approved, clean editorial dataset; synthetic profile media and accumulated test projects/social labels cannot prove final appearance. Four high Prisma-chain advisories, real content/rights, privacy/retention, host/storage/domain, offsite backups, independent production security and exact release/indexing approval remain open. No production change was performed.
+
 
 ## 2 December 2026 — Phase 6 recheck and Phase 7 local authorization
 

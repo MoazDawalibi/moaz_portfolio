@@ -1,4 +1,8 @@
-# Moaz Dawalibi portfolio — local Phase 5 integration
+# Moaz Dawalibi portfolio — local Phase 7 preparation
+
+Phase 7 local testing and production documentation are recorded in `FINAL_PROJECT_REPORT.md`, `TEST_REPORT.md`, `DEPLOYMENT_GUIDE.md` and `BACKUP_RESTORE.md`. The local suites pass under their recorded isolated conditions. Real content/rights, Phase 2/4 visual approval, four high Prisma-chain advisories, production security and offsite recovery remain open. No production deployment or public indexing is authorized. Use `ADMIN_TEST_PORT` (default 5194) for the admin browser runner; it checks that its ports are free before creating test data. The TypeScript-backed full integration runner is invoked with `node --import tsx tests/phase5-integration.mjs` and the exact isolated test environment documented in `TEST_REPORT.md`.
+
+## Historical Phase 5 setup
 
 Phase 5 connects the public SSR routes to published API/CMS revisions and the four-step inquiry form to durable API persistence. Set `PUBLIC_API_URL` for the web server to the exact API origin (see `apps/web/.env.example`); it is required for public content. Use a newly named isolated PostgreSQL test database and media roots for local work. No real portrait, client media or unapproved factual claim was published. The local preview remains loopback-only and noindex. See `PHASE_5_REPORT.md` and `TEST_REPORT.md` for checks, limits and recovery evidence. Production deployment and Phase 6 are separate gates.
 

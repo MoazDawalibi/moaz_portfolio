@@ -1,5 +1,17 @@
 # Phase 6 local performance and discoverability report
 
+## Phase 7 local recheck — 2 December 2026
+
+A new immutable web build at `evidence/phase-7-web-build-2026-12-02` was measured in headless Chrome 158 against the isolated published API. Conditions matched the Phase 6 mobile lab: 390×844, DPR 1, touch emulation, 4× CPU slowdown, 150 ms latency, 1.6 Mbps download and 750 Kbps upload, three cold contexts with cache disabled per locale. `evidence/performance-2026-12-02T01-09-07-970Z/results.json` records every run.
+
+| Median | EN | AR |
+| --- | ---: | ---: |
+| LCP | 1,916 ms | 1,580 ms |
+| CLS | 0 | 0.0043 |
+| Transferred bytes | 321,164 | 518,653 |
+
+The LCP medians remain below the brief's 2.5 s lab target, but are slower than the immediately preceding Phase 6 handoff (1,496/1,400 ms). The isolated database now contains more published synthetic projects and social labels from repeated test runs, so these captures are not a controlled same-content comparison. One Arabic run recorded a 664 ms lab event duration and a 445 ms long task; the other two Arabic maxima were 72/40 ms. A single repeat under the same settings, retained at `evidence/performance-2026-12-02T01-14-12-473Z/results.json`, measured median LCP 1,244 ms EN / 1,400 ms AR and maximum measured interaction 56 ms for both locales. The spike did not repeat, but its cause is unknown. Use stable approved content and target devices for release performance acceptance. The lab event entries are not field INP, and no Lighthouse score or real-device GPU result is claimed.
+
 **2 December 2026.** This report compares the Phase 5 recheck baseline with the final Phase 6 local build. The site remains unapproved for production.
 
 ## Mobile lab

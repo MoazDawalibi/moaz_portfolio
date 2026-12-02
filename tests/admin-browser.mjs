@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { randomBytes, randomUUID } from "node:crypto";
 import { spawn } from "node:child_process";
 import { mkdir, writeFile } from "node:fs/promises";
+import { createServer } from "node:net";
 import { join, resolve } from "node:path";
 import { chromium, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -10,10 +11,29 @@ import argon2 from "argon2";
 
 const databaseUrl = process.env.DATABASE_URL;
 const mediaRoot = process.env.API_TEST_MEDIA_ROOT;
+const adminPort = Number(process.env.ADMIN_TEST_PORT ?? 5194);
+assert(Number.isInteger(adminPort) && adminPort > 0 && adminPort <= 65535, "Set a valid ADMIN_TEST_PORT.");
+const adminBase = `http://127.0.0.1:${adminPort}`;
+assert.notEqual(adminPort, 5180, "Admin and API test ports must differ.");
+async function assertPortFree(port) {
+  const server = createServer();
+  try {
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(port, "127.0.0.1", resolve);
+    });
+  } catch (error) {
+    throw new Error(`Port ${port} is already in use; choose a free ADMIN_TEST_PORT and retry.`, { cause: error });
+  } finally {
+    if (server.listening) await new Promise((resolve) => server.close(resolve));
+  }
+}
 assert(
   databaseUrl && mediaRoot,
   "Set isolated DATABASE_URL and API_TEST_MEDIA_ROOT.",
 );
+await assertPortFree(5180);
+await assertPortFree(adminPort);
 const output = resolve(
   `evidence/phase-4-admin-review-${new Date().toISOString().replace(/[:.]/g, "-")}`,
 );
@@ -59,7 +79,7 @@ try {
     DATABASE_URL: databaseUrl,
     PRIVATE_MEDIA_ROOT: join(mediaRoot, "ui-private"),
     PUBLIC_MEDIA_ROOT: join(mediaRoot, "ui-public"),
-    ADMIN_ORIGIN: "http://127.0.0.1:5174",
+    ADMIN_ORIGIN: adminBase,
     PUBLIC_ORIGIN: "http://127.0.0.1:5173",
   });
   run(
@@ -68,7 +88,7 @@ try {
       "--host",
       "127.0.0.1",
       "--port",
-      "5174",
+      String(adminPort),
       "--strictPort",
       "--config",
       "apps/admin/vite.config.ts",
@@ -76,7 +96,7 @@ try {
     { VITE_API_URL: "http://127.0.0.1:5180" },
   );
   await ready("http://127.0.0.1:5180/health/ready");
-  await ready("http://127.0.0.1:5174/en/overview");
+  await ready(`${adminBase}/en/overview`);
   assert.equal(
     (await fetch("http://127.0.0.1:5180/v1/admin/overview")).status,
     401,
@@ -90,7 +110,7 @@ try {
   });
   const page = await context.newPage();
   page.on("pageerror", (error) => report.errors.push(error.message));
-  await page.goto("http://127.0.0.1:5174/en/overview");
+  await page.goto(`${adminBase}/en/overview`);
   await expect(
     page.getByRole("heading", { name: "Shape the story." }),
   ).toBeVisible();
@@ -173,7 +193,7 @@ try {
     for (const width of [1440, 390]) {
       await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
       for (const screen of screens) {
-        await page.goto(`http://127.0.0.1:5174/${locale}/${screen}`);
+        await page.goto(`${adminBase}/${locale}/${screen}`);
         await expect(page.locator("main h1")).toBeVisible();
         await page.evaluate(() => document.fonts.ready);
         const overflow = await page.evaluate(
@@ -200,7 +220,7 @@ try {
     }
   }
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("http://127.0.0.1:5174/en/inquiries");
+  await page.goto(`${adminBase}/en/inquiries`);
   await page.locator(".inquiry-row").first().click();
   await expect(page.locator(".detail")).toBeVisible();
   await page.getByLabel("Internal note").fill("Browser workflow note");
@@ -213,11 +233,11 @@ try {
       .first(),
   ).toBeVisible();
   report.checks.push("Inquiry detail and internal note from UI");
-  await page.goto("http://127.0.0.1:5174/en/media");
+  await page.goto(`${adminBase}/en/media`);
   await page.locator(".media-tile").first().click();
   await expect(page.locator(".media-detail")).toContainText("Usage");
   report.checks.push("Protected media inspection from UI");
-  await page.goto("http://127.0.0.1:5174/ar/inquiries");
+  await page.goto(`${adminBase}/ar/inquiries`);
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.locator("main h1")).toContainText("لكل محادثة سجل");
   report.checks.push("Arabic RTL admin navigation");
