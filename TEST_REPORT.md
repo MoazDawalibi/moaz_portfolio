@@ -1,5 +1,23 @@
 # Phase 3 test report
 
+## Phase 4 handoff recheck — 2 December 2026
+
+At clean `codex/phase-4` handoff `e1e8aa5`, the owner requested a full technical recheck before Phase 5. All executed checks passed:
+
+| Check | Result and evidence |
+| --- | --- |
+| Source/schema | Web, admin and API strict TypeScript; Prisma schema validation; five geometry tests passed. No source or protected baseline changed during testing. |
+| API | Three HTTP/PostgreSQL integration tests passed again against the retained isolated loopback cluster, including authorization, publication, inquiry persistence, private attachments and failure paths. |
+| Admin browser | Eleven real workflows and 40 layouts (ten screens × EN/AR × 1440/390 px) passed with zero horizontal overflow, page errors or axe A/AA violations. `evidence/phase-4-admin-review-2026-12-02T00-08-06-900Z/report.json` and 40 screenshots. |
+| Public browser | Six Phase 2 behavior checks and ten layouts passed with zero overflow, page errors or axe violations: `evidence/phase-2-review-2026-12-02T00-08-58-114Z`. Seventeen retained browser behavior checks and ten layouts also passed: `evidence/review-2026-12-02T00-09-53-850Z`. The public site was served from its retained production build; it was not overwritten. |
+| Admin build | Fresh Vite production build succeeded into the new immutable evidence target `evidence/phase-4-admin-build-recheck-2026-12-02`; existing `apps/admin/dist` was not overwritten. |
+| Mobile lab | Three cold runs per locale under 390×844, DPR 1, 4× CPU, 150 ms latency and 1.6 Mbps download: median LCP EN 2,080 ms / AR 2,264 ms; median CLS EN 0 / AR 0.0062. `evidence/performance-2026-12-02T00-11-14-675Z/results.json`. These are lab observations, not field or physical-device certification. |
+| Backup/restore | Earlier Phase 4 dump still matched its documented SHA-256 and `pg_restore -l` read the archive. Fresh `pg_dump -Fc`: `evidence/phase-4-recheck-backup-2026-12-02.dump`, SHA-256 `1DAFDD91C380CA6A742983D4D8AA434D2EB53C3AC8522BB4201A4877F7FED9B6`. `pg_restore --exit-on-error` into newly named `moaz_phase4_recheck_restore` passed with 4 migrations, 5 test inquiries, 10 media rows, 8 content items and 14 test admins. Restored `/health/ready` and `/v1/public/en/projects` both returned 200. |
+| Media recovery | 15 files (5 private, 10 public) copied from exact isolated test media roots to `evidence/phase-4-recheck-media-restore-2026-12-02`; every source/target SHA-256 matched. Manifest: `evidence/phase-4-recheck-media-restore-manifest-2026-12-02.json`. Same-drive evidence is not disaster recovery. |
+| Dependencies | `npm audit` still reported four high advisories (`prisma`, `@prisma/config`, `deepmerge-ts`, `effect`), none critical. No forced upgrade or production packaging occurred. |
+
+The isolated PostgreSQL cluster, API/admin test servers and public preview were stopped after verification. Browser profiles and CDP data were not inventoried or copied. Phase 2/4 visual approval, real content/media rights, privacy retention, physical-device and production security checks remain open. The passing local technical recheck supports the owner's separate authorization to begin local Phase 5, not a deployment claim.
+
 ## Phase 4 verification — 2 December 2026
 
 Fresh isolated PostgreSQL 16 target: `evidence/phase-4-isolated-postgres-2026-12-02` at loopback port 55494, database `moaz_phase4_test`. Four reviewed migrations applied, including additive project links and résumé content kinds. No pre-existing project database, Docker object or production service was touched. The cluster was stopped after testing; its directories and failed-run evidence remain retained.

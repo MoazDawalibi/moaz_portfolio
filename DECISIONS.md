@@ -1,6 +1,10 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 4 is locally implemented for owner review on `codex/phase-4`. Phase 2 visual approval, publication rights, Phase 5 and production deployment remain pending. The historical approval statements below retain their original scope.**
+**Current state, 2 December 2026: Phase 4 is locally implemented and technically reverified; the owner authorized local Phase 5 in a separate chat. Phase 2/4 visual approval, publication rights and production deployment remain pending. The historical approval statements below retain their original scope.**
+
+## 2 December 2026 — Phase 4 recheck and Phase 5 authorization
+
+Source: owner's instruction «تست كلشي واذا كل الامور تمام انتقل للمرحلة الخامسة بشات منفصلة». The Phase 4 checkout was clean at `e1e8aa5`. Web/admin/API TypeScript, Prisma schema, five geometry tests, three HTTP/PostgreSQL API tests, 11 admin browser workflows across 40 EN/AR layouts, six Phase 2 public checks, 17 public browser checks, a fresh admin build and mobile-lab performance all passed. A fresh logical backup was restored into a newly named target with API smoke; 15 isolated media files were hash-verified. The isolated cluster and preview were stopped. This meets the owner's condition for starting **local Phase 5 integration in a separate chat**. The authorization does not constitute visual approval of Phases 2 or 4, clearance of portrait/client media or claims, inquiry retention/privacy approval, or production deployment approval. Four high Prisma-chain advisories remain a production gate. Exact evidence is in `TEST_REPORT.md`.
 
 ## 2 December 2026 — Phase 4 local implementation and review
 

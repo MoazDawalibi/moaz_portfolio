@@ -1,5 +1,11 @@
 # Project status
 
+## Phase 5 transition authorized after Phase 4 recheck — 2 December 2026
+
+Source: owner's instruction «تست كلشي واذا كل الامور تمام انتقل للمرحلة الخامسة بشات منفصلة». This Phase 4 coordination chat rechecked the clean handoff `e1e8aa5` and completed the local technical checks recorded in `TEST_REPORT.md`; all executed tests passed. The owner therefore authorized **local Phase 5 integration in a separate chat**. The new chat is the Phase 5 coordinator; no parallel assignments are active yet. It should inspect Git and the current records, then own `apps/web` integration with published API content, inquiry submission, media and bilingual workflows, with necessary coordinated `apps/api`/`packages/shared` changes. Use only isolated test data and cleared content. This authorization is not Phase 2/4 visual approval, publication-rights approval or production deployment permission.
+
+Recheck evidence: API tests 3/3, geometry 5/5, Phase 2 public behavior checks 6/6, retained public browser checks 17/17, admin browser workflows 11/11; 40 admin and 20 public EN/AR responsive combinations had no horizontal overflow, page errors or automated axe violations. Web/admin/API TypeScript, Prisma validation and a fresh admin build passed. Mobile-lab median LCP was 2.080 s EN / 2.264 s AR. A fresh logical backup was hash-verified and restored to a newly named database with API smoke; 15 isolated media files matched their copied hashes. The test cluster and local preview were stopped. Four high Prisma-chain advisories and the owner content/rights, privacy/retention, hosting and visual gates remain open.
+
 ## Phase 4 local delivery — 2 December 2026
 
 Coordinator: `04 - Admin Dashboard` on `codex/phase-4`, branched from clean Phase 3 handoff `f87bbcd`. No parallel assignments. This chat owns `apps/admin`, necessary `apps/api` and `packages/shared` changes, Phase 4 tests and documentation. Authorized scope is a private bilingual CMS and inquiry management using only isolated test data. Phase 2 visual approval, publication rights, Phase 5 integration and production deployment remain separate gates. The public web fixture and disabled inquiry form stay untouched.
@@ -8,7 +14,7 @@ Delivered: `apps/admin` private EN/AR dashboard, real authenticated overview and
 
 Evidence: implementation checkpoint `5c1af31` on `codex/phase-4`. Four migrations and API/admin strict TypeScript passed; admin build and three HTTP/PostgreSQL API tests passed. The final browser run covered 11 real workflows and 40 layouts (ten screens × EN/AR × 1440/390 px) with no overflow, page exceptions or automated axe violations. Logical backup SHA-256, restore to a newly named database, application smoke and 12-file media hash comparison passed. The isolated Phase 4 cluster was stopped, and all test evidence retained under `evidence/`. See `TEST_REPORT.md` for exact paths/results.
 
-Approval state: the local Phase 4 implementation is complete for review. The owner has not yet visually approved Phase 2 or Phase 4, cleared publication rights/content, authorized Phase 5, or authorized deployment. Inquiry deletion is held until retention policy approval; notification delivery has no provider. Four high Prisma-chain advisories remain a production gate. Next action is owner review of this CMS and outstanding content/security decisions. Do not start Phase 5 or publish from this checkpoint without separate authorization.
+Approval state: the local Phase 4 implementation is complete for review. The later owner instruction authorizing local Phase 5 in a separate chat is recorded above. The owner has not yet visually approved Phase 2 or Phase 4, cleared publication rights/content or authorized deployment. Inquiry deletion is held until retention policy approval; notification delivery has no provider. Four high Prisma-chain advisories remain a production gate.
 
 **Historical Phase 3 handoff:** Phase 3 was locally implemented and reverified on `codex/phase-3`, enabling the separately authorized Phase 4 work above. Phase 1.1 Direction B remains the approved design foundation.
 
@@ -52,7 +58,7 @@ Coordinator: `02 - Frontend` (this chat). The owner's attached Phase 2 execution
 | 2 · Public website | Local implementation complete; owner visual review pending | PHASE_2_REPORT.md and actual EN/AR evidence |
 | 3 · Backend and database | Local implementation complete; review pending | PHASE_3_REPORT.md, TEST_REPORT.md and isolated restore evidence |
 | 4 · Admin dashboard | Local implementation complete; owner review pending | PHASE_4_REPORT.md, TEST_REPORT.md and bilingual screenshots |
-| 5 · Integration | Pending | Publishing, résumé and inquiry workflows |
+| 5 · Integration | Authorized locally in a separate chat; implementation pending | Published content, résumé/media and durable inquiry workflows |
 | 6 · Optimization | Pending | Performance, accessibility and SEO on target devices |
 | 7 · Testing and production preparation | Pending | Acceptance, operations and rollback/restore evidence |
 
