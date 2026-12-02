@@ -1,6 +1,21 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 3 is locally implemented and reverified; the owner authorized Phase 4 in a separate chat. Phase 2 is locally implemented and awaiting separate owner visual approval. Phase 5 and production deployment are not authorized. The historical approval statements below retain their original scope.**
+**Current state, 2 December 2026: Phase 4 is locally implemented for owner review on `codex/phase-4`. Phase 2 visual approval, publication rights, Phase 5 and production deployment remain pending. The historical approval statements below retain their original scope.**
+
+## 2 December 2026 — Phase 4 local implementation and review
+
+Source: owner's Phase 4 transition instruction recorded below; the choices in this entry are routine local implementation decisions within that scope, not owner approval of publication, Phase 5 or deployment.
+
+| Decision | Rationale and affected paths |
+| --- | --- |
+| Build a separate bilingual private React/Vite CMS with custom editorial controls | Keeps the public SSR bundle independent and gives the single administrator an original MD interface. Native semantic controls and a small typed API client avoid the proposed Ant Design/TanStack theme/cache weight for this bounded workflow. `apps/admin`, `ARCHITECTURE.md`. |
+| Keep locale-specific drafts and explicit publication | Preserves approved publication isolation; six homepage keys and initiative/profile/settings keys are fixed while journey/résumé entries use stable keys. `apps/admin`, `packages/shared`, `apps/api/src/admin.ts`. |
+| Add strict kind-specific content data and publication-reference checks | Prevents unknown JSON fields, unsafe URLs and references to unapproved media or unpublished projects. Published references block project archive/unpublish. `packages/shared`, `apps/api/src/admin-extras.ts`. |
+| Add project external/video URL columns and résumé summary/project content kinds through additive migrations | Fulfills CMS editing requirements without rewriting earlier data or changing the Phase 2 public fixture boundary. `apps/api/prisma/migrations/202612020003_project_links`, `202612020004_resume_content`. |
+| Retain published media; allow only unused review-asset deletion and confirmed unpublished-project deletion | Protects rights/usage and gives exact-ID confirmation for the supported destructive CMS actions. Replacement creates a new immutable asset. `apps/api/src/admin-extras.ts`, `apps/admin`. |
+| Hold inquiry deletion and notification delivery | The owner has not selected retention or a notification provider. Inquiries can be archived; enabling notification publication returns 409. This is a declared limitation, not a simulated workflow. `apps/api`, `ADMIN_GUIDE.md`. |
+
+The local API, database restore/media checks and 40 bilingual layout captures passed; `PHASE_4_REPORT.md` and `TEST_REPORT.md` give conditions and limits. Four high Prisma-chain advisories remain unresolved, including under `npm audit --omit=dev`. No new owner approval was inferred from test success. The next phase is not authorized by this entry.
 
 ## 2 December 2026 — Phase 3 recheck and Phase 4 authorization
 

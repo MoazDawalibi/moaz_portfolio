@@ -23,6 +23,7 @@ export const projectTranslationSchema = z.object({
   locale: localeSchema, slug: slugSchema, title: text(180), summary: text(500), overview: text(8000),
   value: text(2000), attribution: text(2000), challenge: optional(4000), solution: optional(4000),
   outcome: optional(4000), seoTitle: optional(180), seoDescription: optional(300),
+  externalUrl: z.union([safeUrlSchema, z.literal('')]).default(''), videoUrl: z.union([safeUrlSchema, z.literal('')]).default(''),
 }).strict();
 export const projectWriteSchema = z.object({
   category: text(80), featured: z.boolean().default(false), sortOrder: z.number().int().min(0).max(100000),
@@ -31,3 +32,27 @@ export const projectWriteSchema = z.object({
 }).strict().refine(value => new Set(value.translations.map(item => item.locale)).size === value.translations.length);
 export const statusSchema = z.enum(['NEW', 'UNDER_REVIEW', 'CONTACTED', 'IN_DISCUSSION', 'ACCEPTED', 'REJECTED', 'ARCHIVED']);
 export type InquiryPayload = z.infer<typeof inquirySchema>;
+
+const id = z.string().uuid();
+const link = z.object({ label: text(100), url: safeUrlSchema }).strict();
+const media = z.object({ mediaId: id.optional(), mediaIds: z.array(id).max(12).optional() }).strict();
+export const contentDataSchemas = {
+  PROFILE: media.extend({ professionalTitle: optional(180), heroHeadline: optional(250), heroDescription: optional(1000), email: z.union([z.email(), z.literal('')]).default(''), phone: optional(40), availability: optional(120), links: z.array(link).max(20).default([]) }),
+  HOMEPAGE: media.extend({ visible: z.boolean().default(true), ctaLabel: optional(100), ctaUrl: z.union([safeUrlSchema, z.string().regex(/^\/(?!\/)[a-zA-Z0-9\/_#-]*$/), z.literal('')]).default(''), featuredProjectIds: z.array(id).max(4).default([]), technologies: z.array(text(80)).max(30).default([]) }),
+  EXPERTISE: z.object({ technologies: z.array(text(80)).max(30).default([]), visible: z.boolean().default(true) }).strict(),
+  INITIATIVE: media.extend({ founderRole: optional(180), website: z.union([safeUrlSchema, z.literal('')]).default(''), links: z.array(link).max(20).default([]), services: z.array(text(160)).max(30).default([]), featured: optional(500), visible: z.boolean().default(true) }),
+  JOURNEY: z.object({ date: optional(80), visible: z.boolean().default(true) }).strict(),
+  RESUME_EDUCATION: z.object({ date: optional(80), organization: optional(180), visible: z.boolean().default(true) }).strict(),
+  RESUME_EXPERIENCE: z.object({ date: optional(80), organization: optional(180), visible: z.boolean().default(true) }).strict(),
+  RESUME_CERTIFICATION: z.object({ date: optional(80), organization: optional(180), visible: z.boolean().default(true) }).strict(),
+  RESUME_SKILL: z.object({ visible: z.boolean().default(true) }).strict(),
+  RESUME_LANGUAGE: z.object({ visible: z.boolean().default(true) }).strict(),
+  RESUME_SUMMARY: z.object({ visible: z.boolean().default(true) }).strict(),
+  RESUME_PROJECT: z.object({ projectId: id.optional(), visible: z.boolean().default(true) }).strict(),
+  SETTINGS: media.extend({ siteUrl: z.union([safeUrlSchema, z.literal('')]).default(''), contactEmail: z.union([z.email(), z.literal('')]).default(''), contactPhone: optional(40), defaultLanguage: localeSchema.default('en'), notificationsEnabled: z.boolean().default(false), notificationEmail: z.union([z.email(), z.literal('')]).default(''), privacyText: optional(8000), faviconMediaId: id.optional() }),
+} as const;
+export type ContentKindName = keyof typeof contentDataSchemas;
+export function parseContentData(kind: ContentKindName, data: unknown) {
+  if (data === null || data === undefined) return null;
+  return contentDataSchemas[kind].parse(data);
+}

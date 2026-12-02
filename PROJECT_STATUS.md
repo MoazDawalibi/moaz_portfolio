@@ -1,6 +1,16 @@
 # Project status
 
-**2 December 2026 · Phase 3 backend and database is locally implemented and reverified on `codex/phase-3`.** The owner authorized moving to Phase 4 in a separate chat after this verification. Phase 2 visual approval remains pending; production deployment and Phase 5 are not authorized. The Phase 1.1 Direction B approval remains in force.
+## Phase 4 local delivery — 2 December 2026
+
+Coordinator: `04 - Admin Dashboard` on `codex/phase-4`, branched from clean Phase 3 handoff `f87bbcd`. No parallel assignments. This chat owns `apps/admin`, necessary `apps/api` and `packages/shared` changes, Phase 4 tests and documentation. Authorized scope is a private bilingual CMS and inquiry management using only isolated test data. Phase 2 visual approval, publication rights, Phase 5 integration and production deployment remain separate gates. The public web fixture and disabled inquiry form stay untouched.
+
+Delivered: `apps/admin` private EN/AR dashboard, real authenticated overview and editorial draft/publish workflows for profile, six homepage slots, expertise, BASMA/BASMA Academy, journey, résumé summary/entries/projects/PDF and settings/social links; project CRUD/archive, media review/usage/replacement and inquiry management. API/shared contracts and two additive migrations support the editors. See `PHASE_4_REPORT.md`, `ADMIN_GUIDE.md` and `API_DOCUMENTATION.md`.
+
+Evidence: four migrations and API/admin strict TypeScript passed; admin build and three HTTP/PostgreSQL API tests passed. The final browser run covered 11 real workflows and 40 layouts (ten screens × EN/AR × 1440/390 px) with no overflow, page exceptions or automated axe violations. Logical backup SHA-256, restore to a newly named database, application smoke and 12-file media hash comparison passed. The isolated Phase 4 cluster was stopped, and all test evidence retained under `evidence/`. See `TEST_REPORT.md` for exact paths/results.
+
+Approval state: the local Phase 4 implementation is complete for review. The owner has not yet visually approved Phase 2 or Phase 4, cleared publication rights/content, authorized Phase 5, or authorized deployment. Inquiry deletion is held until retention policy approval; notification delivery has no provider. Four high Prisma-chain advisories remain a production gate. Next action is owner review of this CMS and outstanding content/security decisions. Do not start Phase 5 or publish from this checkpoint without separate authorization.
+
+**Historical Phase 3 handoff:** Phase 3 was locally implemented and reverified on `codex/phase-3`, enabling the separately authorized Phase 4 work above. Phase 1.1 Direction B remains the approved design foundation.
 
 ## Phase 4 authorization and coordination
 
@@ -41,7 +51,7 @@ Coordinator: `02 - Frontend` (this chat). The owner's attached Phase 2 execution
 | 1.1 · Creative refinement | Visually approved by owner, 29 November 2026 | PHASE_1_1_REPORT.md; three studies; bilingual refined prototype, screenshots, motion and performance comparison |
 | 2 · Public website | Local implementation complete; owner visual review pending | PHASE_2_REPORT.md and actual EN/AR evidence |
 | 3 · Backend and database | Local implementation complete; review pending | PHASE_3_REPORT.md, TEST_REPORT.md and isolated restore evidence |
-| 4 · Admin dashboard | Authorized in separate chat; implementation pending | Bilingual content and lead management |
+| 4 · Admin dashboard | Local implementation complete; owner review pending | PHASE_4_REPORT.md, TEST_REPORT.md and bilingual screenshots |
 | 5 · Integration | Pending | Publishing, résumé and inquiry workflows |
 | 6 · Optimization | Pending | Performance, accessibility and SEO on target devices |
 | 7 · Testing and production preparation | Pending | Acceptance, operations and rollback/restore evidence |

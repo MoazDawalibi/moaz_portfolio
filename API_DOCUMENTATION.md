@@ -1,4 +1,6 @@
-# Phase 3 REST API
+# REST API — Phases 3 and 4
+
+**Phase 4 update, 2 December 2026.** The private `apps/admin` React/Vite CMS uses the authenticated routes below. `ADMIN_ORIGIN` must match its exact origin; local default is `http://127.0.0.1:5174`. The admin app's `VITE_API_URL` selects this API. Public `apps/web` remains on Phase 2 fixtures until Phase 5. Four reviewed migrations now exist. No production service is configured.
 
 2 December 2026. Implementation: `apps/api/src`. API is separate from the Phase 2 React Router SSR frontend. Public pages keep their development fixtures and disabled submission until Phase 5 integration. JSON responses contain no draft content or private inquiry data.
 
@@ -6,7 +8,7 @@
 
 1. Install exact locked dependencies with `npm ci` and generate the Prisma client with `npm run db:generate --workspace apps/api`.
 2. Provide `DATABASE_URL`, `PRIVATE_MEDIA_ROOT`, `PUBLIC_MEDIA_ROOT`, `ADMIN_ORIGIN` and `PUBLIC_ORIGIN` through an environment or secret manager. See `apps/api/.env.example`; do not commit a populated `.env`. Media roots must be separate and outside the web application. Bind `HOST=127.0.0.1` for local work.
-3. Review both SQL files, then use `npm run db:deploy --workspace apps/api` against the exact newly provisioned database. Never use `prisma db push` or a production database for exploratory tests.
+3. Review all four SQL migrations, then use `npm run db:deploy --workspace apps/api` against the exact newly provisioned database. Never use `prisma db push` or a production database for exploratory tests.
 4. For the one-time initial account, supply `ADMIN_BOOTSTRAP_EMAIL` and a unique password of at least 16 characters through a protected environment, then run `npm run admin:bootstrap --workspace apps/api`. It refuses when any admin already exists. Clear the bootstrap secrets afterward. No default password is built in.
 5. Start with `npm run start --workspace apps/api`. `/health/live` checks the process; `/health/ready` checks PostgreSQL. Production hosting, HTTPS reverse proxy and secrets are not selected here.
 
@@ -47,4 +49,26 @@ Locales are `en`/`ar`; other locales and unknown published slugs return 404. Inq
 | `GET /v1/admin/attachments/:id` | Authorized private download; no public path. |
 | `PUT /v1/admin/social/:id` | Save or publish a verified safe-protocol link. |
 
-Admin content and project write shapes are validated on the server. `ContentKind` values and relational constraints are in `DATABASE_SCHEMA.md`. No general HTML or script injection endpoint exists; Phase 4 must implement specific editors and validate each `data` structure. Admin login throttles at eight attempts per 15 minutes per IP; inquiries throttle at eight per hour per IP. A shared database counter supports multiple API instances, but production proxy/IP trust and cleanup policy require deployment review.
+Admin content and project write shapes are validated on the server. `ContentKind` values and relational constraints are in `DATABASE_SCHEMA.md`. No general HTML or script injection endpoint exists; the Phase 4 editors validate each `data` structure by kind. Admin login throttles at eight attempts per 15 minutes per IP; inquiries throttle at eight per hour per IP. A shared database counter supports multiple API instances, but production proxy/IP trust and cleanup policy require deployment review.
+
+## Phase 4 administrative additions
+
+Every route below is behind the same session and mutation-origin/CSRF middleware. New content `data` is validated by kind with strict bounded Zod shapes in `packages/shared/src/index.ts`; unknown properties and unsafe URLs return 422. Fixed keys are `PROFILE/main`, `SETTINGS/site`, `INITIATIVE/basma`, `INITIATIVE/basma-academy`, `RESUME_SUMMARY/summary` and the six `HOMEPAGE` keys `hero`, `about`, `work`, `beyond`, `journey`, `contact`. Other expertise, journey and résumé entries use stable slug keys. Publication checks referenced media rights and localized alt text, and referenced projects' publication in the same locale. Hidden published content is omitted from public home/résumé reads.
+
+| Route | Result |
+| --- | --- |
+| `GET /v1/admin/content/status` | Kind/key, archive flag and locale publication states for overview. |
+| `POST /v1/admin/content/:kind/:key/archive` | Archive non-fixed content and unpublish its locales. |
+| `GET /v1/admin/projects/:id` | One project with all draft/published locale revisions and associations. |
+| `POST /v1/admin/projects/:id/archive`, `.../restore` | Hide or restore a project. Archive rejects published-content references. |
+| `DELETE /v1/admin/projects/:id` | Requires matching `X-Confirm-Project-Id`; rejects any published locale or published-content reference. |
+| `GET /v1/admin/media/:id/preview`, `.../usage` | Authenticated review image and references in content, projects and résumé. |
+| `POST /v1/admin/media/:id/replace` | Upload a new review asset; original remains immutable and references do not switch automatically. |
+| `DELETE /v1/admin/media/:id` | Requires matching `X-Confirm-Media-Id`; permits only unused, unapproved review assets. |
+| `GET /v1/admin/resume/documents` | Locale PDF pointers and document metadata. |
+| `GET /v1/admin/social`, `POST /v1/admin/social`, `DELETE /v1/admin/social/:id` | List, add and exact-ID-confirmed delete of social links. Existing `PUT /social/:id` edits. |
+| `GET /v1/admin/inquiries/search?q=&status=&sort=&page=` | Case-insensitive reference/name/email/title search; 50 records per page, status filter, newest/oldest/updated sort. |
+| `POST /v1/admin/inquiries/:id/archive` | Status/history/audit transaction. |
+| `DELETE /v1/admin/inquiries/:id` | 409 while retention and exact-target deletion policy remain unapproved. |
+
+`ProjectRevision` also stores safe optional external and video URLs. Publishing copies those fields with the approved locale revision. Project archive/unpublish rejects published content references. Published settings cannot turn on notification delivery because no provider is configured. Browser DELETE preflight is allowed only for `ADMIN_ORIGIN`. `ADMIN_GUIDE.md` describes the editing workflow and current limitations.

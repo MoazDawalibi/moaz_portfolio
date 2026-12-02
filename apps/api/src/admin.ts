@@ -5,10 +5,11 @@ import { unlink } from 'node:fs/promises';
 import { join } from 'node:path';
 import { z } from 'zod';
 import { ContentKind, Prisma, type PrismaClient } from '@prisma/client';
-import { localeSchema, projectWriteSchema, slugSchema, safeUrlSchema, statusSchema } from '@moaz/shared';
+import { localeSchema, projectWriteSchema, slugSchema, safeUrlSchema, statusSchema, parseContentData } from '@moaz/shared';
 import type { Config } from './config.js';
 import { cookieOptions, hash, rateLimit, requireAdmin, requireMutationProtection, sessionMiddleware, token, type AuthRequest } from './security.js';
 import { checkUpload, getFile, optimizePublic, storeFile } from './media.js';
+import { adminExtraRouter, assertContentPublishable, publishedProjectUsage, validContentKey } from './admin-extras.js';
 
 const fileUpload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 10 * 1024 * 1024, files: 1 } });
 const loginSchema = z.object({ email: z.string().email().max(254), password: z.string().min(1).max(200) }).strict();
@@ -39,6 +40,7 @@ export function adminRouter(db: PrismaClient, config: Config) {
     res.json({ user: { id: req.admin!.id, email: req.admin!.email }, csrf });
   });
   router.use(requireMutationProtection(db, config));
+  router.use(adminExtraRouter(db, config));
   router.post('/auth/logout', async (req: AuthRequest, res) => {
     await db.adminSession.update({ where: { id: req.sessionId! }, data: { revokedAt: new Date() } });
     res.clearCookie('moaz_admin', cookieOptions(config)).sendStatus(204);
@@ -50,8 +52,8 @@ export function adminRouter(db: PrismaClient, config: Config) {
   });
   router.get('/overview', async (_req, res) => {
     const [publishedProjects, draftProjects, inquiries, newInquiries, reviewInquiries, recentActivity] = await Promise.all([
-      db.project.count({ where: { revisions: { some: { state: 'PUBLISHED' } } } }),
-      db.project.count({ where: { revisions: { some: { state: 'DRAFT' } } } }),
+      db.project.count({ where: { archived: false, revisions: { some: { state: 'PUBLISHED' } } } }),
+      db.project.count({ where: { archived: false, revisions: { some: { state: 'DRAFT' }, none: { state: 'PUBLISHED' } } } }),
       db.projectInquiry.count(), db.projectInquiry.count({ where: { status: 'NEW' } }),
       db.projectInquiry.count({ where: { status: 'UNDER_REVIEW' } }),
       db.auditLog.findMany({ select: { action: true, target: true, createdAt: true }, orderBy: { createdAt: 'desc' }, take: 20 }),
@@ -60,10 +62,12 @@ export function adminRouter(db: PrismaClient, config: Config) {
   });
   router.put('/content/:kind/:key/draft/:locale', async (req: AuthRequest, res) => {
     const kind = z.nativeEnum(ContentKind).parse(req.params.kind); const key = slugSchema.parse(req.params.key); const locale = localeSchema.parse(req.params.locale);
+    if (!validContentKey(kind, key)) { res.status(422).json({ error: 'Invalid content slot.' }); return; }
     const data = contentSchema.parse(req.body);
+    const parsedData = parseContentData(kind, data.data);
     const item = await db.$transaction(async tx => {
       const current = await tx.contentItem.upsert({ where: { kind_key: { kind, key } }, create: { kind, key }, update: {} });
-      const json = data.data === null ? Prisma.JsonNull : data.data as Prisma.InputJsonValue;
+      const json = parsedData === null ? Prisma.JsonNull : parsedData as Prisma.InputJsonValue;
       await tx.contentRevision.upsert({ where: { itemId_locale_state: { itemId: current.id, locale, state: 'DRAFT' } }, create: { itemId: current.id, locale, state: 'DRAFT', sortOrder: data.sortOrder, title: data.title, summary: data.summary, body: data.body, data: json, seoTitle: data.seoTitle, seoDescription: data.seoDescription }, update: { sortOrder: data.sortOrder, title: data.title, summary: data.summary, body: data.body, data: json, seoTitle: data.seoTitle, seoDescription: data.seoDescription } });
       await tx.auditLog.create({ data: { actorId: req.admin!.id, action: 'content.draft', target: current.id } });
       return current;
@@ -75,6 +79,9 @@ export function adminRouter(db: PrismaClient, config: Config) {
     const item = await db.contentItem.findUnique({ where: { kind_key: { kind, key } }, include: { revisions: { where: { locale, state: 'DRAFT' } } } });
     const draft = item?.revisions[0];
     if (!item || !draft) { res.sendStatus(404); return; }
+    const publishIssue = await assertContentPublishable(db, kind, locale, draft.data);
+    if (publishIssue) { res.status(409).json({ error: publishIssue }); return; }
+    if (kind === 'SETTINGS' && draft.data && typeof draft.data === 'object' && !Array.isArray(draft.data) && draft.data.notificationsEnabled === true) { res.status(409).json({ error: 'Notification delivery is not configured.' }); return; }
     await db.$transaction(async tx => {
       await tx.contentRevision.upsert({ where: { itemId_locale_state: { itemId: item.id, locale, state: 'PUBLISHED' } }, create: { itemId: item.id, locale, state: 'PUBLISHED', sortOrder: draft.sortOrder, title: draft.title, summary: draft.summary, body: draft.body, data: draft.data ?? undefined, seoTitle: draft.seoTitle, seoDescription: draft.seoDescription, publishedAt: new Date() }, update: { sortOrder: draft.sortOrder, title: draft.title, summary: draft.summary, body: draft.body, data: draft.data ?? undefined, seoTitle: draft.seoTitle, seoDescription: draft.seoDescription, publishedAt: new Date() } });
       await tx.auditLog.create({ data: { actorId: req.admin!.id, action: 'content.publish', target: item.id } });
@@ -127,19 +134,21 @@ export function adminRouter(db: PrismaClient, config: Config) {
   });
   router.post('/projects/:id/publish/:locale', async (req: AuthRequest, res) => {
     const id = z.string().uuid().parse(req.params.id); const locale = localeSchema.parse(req.params.locale);
-    const draft = await db.projectRevision.findUnique({ where: { projectId_locale_state: { projectId: id, locale, state: 'DRAFT' } }, include: { media: { include: { media: true } }, technologies: true } });
+    const draft = await db.projectRevision.findUnique({ where: { projectId_locale_state: { projectId: id, locale, state: 'DRAFT' } }, include: { project: true, media: { include: { media: true } }, technologies: true } });
     if (!draft) { res.sendStatus(404); return; }
+    if (draft.project.archived) { res.status(409).json({ error: 'Restore the project before publishing.' }); return; }
     if (draft.media.some(item => item.media.state !== 'PUBLISHED' || !(locale === 'en' ? item.media.altEn : item.media.altAr))) { res.status(409).json({ error: 'Media requires publication rights and localized alt text.' }); return; }
     await db.$transaction(async tx => {
       const previous = await tx.projectRevision.findUnique({ where: { projectId_locale_state: { projectId: id, locale, state: 'PUBLISHED' } } });
       if (previous) await tx.projectRevision.delete({ where: { id: previous.id } });
-      await tx.projectRevision.create({ data: { projectId: id, locale, state: 'PUBLISHED', slug: draft.slug, title: draft.title, summary: draft.summary, overview: draft.overview, value: draft.value, attribution: draft.attribution, challenge: draft.challenge, solution: draft.solution, outcome: draft.outcome, category: draft.category, featured: draft.featured, sortOrder: draft.sortOrder, seoTitle: draft.seoTitle, seoDescription: draft.seoDescription, publishedAt: new Date(), technologies: { create: draft.technologies.map(item => ({ technologyId: item.technologyId })) }, media: { create: draft.media.map(item => ({ mediaId: item.mediaId, sortOrder: item.sortOrder })) } } });
+      await tx.projectRevision.create({ data: { projectId: id, locale, state: 'PUBLISHED', slug: draft.slug, title: draft.title, summary: draft.summary, overview: draft.overview, value: draft.value, attribution: draft.attribution, challenge: draft.challenge, solution: draft.solution, outcome: draft.outcome, externalUrl: draft.externalUrl, videoUrl: draft.videoUrl, category: draft.category, featured: draft.featured, sortOrder: draft.sortOrder, seoTitle: draft.seoTitle, seoDescription: draft.seoDescription, publishedAt: new Date(), technologies: { create: draft.technologies.map(item => ({ technologyId: item.technologyId })) }, media: { create: draft.media.map(item => ({ mediaId: item.mediaId, sortOrder: item.sortOrder })) } } });
       await tx.auditLog.create({ data: { actorId: req.admin!.id, action: 'project.publish', target: id } });
     });
     res.sendStatus(204);
   });
   router.post('/projects/:id/unpublish/:locale', async (req: AuthRequest, res) => {
     const id = z.string().uuid().parse(req.params.id); const locale = localeSchema.parse(req.params.locale);
+    if ((await publishedProjectUsage(db, id, locale)).length) { res.status(409).json({ error: 'Remove this project from published content before unpublishing.' }); return; }
     await db.$transaction(async tx => {
       await tx.projectRevision.deleteMany({ where: { projectId: id, locale, state: 'PUBLISHED' } });
       await tx.auditLog.create({ data: { actorId: req.admin!.id, action: 'project.unpublish', target: id } });

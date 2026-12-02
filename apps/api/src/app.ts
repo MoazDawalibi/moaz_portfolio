@@ -19,7 +19,7 @@ export function createApp(db: PrismaClient, config: Config) {
     if (origin && allowedOrigins.includes(origin)) {
       res.set('Access-Control-Allow-Origin', origin).set('Vary', 'Origin').set('Access-Control-Allow-Credentials', 'true');
       res.set('Access-Control-Allow-Headers', 'Content-Type, Idempotency-Key, X-CSRF-Token');
-      res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, OPTIONS');
+      res.set('Access-Control-Allow-Methods', 'GET, POST, PUT, PATCH, DELETE, OPTIONS');
     }
     if (req.method === 'OPTIONS') { res.sendStatus(origin && allowedOrigins.includes(origin) ? 204 : 403); return; }
     next();

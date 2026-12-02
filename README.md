@@ -1,4 +1,25 @@
-# Moaz Dawalibi portfolio — Phase 2 local frontend
+# Moaz Dawalibi portfolio — local Phase 4 checkpoint
+
+Phase 4 adds a private bilingual CMS in `apps/admin` over the authenticated `apps/api` service. The public `apps/web` experience still reads Phase 2 fixtures, and its inquiry submit action remains unavailable until a separately authorized Phase 5. No production service or public portrait/client-media publication is implied by the isolated tests.
+
+## Admin and API local setup
+
+Use Node.js 24 and PostgreSQL 16. Review `apps/api/.env.example`, `apps/admin/.env.example`, the four SQL migrations and `API_DOCUMENTATION.md`. Choose a newly named isolated database, separate media roots outside `apps/web`, and the exact loopback origins. Supply real values through the shell or a protected secret manager; do not commit a populated `.env`.
+
+```powershell
+npm ci
+npm run db:generate --workspace apps/api
+npm run db:deploy --workspace apps/api
+# One-time account only, with protected ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_PASSWORD:
+npm run admin:bootstrap --workspace apps/api
+npm run start --workspace apps/api
+# In a second terminal:
+npm run admin:dev
+```
+
+Open `http://127.0.0.1:5174/en/overview` or `/ar/overview`. All admin API routes require a live session; mutations require exact origin and CSRF. The admin build uses `VITE_API_URL` to point to the selected API. See `ADMIN_GUIDE.md` for editing, publication and inquiry workflows. Run `npm run admin:typecheck`, `npm run admin:build`, `npm run api:typecheck`, and `npm run api:test` against a newly named isolated test target. `node tests/admin-browser.mjs` also requires the isolated `DATABASE_URL` and `API_TEST_MEDIA_ROOT`, and creates test users/rows/screenshots. It is not a production smoke test.
+
+## Historical Phase 2 public frontend
 
 Local, bilingual public frontend built on the owner-approved Phase 1.1 design. Phase 2 awaits visual review. Production deployment and Phase 3 are separate gates.
 
@@ -47,4 +68,4 @@ The portrait is provisionally authorized for local prototyping only. Public perm
 
 ## Paths
 
-`apps/web/app` contains routes, localized fixtures, a typed server content boundary, components, styles and the isolated scene engine. `apps/web/public/identity` holds editable marks. `apps/web/public/media` holds local-only portrait derivatives. `tests` holds geometry, browser, performance and recording checks. `evidence` holds actual captures and results. No API, CMS or database has been created.
+`apps/web/app` contains routes, localized fixtures, a typed server content boundary, components, styles and the isolated scene engine. `apps/web/public/identity` holds editable marks. `apps/web/public/media` holds local-only portrait derivatives. `apps/api` owns persistence, authorization and publication reads. `apps/admin` is the private CMS. `tests` holds geometry and browser checks. `evidence` holds local retained captures, isolated databases and restore proof. See `PHASE_4_REPORT.md` for the current phase state.

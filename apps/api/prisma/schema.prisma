@@ -26,6 +26,8 @@ enum ContentKind {
   RESUME_CERTIFICATION
   RESUME_SKILL
   RESUME_LANGUAGE
+  RESUME_SUMMARY
+  RESUME_PROJECT
   SETTINGS
 }
 enum MediaState {
@@ -122,6 +124,8 @@ model ProjectRevision {
   challenge      String?            @db.Text
   solution       String?            @db.Text
   outcome        String?            @db.Text
+  externalUrl    String?            @map("external_url") @db.VarChar(2048)
+  videoUrl       String?            @map("video_url") @db.VarChar(2048)
   category       String             @db.VarChar(80)
   featured       Boolean            @default(false)
   sortOrder      Int                @default(0) @map("sort_order")

@@ -1,23 +1,23 @@
-# Technical handoff — Phase 4 admin dashboard
+# Technical handoff — Phase 4 review gate
 
-**2 December 2026.** Phase 3 backend and database was reverified at `28f5c2b`; the owner authorized Phase 4 in a separate chat. Phase 2 public frontend remains locally complete and awaits separate owner visual approval. Phase 1.1 Direction B remains the approved design foundation. Phase 5 and production deployment are not authorized.
+**2 December 2026.** Phase 4's private bilingual CMS is locally implemented on `codex/phase-4` for owner review. Phase 2 public frontend remains locally complete and awaits separate owner visual approval. Phase 1.1 Direction B remains the approved design foundation. Phase 5 and production deployment are not authorized.
 
 ## Resume here
 
-Canonical root: `C:\Projects\Personal\moaz_portfolio`. New coordinator chat: `04 - Admin Dashboard`. Read `AGENTS.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `MASTER_PROMPT.md` §§12–14 and 22–26, `PHASE_3_REPORT.md`, `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md`, `SECURITY_REPORT.md`, `TEST_REPORT.md`, `FRONTEND_DATA_CONTRACTS.md`, `ARCHITECTURE.md` and the four Phase 0 reports. Phase 1.1 is `cad6da2` / tag `phase-1.1-approved`; Phase 2 implementation checkpoint is `aa95347` with handoff `83c4acb`; Phase 3 implementation checkpoint is `aba066e` with handoff `28f5c2b`. Preserve all ignored evidence/build snapshots. Nothing was pushed or deployed.
+Canonical root: `C:\Projects\Personal\moaz_portfolio`. Read `AGENTS.md`, `PROJECT_STATUS.md`, `DECISIONS.md`, `MASTER_PROMPT.md` §§12–14 and 22–26, `PHASE_4_REPORT.md`, `ADMIN_GUIDE.md`, `TEST_REPORT.md`, `SECURITY_REPORT.md`, `API_DOCUMENTATION.md`, `DATABASE_SCHEMA.md`, `ARCHITECTURE.md`, `FRONTEND_DATA_CONTRACTS.md` and the four Phase 0 reports. Phase 1.1 is `cad6da2` / tag `phase-1.1-approved`; Phase 2 implementation checkpoint is `aa95347` with handoff `83c4acb`; Phase 3 implementation checkpoint is `aba066e` with handoff `28f5c2b`. Preserve all ignored evidence/build snapshots. Nothing was pushed or deployed.
 
 ## Implemented boundaries
 
-- `apps/api/prisma`: PostgreSQL schema and two reviewed migrations; draft/published locale revisions, media, inquiries, private attachments, admin sessions and audit history.
-- `apps/api/src` and `packages/shared/src`: Express API, validation, published reads, secure media, inquiry transaction, one-time admin bootstrap and protected administration routes. Run only with explicit environment values and a reviewed isolated database target; see `API_DOCUMENTATION.md`.
-- `apps/web/app/data/public-content.server.ts` still uses Phase 2 fixtures, and `apps/web/app/services/inquiries.ts` remains unavailable. Phase 5 connects them after approved content and the Phase 4 CMS. Portrait and client media remain local-only/unapproved.
+- `apps/admin`: bilingual private SPA with login, overview, profile/homepage/initiative/journey/résumé/project/media/settings editors and protected inquiry management. `ADMIN_GUIDE.md` covers workflows.
+- `apps/api/prisma`, `apps/api/src` and `packages/shared/src`: four reviewed migrations; strict content-kind validation, protected publication/media/project/inquiry routes, published-only public API, secure media, durable inquiry persistence, one-time bootstrap and audit controls. Run only with explicit environment values and a reviewed isolated database target; see `API_DOCUMENTATION.md`.
+- `apps/web/app/data/public-content.server.ts` still uses Phase 2 fixtures, and `apps/web/app/services/inquiries.ts` remains unavailable. Phase 5 alone connects them after approved content and rights. Portrait and client media remain local-only/unapproved.
 
 ## Evidence and checks
 
-`TEST_REPORT.md` records strict API typecheck, real HTTP/PostgreSQL tests, existing web typecheck/build and geometry tests, migration deployment, logical database backup/restore and media hash verification. On 2 December, the Phase 3 checks were repeated before Phase 4 handoff; all three API tests passed against the isolated cluster, which was stopped again. `PHASE_2_REPORT.md` remains the visual frontend review evidence. Four high advisories in the Prisma CLI chain remain open before production.
+`TEST_REPORT.md` records Phase 4 Prisma validation/generation, API/admin typechecks, admin build, three real HTTP/PostgreSQL tests, 11 browser workflows and 40 EN/AR layouts with screenshots and zero axe/overflow/page errors. The isolated Phase 4 backup SHA-256, restore to a newly named database, API smoke and 12-file media hash match passed. The test cluster was stopped. `PHASE_2_REPORT.md` remains the public visual review evidence. Four high advisories in the Prisma CLI chain remain open before production.
 
-For API setup and endpoints, use `API_DOCUMENTATION.md` and the credential-free `apps/api/.env.example`. The isolated test database and media are evidence, not a production environment. Check existing listeners before starting a service. Do not remove ignored evidence or browser/CDP data.
+For setup and endpoints, use `README.md`, `ADMIN_GUIDE.md`, `API_DOCUMENTATION.md`, `apps/api/.env.example` and `apps/admin/.env.example`. The isolated test database and media are retained evidence, not production or offsite disaster recovery. Check existing listeners before starting a service. Do not remove ignored evidence or browser/CDP data.
 
 ## Open decisions and next action
 
-The new chat is authorized to implement the Phase 4 private bilingual CMS, including the API extensions it needs, using isolated test data. Keep the Phase 2 public fixture adapter and disabled inquiry submission until Phase 5. The owner still needs to visually approve or refine Phase 2 and clear portrait/case-study rights, current bilingual résumé/PDF, contact/Academy destinations, retention/privacy, storage/host/domain and Prisma toolchain advisories before publication. Keep the local preview noindex; do not begin Phase 5 or deploy.
+The next action is owner review of the Phase 4 CMS and the still-open Phase 2 visual gate, plus content/rights and operational decisions. Inquiry deletion requires a retention policy; notification delivery requires a provider. The owner still needs to clear portrait/case-study rights, current bilingual résumé/PDF, contact/Academy destinations, retention/privacy, storage/host/domain and Prisma toolchain advisories before publication. Keep the local preview noindex. Do not begin Phase 5 or deploy without separate authorization.

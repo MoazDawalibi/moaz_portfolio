@@ -1,6 +1,7 @@
 node_modules/
 .react-router/
 apps/web/build/
+apps/admin/dist/
 .env
 .env.*
 !.env.example

@@ -1,5 +1,22 @@
 # Phase 3 test report
 
+## Phase 4 verification — 2 December 2026
+
+Fresh isolated PostgreSQL 16 target: `evidence/phase-4-isolated-postgres-2026-12-02` at loopback port 55494, database `moaz_phase4_test`. Four reviewed migrations applied, including additive project links and résumé content kinds. No pre-existing project database, Docker object or production service was touched. The cluster was stopped after testing; its directories and failed-run evidence remain retained.
+
+| Check | Actual result |
+| --- | --- |
+| Prisma client/schema and strict TypeScript | Prisma generate/validate and API/admin typechecks passed. |
+| Builds | Admin Vite production build passed. Public web source was not changed in Phase 4; Phase 3 handoff reverified its build/typecheck. |
+| Real HTTP/PostgreSQL API suite | 3 tests passed, including content kind/slot validation, draft/public isolation, rights and alt gating, résumé summary/project reads, project-reference archive/unpublish conflicts, exact-ID deletion, private preview/attachments, search, archive/history/notes, CSV escaping, CSRF/CORS/session and durable inquiries. |
+| Browser operations | `node tests/admin-browser.mjs` passed real login/logout, overview, six fixed slots, profile publication, journey/résumé/project drafts, inquiry notes, protected media inspection and Arabic RTL. Final report: `evidence/phase-4-admin-review-2026-12-01T23-54-18-261Z/report.json`. The UTC directory timestamp corresponds to 2 December in Baghdad. |
+| Layout and accessibility | 40 combinations: ten admin sections × EN/AR × 1440/390 px; no horizontal overflow, page exceptions or automated axe WCAG A/AA violations. Forty full-page screenshots retained beside the final report. Physical devices, non-Chromium engines and screen-reader testing remain open. |
+| Logical backup and isolated restore | `pg_dump -Fc` to `evidence/phase-4-isolated-backup-2026-12-02.dump`, SHA-256 `8228739D5B774D31BCCD289E0546CB7AFD7EA5E8ED1BCE617A7567ECFC8DC84A`. `pg_restore --exit-on-error` into newly named `moaz_phase4_restore` passed. Restored counts: 4 migrations, 4 test inquiries, 8 media rows, 6 content items, 12 test admins. Restored API smoke: `/health/ready` and `/v1/public/en/projects` both 200. |
+| Test media copy and hash comparison | Twelve files copied to `evidence/phase-4-media-restore-2026-12-02` from the exact isolated test media roots: 4 private and 8 public. Source/target SHA-256 matched; manifest `evidence/phase-4-media-restore-manifest-2026-12-02.json`. This same-drive copy is recovery evidence, not disaster recovery. |
+| Dependency audit | `npm audit`: 4 high advisories, none critical; names `prisma`, `@prisma/config`, `deepmerge-ts`, `effect`. `npm audit --omit=dev` still reports 4 high. Production packaging requires resolution/reassessment; no forced upgrade was applied. |
+
+The initial comprehensive browser run found low-contrast navigation numerals; the color was corrected and the final 40-layout run passed. Intermediate failed-run screenshots/reports remain retained evidence. No real portrait, client media or owner content was imported into the isolated CMS. The public website still reads fixtures and does not submit inquiries. The isolated cluster is local-only, used trust auth at loopback for tests, and is not a production or offsite backup.
+
 2 December 2026. The tests used a new local PostgreSQL 16 cluster bound to `127.0.0.1:55493` under the retained `evidence/phase-3-isolated-postgres-2026-12-02` target. No existing database, Docker volume, service or client record was used. The cluster used local trust authentication only for this isolated test, was never exposed beyond loopback, and is not a production configuration.
 
 | Check | Result |

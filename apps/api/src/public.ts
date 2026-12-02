@@ -10,13 +10,14 @@ import { z } from 'zod';
 
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024, files: 1, fields: 2 } });
 const projectInclude = { technologies: { include: { technology: true } }, media: { include: { media: true }, orderBy: { sortOrder: 'asc' as const } } };
-function projectView(record: { projectId: string; slug: string; title: string; summary: string; overview: string; value: string; attribution: string; challenge: string | null; solution: string | null; outcome: string | null; category: string; featured: boolean; sortOrder: number; technologies: { technology: { name: string } }[]; media: { media: { id: string; state: string; altEn: string | null; altAr: string | null } }[] }, locale: 'en' | 'ar') {
+function projectView(record: { projectId: string; slug: string; title: string; summary: string; overview: string; value: string; attribution: string; challenge: string | null; solution: string | null; outcome: string | null; externalUrl: string | null; videoUrl: string | null; category: string; featured: boolean; sortOrder: number; technologies: { technology: { name: string } }[]; media: { media: { id: string; state: string; altEn: string | null; altAr: string | null } }[] }, locale: 'en' | 'ar') {
   return {
     id: record.projectId, slug: record.slug, title: record.title, summary: record.summary, overview: record.overview,
     value: record.value, attribution: record.attribution, category: record.category, featured: record.featured,
     sortOrder: record.sortOrder, technologies: record.technologies.map(item => item.technology.name),
     media: record.media.filter(item => item.media.state === 'PUBLISHED').map(item => ({ id: item.media.id, url: `/v1/public/media/${item.media.id}`, alt: locale === 'en' ? item.media.altEn : item.media.altAr })),
     ...(record.challenge ? { challenge: record.challenge } : {}), ...(record.solution ? { solution: record.solution } : {}), ...(record.outcome ? { outcome: record.outcome } : {}),
+    ...(record.externalUrl ? { externalUrl: record.externalUrl } : {}), ...(record.videoUrl ? { videoUrl: record.videoUrl } : {}),
   };
 }
 export function publicRouter(db: PrismaClient, config: Config) {
@@ -43,7 +44,7 @@ export function publicRouter(db: PrismaClient, config: Config) {
       db.contentRevision.findMany({ where: { locale: locale.data, state: 'PUBLISHED', item: { archived: false } }, include: { item: true }, orderBy: { sortOrder: 'asc' } }),
       db.projectRevision.findMany({ where: { locale: locale.data, state: 'PUBLISHED', featured: true, project: { archived: false } }, include: projectInclude, orderBy: { sortOrder: 'asc' } }),
     ]);
-    res.json({ locale: locale.data, content: content.map(({ item, ...revision }) => ({ key: item.key, kind: item.kind, title: revision.title, summary: revision.summary, body: revision.body, data: revision.data })), projects: featured.map(project => projectView(project, locale.data)) });
+    res.json({ locale: locale.data, content: content.filter(({ data }) => !(data && typeof data === 'object' && !Array.isArray(data) && data.visible === false)).map(({ item, ...revision }) => ({ key: item.key, kind: item.kind, title: revision.title, summary: revision.summary, body: revision.body, data: revision.data })), projects: featured.map(project => projectView(project, locale.data)) });
   });
   router.get('/:locale/projects', async (req, res) => {
     const locale = localeSchema.safeParse(req.params.locale);
@@ -62,10 +63,10 @@ export function publicRouter(db: PrismaClient, config: Config) {
     const locale = localeSchema.safeParse(req.params.locale);
     if (!locale.success) { res.sendStatus(404); return; }
     const [items, document] = await Promise.all([
-      db.contentRevision.findMany({ where: { locale: locale.data, state: 'PUBLISHED', item: { archived: false, kind: { in: ['RESUME_EDUCATION', 'RESUME_EXPERIENCE', 'RESUME_CERTIFICATION', 'RESUME_SKILL', 'RESUME_LANGUAGE'] } } }, include: { item: true }, orderBy: { sortOrder: 'asc' } }),
+      db.contentRevision.findMany({ where: { locale: locale.data, state: 'PUBLISHED', item: { archived: false, kind: { in: ['RESUME_SUMMARY', 'RESUME_EXPERIENCE', 'RESUME_EDUCATION', 'RESUME_CERTIFICATION', 'RESUME_SKILL', 'RESUME_LANGUAGE', 'RESUME_PROJECT'] } } }, include: { item: true }, orderBy: { sortOrder: 'asc' } }),
       db.resumeDocument.findUnique({ where: { locale_state: { locale: locale.data, state: 'PUBLISHED' } }, include: { media: true } }),
     ]);
-    res.json({ items: items.map(item => ({ id: item.item.id, kind: item.item.kind, title: item.title, summary: item.summary, body: item.body, data: item.data })), pdfUrl: document?.media.state === 'PUBLISHED' ? `/v1/public/media/${document.mediaId}` : null });
+    res.json({ items: items.filter(item => !(item.data && typeof item.data === 'object' && !Array.isArray(item.data) && item.data.visible === false)).map(item => ({ id: item.item.id, kind: item.item.kind, title: item.title, summary: item.summary, body: item.body, data: item.data })), pdfUrl: document?.media.state === 'PUBLISHED' ? `/v1/public/media/${document.mediaId}` : null });
   });
   router.post('/inquiries', upload.single('attachment'), async (req, res, next) => {
     try {

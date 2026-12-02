@@ -1,5 +1,13 @@
 # Prototype architecture — Phase 1 / 1.1
 
+## Phase 4 private CMS — 2 December 2026
+
+`apps/admin` is a private React/Vite/strict-TypeScript SPA, independent of the server-rendered public `apps/web` bundle. Its API client keeps the CSRF token in memory and sends the HttpOnly session cookie through credentialed requests. The server, never the navigation state, enforces admin authorization. The CMS uses explicit locale-specific draft/save/publish workflows, six fixed homepage slots, focused editors for content, projects, media and inquiries, and authenticated previews. The admin origin is configured exactly; production cross-origin cookie behavior must be reviewed on the selected domains. `ADMIN_GUIDE.md` gives the operator workflow.
+
+The Phase 0 plan proposed Ant Design and TanStack Query. The local implementation instead uses semantic native controls, a small typed request helper and scoped React state. This is a deliberate design/maintenance choice for one administrator and a small set of bounded records: it keeps the private bundle visually aligned with the approved MD editorial identity and avoids a second component theme or cache dependency. Refreshes follow each mutation; browser checks cover the affected paths. Styling is isolated in `apps/admin/src/studio.css`, away from the public CSS. This choice should be revisited if concurrent operators or a larger query graph are introduced.
+
+The API adds strict per-kind JSON validation, content/media/project publication references, exact-ID-confirmed project and review-media deletion, audit-preserving archive/restore, real search/pagination of inquiries, and protected media usage/preview. Two additive migrations add project URLs and résumé summary/project content kinds. Permanent inquiry deletion and notification delivery are explicitly held pending owner policy/provider decisions. The public website remains on Phase 2 fixtures, and its form remains disabled until a separately authorized Phase 5.
+
 ## Phase 3 backend and database — 2 December 2026
 
 `apps/api` is an independent Express 5/strict TypeScript service with PostgreSQL 16 and Prisma 6.19.3. `packages/shared` owns Zod inquiry/project/locale contracts. The API separates configuration, security, publication reads, administrative mutations, inquiry transactions and media storage. The database uses locale-specific draft/published revisions for editable content and projects, stable project IDs, relational media/technology associations, protected inquiries, server-side sessions and audit history. SQL migrations are reviewed and additive after the initial schema. See `DATABASE_SCHEMA.md`, `API_DOCUMENTATION.md` and `SECURITY_REPORT.md`.
