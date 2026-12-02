@@ -3,14 +3,14 @@ import { Link, useLocation } from 'react-router';
 import type { Copy, Locale } from '../content/prototype';
 import { Monogram } from './Monogram';
 
-export function Header({ locale, copy }: { locale: Locale; copy: Copy }) {
+export function Header({ locale, copy, alternatePath }: { locale: Locale; copy: Copy; alternatePath?: string }) {
   const [open, setOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const location = useLocation();
   const menuButton = useRef<HTMLButtonElement>(null);
   const header = useRef<HTMLElement>(null);
   const other = locale === 'en' ? 'ar' : 'en';
-  const switchPath = location.pathname.replace(/^\/(en|ar)(?=\/|$)/, `/${other}`) + location.search + location.hash;
+  const switchPath = (alternatePath ?? location.pathname.replace(/^\/(en|ar)(?=\/|$)/, `/${other}`)) + location.search + location.hash;
   useEffect(() => { setOpen(false); }, [location]);
   useEffect(() => {
     if (location.pathname !== `/${locale}`) return;

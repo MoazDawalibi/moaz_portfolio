@@ -1,5 +1,9 @@
 # Phase 5 — local public/API/CMS integration
 
+## Handoff recheck — 2 December 2026
+
+The owner asked for a full technical recheck before starting Phase 6 in a separate chat. A project detail language-switch defect was found when EN/AR slugs differ; the switch now resolves the published translation by stable project ID and falls back to the destination language's project library if unpublished. The active `npm run test:browser` suite was updated from Phase 2 fixture assumptions to the published API contract. `WEB_BUILD_DIRECTORY` permits a fresh isolated build without overwriting retained output. The final Phase 5 integration rerun passed 11/11, public browser 17/17 and admin browser 11/11; see `TEST_REPORT.md` for responsive, accessibility, performance and restore evidence. This supports local Phase 6 authorization only; production gates below remain open.
+
 **2 December 2026 · `codex/phase-5`.** Owner authorization came from the passing Phase 4 recheck and instruction to begin Phase 5 in a separate chat. This is a local technical delivery. Phase 2/4 visual approval, publication rights and production deployment remain separate gates.
 
 ## Delivered

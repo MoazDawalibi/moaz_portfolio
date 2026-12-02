@@ -1,9 +1,12 @@
 import express from 'express';
 import { createRequestHandler } from '@react-router/express';
+import { resolve, join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+const buildDirectory = resolve(process.env.WEB_BUILD_DIRECTORY ?? 'build');
 const app = express();
 app.disable('x-powered-by');
 app.use((_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
-app.use(express.static('build/client'));
-app.use(createRequestHandler({ build: () => import('./build/server/index.js') }));
+app.use(express.static(join(buildDirectory, 'client')));
+app.use(createRequestHandler({ build: () => import(pathToFileURL(join(buildDirectory, 'server', 'index.js')).href) }));
 const port = Number(process.env.PORT ?? 5173);
 app.listen(port, '127.0.0.1', () => console.log(`Local frontend: http://127.0.0.1:${port}`));

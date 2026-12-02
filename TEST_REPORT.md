@@ -1,5 +1,22 @@
 # Phase 3 test report
 
+## Phase 5 handoff recheck — 2 December 2026
+
+At clean `codex/phase-5` handoff `9907693`, the owner requested complete testing before local Phase 6 in a separate chat. A locale-switch failure with different EN/AR project slugs was corrected and added to the Phase 5 integration suite. The active public browser runner was updated to use published API content and the connected inquiry form. All final checks passed:
+
+| Check | Result and evidence |
+| --- | --- |
+| Source/schema/build | Web, API and admin strict TypeScript; Prisma validation; geometry 5/5. Fresh web build `evidence/phase-5-recheck-web-build-2026-12-02` and admin build `evidence/phase-5-admin-build-recheck-2026-12-02` passed without overwriting retained outputs. |
+| Phase 5 end to end | 11/11 including locale-specific project slug switching and unpublished-translation fallback, CMS publish/unpublish, EN/AR SSR, approved media/PDF, form→database→dashboard and outage retry. `evidence/phase-5-integration-2026-12-02T00-36-13-279Z/report.json`; ten EN/AR home screenshots. |
+| Public browser | 17/17 checks; ten EN/AR layouts across 1440/1280/768/390/360 px had no overflow, page exceptions or automated axe WCAG A/AA violations. Keyboard navigation, WebGL pause/context loss, reduced motion and no-JavaScript fallback passed. `evidence/review-2026-12-02T00-37-28-440Z/results.json`. |
+| Admin browser | 11/11 workflows and 40 EN/AR layouts at 1440/390 px; no overflow, page exceptions or automated axe violations. `evidence/phase-4-admin-review-2026-12-02T00-34-27-340Z/report.json`. |
+| API/security | Three HTTP/PostgreSQL tests passed, including authorization, publication gating, file validation, inquiry idempotency, durable records and failure paths. |
+| Mobile lab | Three cold runs per locale, 390×844, DPR 1, 4× CPU, 150 ms latency, 1.6 Mbps download: median LCP EN 2,072 ms / AR 2,084 ms; CLS EN 0 / AR 0.0062. `evidence/performance-2026-12-02T00-38-28-215Z/results.json`. Lab conditions only. |
+| Backup/restore | Retained Phase 5 delivery dump SHA-256 and eight media copies reverified. It was restored into a separate UTF-8 loopback recheck cluster. Fresh `pg_dump -Fc`: `evidence/phase-5-recheck-backup-2026-12-02.dump`, SHA-256 `E1DF8B71F5DA4C0E9448830764D3866D03329B828E2E27717D33FA8E82AB2B9D`. `pg_restore --exit-on-error` into newly named `moaz_phase5_recheck_restore` passed with 18 inquiries, 23 project revisions, 15 media rows and four migrations. Twenty-eight exact public/private/admin test media copies matched source/target hashes under `evidence/phase-5-recheck-media-restore-2026-12-02`. |
+| Dependencies | `npm audit --omit=dev`: four high Prisma-chain advisories (`prisma`, `@prisma/config`, `deepmerge-ts`, `effect`), none critical. Remediation remains required before production. |
+
+The recheck used generated test content and isolated services only. The PostgreSQL cluster and test servers were stopped; failed intermediate runs were retained. No browser/CDP profile contents were inventoried or copied. These results do not approve Phase 2/4 visuals, real case claims, portrait/client publication rights, privacy retention, physical devices, screen readers, other browser engines, production security or deployment. The owner condition for local Phase 6 is met under the recorded technical checks.
+
 ## Phase 5 local integration — 2 December 2026
 
 Final browser/API report: `evidence/phase-5-integration-2026-12-02T00-29-45-105Z/report.json`. Ten end-to-end checks passed: draft isolation and locale publishing, public project visibility/unpublish, rights-gated image proxy, résumé/PDF, sanitized settings/social and privacy copy, EN/AR inquiry submission through the real public form, durable PostgreSQL rows and admin search/status, cross-origin rejection, and API-outage retry without a false receipt. Ten full-page home screenshots span 1440/1280/768/390/360 px in EN and AR; no horizontal overflow and no automated axe WCAG A/AA violations at 390 px. Test content/media were generated in the isolated target; these captures are not visual approval of real content.

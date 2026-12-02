@@ -60,20 +60,25 @@ try {
     await expect(page.locator('#main-navigation')).toBeHidden();
   });
   await verify('Language switch preserves project destination and hash', async () => {
-    await page.goto(`${base}/en/projects/study-mate`);
+    await page.goto(`${base}/en/projects`);
+    const projectPath = await page.locator('.library-item a').first().getAttribute('href');
+    expect(projectPath).toMatch(/^\/en\/projects\/[a-z0-9-]+$/);
+    await page.goto(`${base}${projectPath}`);
+    const alternatePath = await page.getByRole('link', { name: 'العربية', exact: true }).getAttribute('href');
+    expect(alternatePath).toMatch(/^\/ar\/projects(?:\/[a-z0-9-]+)?$/);
     await page.getByRole('link', { name: 'العربية', exact: true }).click();
-    await expect(page).toHaveURL(`${base}/ar/projects/study-mate`); await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page).toHaveURL(`${base}${alternatePath}`); await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await page.goto(`${base}/en#about`);
     await page.getByRole('link', { name: 'العربية', exact: true }).click();
     await expect(page).toHaveURL(`${base}/ar#about`);
   });
-  await verify('Hero CTAs reach real public frontend routes without implying submission', async () => {
+  await verify('Hero CTAs reach real public routes and the connected inquiry form', async () => {
     for (const [locale, start, work] of [['en', 'Start a Project', 'Explore My Work'], ['ar', 'لنبدأ مشروعك', 'استكشف أعمالي']]) {
       await page.goto(`${base}/${locale}`);
       await page.locator('.hero-actions').getByRole('link', { name: start, exact: true }).click();
       await expect(page).toHaveURL(`${base}/${locale}/start-a-project`);
       await expect(page.locator('form')).toHaveCount(1);
-      await expect(page.locator('.inquiry-page')).toContainText(locale === 'ar' ? 'الإرسال غير متاح' : 'Submission is unavailable');
+      await expect(page.locator('.inquiry-page')).toContainText(locale === 'ar' ? 'قاعدة بيانات معزولة' : 'isolated database');
       await page.goto(`${base}/${locale}`);
       await page.getByRole('link', { name: work, exact: true }).click();
       await expect(page).toHaveURL(`${base}/${locale}/projects`);

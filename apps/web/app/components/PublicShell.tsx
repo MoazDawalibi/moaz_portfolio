@@ -6,13 +6,13 @@ import { Header } from './Header';
 import { Monogram } from './Monogram';
 import type { loader as rootLoader } from '../root';
 
-export function PublicShell({ locale, children }: { locale: Locale; children: ReactNode }) {
+export function PublicShell({ locale, children, alternatePath }: { locale: Locale; children: ReactNode; alternatePath?: string }) {
   const copy = content[locale];
   const labels = ui[locale];
   const navigation = useNavigation();
   const published = useRouteLoaderData<typeof rootLoader>('root');
   return <>
-    <Header locale={locale} copy={copy} />
+    <Header locale={locale} copy={copy} alternatePath={alternatePath} />
     {navigation.state !== 'idle' && <div className="route-loading" role="status">{locale === 'ar' ? 'جارٍ تحميل الصفحة…' : 'Loading page…'}</div>}
     <main id="main" tabIndex={-1}>{children}</main>
     <footer className="site-footer">

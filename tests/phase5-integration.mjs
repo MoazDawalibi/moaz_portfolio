@@ -94,6 +94,17 @@ try {
     }
     assert.equal((await fetch(`${webBase}/fr/projects`)).status, 404);
   });
+  await check('Project language switch resolves locale-specific slugs', async () => {
+    browser = await chromium.launch({ channel: 'chrome', headless: true });
+    const context = await browser.newContext();
+    const page = await context.newPage();
+    await page.goto(`${webBase}/en/projects/${slugEn}`);
+    await page.getByRole('link', { name: 'العربية', exact: true }).click();
+    await page.waitForURL(`${webBase}/ar/projects/${slugAr}`);
+    await context.close();
+    await browser.close();
+    browser = undefined;
+  });
   await check('Published résumé and PDF reach the public site', async () => {
     for (const [locale, title] of [['en', 'Isolated résumé EN'], ['ar', 'سيرة تجريبية عربية']]) {
       assert.equal((await write(`/v1/admin/content/RESUME_SUMMARY/summary/draft/${locale}`, 'PUT', draft(title, `${title} body`, { visible: true }))).status, 200);
@@ -186,6 +197,9 @@ try {
     assert.equal((await write(`/v1/admin/projects/${projectId}/unpublish/en`, 'POST')).status, 204);
     assert.equal((await fetch(`${webBase}/en/projects/${slugEn}`)).status, 404);
     assert.equal((await fetch(`${webBase}/ar/projects/${slugAr}`)).status, 200);
+    await page.goto(`${webBase}/ar/projects/${slugAr}`);
+    await page.getByRole('link', { name: 'English', exact: true }).click();
+    await page.waitForURL(`${webBase}/en/projects`);
   });
   await check('Public form recovers from API outage and retries without a false receipt', async () => {
     await fillToReview('en', 'Isolated retry inquiry');

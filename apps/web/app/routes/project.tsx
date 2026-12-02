@@ -11,14 +11,17 @@ export async function loader({ params }: Route.LoaderArgs) {
   const project = await publicContentRepository.projectBySlug(locale, params.slug ?? '');
   if (!project) throw new Response('Not found', { status: 404 });
   const related = (await publicContentRepository.projectList(locale)).filter(item => item.id !== project.id && item.category === project.category).slice(0, 2);
-  return { locale, project, related };
+  const other = locale === 'en' ? 'ar' : 'en';
+  const translation = (await publicContentRepository.projectList(other)).find(item => item.id === project.id);
+  const alternatePath = translation ? `/${other}/projects/${translation.slug}` : `/${other}/projects`;
+  return { locale, project, related, alternatePath };
 }
 export function meta({ loaderData }: Route.MetaArgs) {
   return pageMeta(loaderData.locale, `${loaderData.project.title[loaderData.locale]} — Moaz Dawalibi`, loaderData.project.summary[loaderData.locale], `/projects/${loaderData.project.slug}`);
 }
-export default function ProjectDetail({ loaderData: { locale, project, related } }: Route.ComponentProps) {
+export default function ProjectDetail({ loaderData: { locale, project, related, alternatePath } }: Route.ComponentProps) {
   const labels = ui[locale];
-  return <PublicShell locale={locale}>
+  return <PublicShell locale={locale} alternatePath={alternatePath}>
     <article className="project-detail section-frame">
       <Link className="text-link" to={`/${locale}/projects`}>{labels.backToProjects}</Link>
       <header className="detail-header"><p className="eyebrow">{categoryNames[project.category][locale]} / {labels.projectStatus}</p><h1>{project.title[locale]}</h1><p>{project.summary[locale]}</p></header>

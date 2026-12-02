@@ -1,5 +1,9 @@
 # Prototype architecture — Phase 1 / 1.1
 
+## Phase 5 recheck corrections — 2 December 2026
+
+Project detail loaders resolve the alternate locale's published slug using the stable project ID and send that path to the shared header. If the translation is unpublished, the switch targets the other locale's project library. The public browser runner now uses an isolated API/database and the published-data contract; historical Phase 2 fixture checks remain evidence only. `WEB_BUILD_DIRECTORY` can direct a fresh public build and local server to an isolated retained output path, preserving earlier build artifacts during rechecks.
+
 ## Phase 5 public integration — 2 December 2026
 
 `apps/web/app/data/public-content.server.ts` is the server-only adapter for published API reads. Route loaders feed the existing presentation components localized content, projects, journey and résumé records; root settings supply published privacy/social fields. Public media goes through a same-origin resource route and remains subject to API publication state. `apps/web/app/services/inquiries.server.ts` forwards the four-step form to the API with a stable client-generated idempotency key and a 15-second timeout. The browser retains the key through a failed attempt and changes it when the payload changes. The API remains responsible for validation, file signatures, rate limits and durable transactions. No new dependency or migration was needed. `apps/api/src/public.ts` now projects settings into an explicit public field set so notification addresses are never returned by that endpoint. The original owner-supplied identity and UI labels remain as local fallback copy; unapproved projects, résumé entries and media no longer come from Phase 2 fixtures.

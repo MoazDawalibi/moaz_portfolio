@@ -1,6 +1,12 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 5 is locally integrated and technically verified. Phase 2/4 visual approval, real content and media rights, retention policy, Phase 6 authorization and production deployment remain pending. The historical approval statements below retain their original scope.**
+**Current state, 2 December 2026: Phase 5 is locally integrated and reverified; the owner conditionally authorized local Phase 6 in a separate chat after passing checks. Phase 2/4 visual approval, real content/media rights, retention policy and production deployment remain pending. Historical approvals retain their original scope.**
+
+## 2 December 2026 — Phase 5 recheck and Phase 6 local authorization
+
+Source: owner's instruction «تست كلشي واذا كل الامور تمام انتقل للمرحلة السادسة بشات منفصلة». The clean `9907693` handoff was retested. A real locale-switch defect for translated project slugs was corrected; the current public browser runner now tests published API content and the connected form. Phase 5 integration 11/11, public browser 17/17, admin browser 11/11, API 3/3, geometry 5/5, strict TypeScript, Prisma validation, isolated builds, EN/AR responsive/axe checks and logical restore/media hash checks passed. `TEST_REPORT.md` records exact evidence and conditions. This fulfills the condition for **local Phase 6 work in a separate chat**. It does not approve Phase 2/4 visuals, real content/portrait/client rights, privacy retention, production security or deployment. Four high Prisma-chain advisories persist and are a Phase 6/security and production gate.
+
+Routine engineering decisions in this recheck: resolve the alternate project route by stable project ID and fall back to the destination locale's library when no translation is published; run active browser tests against the published API contract; allow an explicit isolated web build directory so tests preserve retained build output. These choices do not create new owner publication approval.
 
 ## 2 December 2026 — Phase 5 local integration decisions
 

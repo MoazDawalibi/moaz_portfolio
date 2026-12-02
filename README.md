@@ -2,6 +2,8 @@
 
 Phase 5 connects the public SSR routes to published API/CMS revisions and the four-step inquiry form to durable API persistence. Set `PUBLIC_API_URL` for the web server to the exact API origin (see `apps/web/.env.example`); it is required for public content. Use a newly named isolated PostgreSQL test database and media roots for local work. No real portrait, client media or unapproved factual claim was published. The local preview remains loopback-only and noindex. See `PHASE_5_REPORT.md` and `TEST_REPORT.md` for checks, limits and recovery evidence. Production deployment and Phase 6 are separate gates.
 
+For a protected recheck, set `WEB_BUILD_DIRECTORY` to a new exact evidence path before `npm run build --workspace apps/web`. The local web server uses the same variable to serve that build. With the isolated `DATABASE_URL`, `API_TEST_MEDIA_ROOT` and `WEB_BUILD_DIRECTORY` set, `npm run test:browser` starts its own loopback API/web pair; `npm run test:performance` measures the same build. The historical Phase 2 browser scripts still describe their original fixture snapshot.
+
 For a local preview after the API and isolated database are running:
 
 ```powershell
