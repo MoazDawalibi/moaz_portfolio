@@ -1,6 +1,6 @@
 # Phase 4 — private admin dashboard and CMS
 
-**2 December 2026 · local delivery on `codex/phase-4`.** Source authorization: owner's instruction in the Phase 3 chat to recheck Phase 3 and proceed to Phase 4 in a separate chat. Phase 2 visual review remains open. Phase 5, portrait/client-media publication and production deployment are outside this authorization.
+**2 December 2026 · local implementation checkpoint `5c1af31` on `codex/phase-4`.** Source authorization: owner's instruction in the Phase 3 chat to recheck Phase 3 and proceed to Phase 4 in a separate chat. Phase 2 visual review remains open. Phase 5, portrait/client-media publication and production deployment are outside this authorization.
 
 ## Delivered
 

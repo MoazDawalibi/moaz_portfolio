@@ -15,7 +15,7 @@ Source: owner's Phase 4 transition instruction recorded below; the choices in th
 | Retain published media; allow only unused review-asset deletion and confirmed unpublished-project deletion | Protects rights/usage and gives exact-ID confirmation for the supported destructive CMS actions. Replacement creates a new immutable asset. `apps/api/src/admin-extras.ts`, `apps/admin`. |
 | Hold inquiry deletion and notification delivery | The owner has not selected retention or a notification provider. Inquiries can be archived; enabling notification publication returns 409. This is a declared limitation, not a simulated workflow. `apps/api`, `ADMIN_GUIDE.md`. |
 
-The local API, database restore/media checks and 40 bilingual layout captures passed; `PHASE_4_REPORT.md` and `TEST_REPORT.md` give conditions and limits. Four high Prisma-chain advisories remain unresolved, including under `npm audit --omit=dev`. No new owner approval was inferred from test success. The next phase is not authorized by this entry.
+Implementation checkpoint `5c1af31` preserves the local CMS. The API, database restore/media checks and 40 bilingual layout captures passed; `PHASE_4_REPORT.md` and `TEST_REPORT.md` give conditions and limits. Four high Prisma-chain advisories remain unresolved, including under `npm audit --omit=dev`. No new owner approval was inferred from test success. The next phase is not authorized by this entry.
 
 ## 2 December 2026 — Phase 3 recheck and Phase 4 authorization
 
