@@ -2,6 +2,11 @@
 
 **Current state, 2 December 2026: Local Phase 7 testing and production preparation are delivered for review. Production acceptance, Phase 2/4 visuals, real content/media rights, retention policy, Prisma remediation and deployment/indexing approval remain pending. Historical approvals retain their original scope.**
 
+## 2 December 2026 — Private GitHub source repository
+
+Source: owner's request to push the work to a new repository under `https://github.com/MoazDawalibi`. The repository `MoazDawalibi/moaz_portfolio` was created private while content and media rights await approval. Remote `main` points to the current Phase 7 source; the historical phase branches, legacy `master` and approved Phase 1.1 tag were preserved on the remote. This source-code upload does not approve public repository visibility, website deployment, indexing, asset publication or production acceptance. The GitHub connector lacked repository creation capability, so the authenticated GitHub UI created the empty private repository and Git pushed the existing history without force.
+
+
 ## 2 December 2026 — Phase 7 local decisions and unresolved owner gates
 
 Source: the owner's conditional instruction to begin the next phase in a separate chat after the passing Phase 6 recheck. This phase introduced no new owner product, hosting, publication or deployment approval. Routine test decision: give `tests/admin-browser.mjs` a selectable isolated admin port (default 5194) and fail before test writes when the admin or API port is occupied; an unrelated service on 5174 caused a false test target. `TEST_REPORT.md` records the failure and passing rerun. Routine documentation decision: keep production configuration, migration, backup/restore and rollback as review drafts in `DEPLOYMENT_GUIDE.md` and `BACKUP_RESTORE.md` until exact resources and approvals exist.

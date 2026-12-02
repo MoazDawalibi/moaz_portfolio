@@ -1,5 +1,10 @@
 # Project status
 
+## Private GitHub source repository — 2 December 2026
+
+The owner requested a new GitHub repository under `MoazDawalibi`. `https://github.com/MoazDawalibi/moaz_portfolio` was created **private** because public content and portrait/client rights remain unapproved. The clean local Phase 7 checkpoint `a315802` was pushed to remote `main` and `codex/phase-7`; all other local phase branches, legacy `master` and `phase-1.1-approved` tag were pushed without rewriting history or forcing refs. The remote URL is configured as `origin`. Ignored evidence, the isolated database/media and browser/CDP data were not included. GitHub source hosting is not website deployment or permission to publish/index the site.
+
+
 ## Phase 7 local preparation delivered — 2 December 2026
 
 Coordinator: `07 - Testing and Production Preparation` on `codex/phase-7`, branched from clean Phase 6 handoff `451c0ca`. No parallel assignments. Scope: full local recheck, actual screenshot review, repair of admin browser test port collision, production configuration/deployment and backup/isolated-restore runbooks, final acceptance record and local checkpoint. The original portfolio, prior Git history, retained evidence, database and media were preserved; browser/CDP exclusions remained in force. No production service, public indexing or real publication content was changed.

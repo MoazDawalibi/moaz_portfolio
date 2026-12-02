@@ -1,5 +1,8 @@
 # Technical handoff — Phase 7 local preparation complete
 
+**GitHub source handoff, 2 December 2026:** `origin` is `https://github.com/MoazDawalibi/moaz_portfolio.git`, a private repository under the owner's account. Remote `main` and `codex/phase-7` received the clean Phase 7 checkpoint `a315802`; earlier phase branches, legacy `master` and `phase-1.1-approved` tag were also pushed. Local ignored evidence/test state stays on this laptop. This is source hosting only; the production and indexing gates below remain open.
+
+
 **2 December 2026.** Coordinator `07 - Testing and Production Preparation` delivered local Phase 7 on `codex/phase-7` from clean handoff `451c0ca`; no parallel assignments. Read `FINAL_PROJECT_REPORT.md`, `TEST_REPORT.md`, `PERFORMANCE_REPORT.md`, `SECURITY_REPORT.md`, `DEPLOYMENT_GUIDE.md` and `BACKUP_RESTORE.md` first. The original portfolio, prior evidence and test database/media remain retained. No production deployment or indexing was performed.
 
 Final local checks: API 3/3, integration 11/11 (`evidence/phase-5-integration-2026-12-02T01-04-23-706Z/report.json`), admin 11/11 and 40 layouts (`evidence/phase-4-admin-review-2026-12-02T01-10-54-497Z`), public 18/18 and ten bilingual layouts (`evidence/review-2026-12-02T01-07-49-228Z/results.json`), SEO, geometry 5/5, strict TypeScript, Prisma validation and fresh isolated builds. Two mobile performance series are retained at `evidence/performance-2026-12-02T01-09-07-970Z/results.json` and `evidence/performance-2026-12-02T01-14-12-473Z/results.json`; one lab interaction spike did not recur. Retained dump SHA-256 and archive listing rechecked; previous isolated restore and 28-media hash proof remain retained. Isolated PostgreSQL cluster and test servers stopped.
