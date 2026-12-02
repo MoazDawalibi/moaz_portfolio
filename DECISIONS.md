@@ -1,6 +1,20 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 4 is locally implemented and technically reverified; the owner authorized local Phase 5 in a separate chat. Phase 2/4 visual approval, publication rights and production deployment remain pending. The historical approval statements below retain their original scope.**
+**Current state, 2 December 2026: Phase 5 is locally integrated and technically verified. Phase 2/4 visual approval, real content and media rights, retention policy, Phase 6 authorization and production deployment remain pending. The historical approval statements below retain their original scope.**
+
+## 2 December 2026 — Phase 5 local integration decisions
+
+Source: owner's conditional instruction to begin Phase 5 in a separate chat after the passing Phase 4 recheck. These are routine local implementation choices, not approval of publication, production or Phase 6.
+
+| Decision | Rationale and affected paths |
+| --- | --- |
+| Read published API data in SSR route loaders through an explicit `PUBLIC_API_URL` | Retains the Phase 2 presentation boundary while removing project/journey fixtures from live routes. Missing API data fails visibly rather than silently showing unapproved cases. `apps/web/app/data/public-content.server.ts`, routes. |
+| Proxy public media through the site and use the original silhouette until a portrait is approved in CMS | Keeps public paths same-origin and preserves the API's rights/publication check. No real portrait or client image was entered into isolated test data. `apps/web/app/routes/published-media.ts`, `Hero.tsx`. |
+| Send inquiries through a same-origin action with a stable retry key | Prevents a success receipt before the API commits, supports safe retry after connection loss and keeps server validation/attachment storage in the API. The browser refreshes the key on payload changes. `apps/web/app/routes/start-project.tsx`, `services/inquiries.server.ts`. |
+| Return an explicit safe public settings projection | Omits notification destination/configuration from public JSON while allowing published privacy/contact/site/social fields. `apps/api/src/public.ts`. |
+| Keep the local preview noindex with synthetic only test content | Real claims, portrait, client media, résumé/PDF, privacy retention and destinations lack owner clearance; no production readiness is inferred. `PHASE_5_REPORT.md`, `TEST_REPORT.md`. |
+
+Ten end-to-end checks, EN/AR screenshots, API/geometry tests, strict TypeScript/build, logical restore and media-hash proof passed under the recorded local conditions. Four high Prisma-chain advisories persist and are a production gate. This phase introduced no new owner approval.
 
 ## 2 December 2026 — Phase 4 recheck and Phase 5 authorization
 

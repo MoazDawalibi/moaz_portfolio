@@ -4,9 +4,9 @@ import { categoryNames, ui, type ProjectCategory } from '../content/public';
 import { PublicShell } from '../components/PublicShell';
 import { ProjectVisual } from '../components/ProjectVisual';
 import { pageMeta, requireLocale } from './common';
-import { developmentContentRepository } from '../data/public-content.server';
+import { publicContentRepository } from '../data/public-content.server';
 
-export async function loader({ params }: Route.LoaderArgs) { const locale = requireLocale(params.locale); return { locale, projects: await developmentContentRepository.projectList(locale) }; }
+export async function loader({ params }: Route.LoaderArgs) { const locale = requireLocale(params.locale); return { locale, projects: await publicContentRepository.projectList(locale) }; }
 export function meta({ loaderData }: Route.MetaArgs) {
   const labels = ui[loaderData.locale];
   return pageMeta(loaderData.locale, `${labels.allProjects} — Moaz Dawalibi`, labels.projectsIntro, '/projects');

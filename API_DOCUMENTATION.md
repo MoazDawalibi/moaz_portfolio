@@ -1,4 +1,6 @@
-# REST API — Phases 3 and 4
+# REST API — Phases 3–5
+
+**Phase 5 local integration, 2 December 2026.** `apps/web` now reads the published-only public endpoints through SSR with explicit `PUBLIC_API_URL`. Its same-origin inquiry action forwards multipart payloads with the visitor's stable idempotency key; `/published-media/:id` proxies only approved public files. The settings route exposes only public `siteUrl`, `contactEmail`, `contactPhone`, `privacyText` and `defaultLanguage` fields, alongside published social links; notification delivery configuration is withheld. English and Arabic end-to-end checks used isolated data only. See `PHASE_5_REPORT.md`.
 
 **Phase 4 update, 2 December 2026.** The private `apps/admin` React/Vite CMS uses the authenticated routes below. `ADMIN_ORIGIN` must match its exact origin; local default is `http://127.0.0.1:5174`. The admin app's `VITE_API_URL` selects this API. Public `apps/web` remains on Phase 2 fixtures until Phase 5. Four reviewed migrations now exist. No production service is configured.
 

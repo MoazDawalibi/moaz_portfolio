@@ -1,10 +1,11 @@
 import type { Copy, Locale } from "../content/prototype";
 import { ui } from '../content/public';
-export function AboutStudy({ copy, locale }: { copy: Copy; locale: Locale }) {
+import type { Entry } from '../data/public-content.server';
+export function AboutStudy({ copy, locale, expertise }: { copy: Copy; locale: Locale; expertise: readonly Entry[] }) {
   const labels = ui[locale];
   return (
     <section
-      className="about-study"
+      className={`about-study${expertise.length ? '' : ' no-expertise'}`}
       id="about"
       tabIndex={-1}
       aria-labelledby="about-title"
@@ -23,8 +24,8 @@ export function AboutStudy({ copy, locale }: { copy: Copy; locale: Locale }) {
       </div>
       <div className="about-expertise">
         <p className="eyebrow">{labels.capabilities}</p>
-        <ul>{labels.capabilityItems.map(item => <li key={item}>{item}</li>)}</ul>
-        <p className="expertise-tech"><span>{labels.technology}</span> React · TypeScript · Express · PostgreSQL · Git</p>
+        <ul>{expertise.map(item => <li key={item.key}>{item.title}</li>)}</ul>
+        {expertise.length > 0 && <p className="expertise-tech"><span>{labels.technology}</span> {expertise.flatMap(item => item.data && typeof item.data === 'object' && 'technologies' in item.data && Array.isArray(item.data.technologies) ? item.data.technologies.filter((value): value is string => typeof value === 'string') : []).join(' · ')}</p>}
       </div>
     </section>
   );

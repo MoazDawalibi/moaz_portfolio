@@ -1,5 +1,15 @@
 # Project status
 
+## Phase 5 local coordination — 2 December 2026
+
+Coordinator: `05 - Integration` on `codex/phase-5` from clean Phase 4 checkpoint `16fdc6b`. No parallel assignments. This chat owns `apps/web` public API integration, inquiry workflow, needed API/shared contract adjustments, Phase 5 tests, reports and the three living records. Local isolated data only; no approved production content, portrait/client publication, visual approval, deployment or Phase 6 work is implied.
+
+Delivered locally: published-only SSR home/projects/résumé/settings reads; six CMS homepage slots, expertise, initiatives and journey; approved media/PDF proxy; private EN/AR inquiry submission with durable reference and retry; public settings field minimization. Development project/journey fixtures are no longer used. See `PHASE_5_REPORT.md` and `ARCHITECTURE.md`.
+
+Evidence: `evidence/phase-5-integration-2026-12-02T00-29-45-105Z/report.json` records 10 passing end-to-end checks and 10 EN/AR screenshots at 1440/1280/768/390/360 px, with no overflow or 390 px automated axe A/AA violations. API tests 3/3, geometry 5/5, web/API TypeScript, web build and Prisma validation passed. Final logical backup SHA-256 `05586E78F3339600D082C441B984A082A058EFCBBBABFA2530994FD28AC020AA` restored to a new isolated target with 11 inquiries, 12 project revisions, 8 media rows and 4 migrations; eight isolated media copies matched hashes. The local cluster was stopped; all test evidence is retained. `TEST_REPORT.md` gives conditions and failed-run notes.
+
+Approval and next action: local Phase 5 implementation is technically complete for review. Owner approval of Phase 2/4 visuals and real content/rights, privacy/retention, current résumé/contact details, hosting/storage/domain, production security/backups and the four high Prisma advisories remains pending. No production deployment or Phase 6 authorization is inferred. Next is owner review of these gates and any Phase 5 refinement; a separate authorization is required to begin Phase 6.
+
 ## Phase 5 transition authorized after Phase 4 recheck — 2 December 2026
 
 Source: owner's instruction «تست كلشي واذا كل الامور تمام انتقل للمرحلة الخامسة بشات منفصلة». This Phase 4 coordination chat rechecked the clean handoff `e1e8aa5` and completed the local technical checks recorded in `TEST_REPORT.md`; all executed tests passed. The owner therefore authorized **local Phase 5 integration in a separate chat**. The new chat is the Phase 5 coordinator; no parallel assignments are active yet. It should inspect Git and the current records, then own `apps/web` integration with published API content, inquiry submission, media and bilingual workflows, with necessary coordinated `apps/api`/`packages/shared` changes. Use only isolated test data and cleared content. This authorization is not Phase 2/4 visual approval, publication-rights approval or production deployment permission.
@@ -58,7 +68,7 @@ Coordinator: `02 - Frontend` (this chat). The owner's attached Phase 2 execution
 | 2 · Public website | Local implementation complete; owner visual review pending | PHASE_2_REPORT.md and actual EN/AR evidence |
 | 3 · Backend and database | Local implementation complete; review pending | PHASE_3_REPORT.md, TEST_REPORT.md and isolated restore evidence |
 | 4 · Admin dashboard | Local implementation complete; owner review pending | PHASE_4_REPORT.md, TEST_REPORT.md and bilingual screenshots |
-| 5 · Integration | Authorized locally in a separate chat; implementation pending | Published content, résumé/media and durable inquiry workflows |
+| 5 · Integration | Local technical implementation complete; owner review pending | PHASE_5_REPORT.md, TEST_REPORT.md and isolated EN/AR integration evidence |
 | 6 · Optimization | Pending | Performance, accessibility and SEO on target devices |
 | 7 · Testing and production preparation | Pending | Acceptance, operations and rollback/restore evidence |
 

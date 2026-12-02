@@ -1,5 +1,13 @@
 # Phase 3 test report
 
+## Phase 5 local integration — 2 December 2026
+
+Final browser/API report: `evidence/phase-5-integration-2026-12-02T00-29-45-105Z/report.json`. Ten end-to-end checks passed: draft isolation and locale publishing, public project visibility/unpublish, rights-gated image proxy, résumé/PDF, sanitized settings/social and privacy copy, EN/AR inquiry submission through the real public form, durable PostgreSQL rows and admin search/status, cross-origin rejection, and API-outage retry without a false receipt. Ten full-page home screenshots span 1440/1280/768/390/360 px in EN and AR; no horizontal overflow and no automated axe WCAG A/AA violations at 390 px. Test content/media were generated in the isolated target; these captures are not visual approval of real content.
+
+Web/API strict TypeScript, fresh web build, five geometry tests, three HTTP/PostgreSQL API tests and Prisma schema validation passed. The first test target was initialized with PostgreSQL's Windows WIN1252 default; it was retained unused. A newly named UTF-8 target was migrated with all four reviewed migrations. Early integration runs exposed a test-server working-directory error and an axe context setup error; fixes passed, and failed evidence remains retained. The final Phase 5 cluster was stopped.
+
+Final logical backup: `evidence/phase-5-delivery-backup-2026-12-02.dump`, SHA-256 `05586E78F3339600D082C441B984A082A058EFCBBBABFA2530994FD28AC020AA`. `pg_restore --exit-on-error` into newly named `moaz_phase5_delivery_restore` passed with 11 inquiries, 12 project revisions, 8 media rows and 4 migrations. Eight exact isolated public media copies matched source/target SHA-256 under `evidence/phase-5-delivery-media-restore-2026-12-02`. This is same-drive recovery evidence, not offsite disaster recovery. Four high Prisma-chain advisories persist under `npm audit --omit=dev` and remain a production gate. Actual owner content, asset rights, retention, devices, screen readers and deployed security were not tested.
+
 ## Phase 4 handoff recheck — 2 December 2026
 
 At clean `codex/phase-4` handoff `e1e8aa5`, the owner requested a full technical recheck before Phase 5. All executed checks passed:

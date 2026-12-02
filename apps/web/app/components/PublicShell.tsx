@@ -1,14 +1,16 @@
 import type { ReactNode } from 'react';
-import { Link, useNavigation } from 'react-router';
+import { Link, useNavigation, useRouteLoaderData } from 'react-router';
 import { content, type Locale } from '../content/prototype';
 import { ui } from '../content/public';
 import { Header } from './Header';
 import { Monogram } from './Monogram';
+import type { loader as rootLoader } from '../root';
 
 export function PublicShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const copy = content[locale];
   const labels = ui[locale];
   const navigation = useNavigation();
+  const published = useRouteLoaderData<typeof rootLoader>('root');
   return <>
     <Header locale={locale} copy={copy} />
     {navigation.state !== 'idle' && <div className="route-loading" role="status">{locale === 'ar' ? 'جارٍ تحميل الصفحة…' : 'Loading page…'}</div>}
@@ -21,6 +23,7 @@ export function PublicShell({ locale, children }: { locale: Locale; children: Re
         <Link to={`/${locale}/resume`}>{labels.resume}</Link>
         <Link to={`/${locale}/privacy`}>{labels.privacy}</Link>
       </nav>
+      {!!published?.links.length && <nav aria-label={locale === 'ar' ? 'روابط موثقة' : 'Verified links'}>{published.links.map(item => <a key={item.url} href={item.url} target="_blank" rel="noopener noreferrer">{item.label}</a>)}</nav>}
       <p>{labels.localPreview}</p>
     </footer>
   </>;

@@ -1,9 +1,20 @@
-import { useState, type FormEvent, type ReactNode } from 'react';
+import { useRef, useState, type FormEvent, type ReactNode } from 'react';
+import { Link, useFetcher } from 'react-router';
 import type { Route } from './+types/start-project';
 import { ui, type InquiryInput } from '../content/public';
 import { PublicShell } from '../components/PublicShell';
 import { pageMeta, requireLocale } from './common';
 import type { Locale } from '../content/prototype';
+import { forwardInquiry } from '../services/inquiries.server';
+
+export async function action({ request, params }: Route.ActionArgs) {
+  requireLocale(params.locale);
+  const origin = request.headers.get('origin');
+  if (origin !== new URL(request.url).origin) throw new Response('Forbidden', { status: 403 });
+  const form = await request.formData();
+  if (typeof form.get('payload') !== 'string') return { ok: false as const, error: { code: 'validation' as const, message: 'Invalid form.' } };
+  return forwardInquiry(form, String(form.get('key') ?? ''));
+}
 
 export function loader({ params }: Route.LoaderArgs) { return { locale: requireLocale(params.locale) }; }
 export function meta({ loaderData }: Route.MetaArgs) { const labels = ui[loaderData.locale]; return pageMeta(loaderData.locale, `${labels.stepNames[0]} — Moaz Dawalibi`, labels.inquiryIntro, '/start-a-project'); }
@@ -43,10 +54,12 @@ function validateStep(step: number, value: InquiryInput, locale: Locale): Errors
 }
 export default function StartProject({ loaderData: { locale } }: Route.ComponentProps) {
   const labels = ui[locale];
+  const fetcher = useFetcher<typeof action>();
+  const key = useRef<string | null>(null);
   const [step, setStep] = useState(0);
   const [value, setValue] = useState<InquiryInput>(initial);
   const [errors, setErrors] = useState<Errors>({});
-  const set = <K extends FieldName>(key: K, next: InquiryInput[K]) => { setValue(previous => ({ ...previous, [key]: next })); setErrors(previous => ({ ...previous, [key]: undefined })); };
+  const set = <K extends FieldName>(fieldKey: K, next: InquiryInput[K]) => { key.current = null; setValue(previous => ({ ...previous, [fieldKey]: next })); setErrors(previous => ({ ...previous, [fieldKey]: undefined })); };
   const goNext = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const nextErrors = validateStep(step, value, locale);
@@ -56,13 +69,21 @@ export default function StartProject({ loaderData: { locale } }: Route.Component
       if (first) requestAnimationFrame(() => document.getElementById(first)?.focus());
       return;
     }
-    if (step < 3) { setStep(step + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    if (step < 3) { setStep(step + 1); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    key.current ??= crypto.randomUUID();
+    const form = new FormData();
+    const { attachment, ...payload } = value;
+    form.set('payload', JSON.stringify({ ...payload, locale, website: '' }));
+    form.set('key', key.current);
+    if (attachment) form.set('attachment', attachment);
+    fetcher.submit(form, { method: 'post', encType: 'multipart/form-data' });
   };
   const field = (key: keyof InquiryInput, label: string, input: ReactNode) => <div className="form-field" key={key}><label htmlFor={key}>{label}</label>{input}{errors[key] && <p className="field-error" id={`${key}-error`} role="alert">{errors[key]}</p>}</div>;
   const input = (key: 'fullName' | 'company' | 'email' | 'phone' | 'title' | 'reference', type = 'text') =>
     <input id={key} name={key} type={type} value={value[key]} onChange={event => set(key, event.target.value)} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `${key}-error` : undefined} autoComplete={key === 'fullName' ? 'name' : key === 'company' ? 'organization' : key === 'email' ? 'email' : key === 'phone' ? 'tel' : undefined} />;
   const textarea = (key: 'description' | 'objective' | 'requirements') =>
     <textarea id={key} name={key} rows={key === 'description' ? 6 : 3} value={value[key]} onChange={event => set(key, event.target.value)} aria-invalid={!!errors[key]} aria-describedby={errors[key] ? `${key}-error` : undefined} />;
+  if (fetcher.data?.ok) return <PublicShell locale={locale}><div className="inquiry-page section-frame" role="status"><h1>{locale === 'ar' ? 'تم حفظ طلبك' : 'Your inquiry was saved'}</h1><p>{locale === 'ar' ? 'الرقم المرجعي:' : 'Reference:'} <strong>{fetcher.data.receipt.reference}</strong></p></div></PublicShell>;
   return <PublicShell locale={locale}><div className="inquiry-page section-frame">
     <header className="page-intro"><p className="eyebrow">{labels.contact}</p><h1>{labels.inquiryHeading}</h1><p>{labels.inquiryIntro}</p></header>
     <ol className="step-list" aria-label={labels.review}>{labels.stepNames.map((name, index) => <li key={name} aria-current={step === index ? 'step' : undefined}><span>0{index + 1}</span>{name}</li>)}</ol>
@@ -86,12 +107,12 @@ export default function StartProject({ loaderData: { locale } }: Route.Component
         {field('budget', labels.budget, <select id="budget" value={value.budget} onChange={event => set('budget', event.target.value)} aria-invalid={!!errors.budget}><option value="">—</option><option value="flexible">{labels.flexible}</option><option value="below-5k">{labels.lessThan5}</option><option value="5k-20k">{labels.fiveTo20}</option><option value="above-20k">{labels.above20}</option></select>)}
         {field('timeline', labels.timeline, <select id="timeline" value={value.timeline} onChange={event => set('timeline', event.target.value)} aria-invalid={!!errors.timeline}><option value="">—</option><option value="flexible">{labels.flexible}</option><option value="soon">{labels.soon}</option><option value="quarter">{labels.quarter}</option><option value="later">{labels.later}</option></select>)}
         {field('requirements', labels.requirements, textarea('requirements'))}
-        {field('attachment', labels.attachment, <><input id="attachment" type="file" onChange={event => set('attachment', event.target.files?.[0] ?? null)} /><p className="field-hint">{labels.attachmentNote}</p></>)}
+        {field('attachment', labels.attachment, <><input id="attachment" type="file" accept="image/png,image/jpeg,image/webp,application/pdf" onChange={event => set('attachment', event.target.files?.[0] ?? null)} /><p className="field-hint">{labels.attachmentNote}</p></>)}
       </fieldset>}
       {step === 3 && <fieldset><legend>{labels.review}</legend><dl className="review-list">
         {[[labels.fullName, value.fullName], [labels.companyName, value.company], [labels.email, value.email], [labels.phone, value.phone], [labels.projectCategory, value.category], [labels.projectTitle, value.title], [labels.description, value.description], [labels.objective, value.objective], [labels.reference, value.reference], [labels.services, value.services.join(', ')], [labels.budget, value.budget], [labels.timeline, value.timeline], [labels.requirements, value.requirements], [labels.attachment, value.attachment?.name]].filter(([, answer]) => answer).map(([name, answer]) => <div key={name}><dt>{name}</dt><dd>{answer}</dd></div>)}
-      </dl><label className="consent-line"><input id="consent" type="checkbox" checked={value.consent} onChange={event => set('consent', event.target.checked)} />{labels.consent}</label>{errors.consent && <p className="field-error" role="alert">{errors.consent}</p>}<p className="submission-note" role="status">{labels.unavailable}</p></fieldset>}
-      <div className="form-actions">{step > 0 && <button className="button" type="button" onClick={() => { setStep(step - 1); setErrors({}); }}>{labels.previous}</button>}{step < 3 ? <button className="button button-primary" type="submit">{labels.next}</button> : <button className="button button-primary" type="button" disabled>{labels.submitUnavailable}</button>}</div>
+      </dl><label className="consent-line"><input id="consent" type="checkbox" checked={value.consent} onChange={event => set('consent', event.target.checked)} />{labels.consent}</label><p><Link to={`/${locale}/privacy`}>{labels.privacy}</Link></p>{errors.consent && <p className="field-error" role="alert">{errors.consent}</p>}{fetcher.data && !fetcher.data.ok && <p className="field-error" role="alert">{locale === 'ar' ? 'تعذّر حفظ الطلب. راجع البيانات أو أعد المحاولة بأمان.' : fetcher.data.error.message}</p>}{fetcher.state !== 'idle' && <p role="status">{locale === 'ar' ? 'جارٍ حفظ الطلب…' : 'Saving your inquiry…'}</p>}</fieldset>}
+      <div className="form-actions">{step > 0 && <button className="button" type="button" onClick={() => { setStep(step - 1); setErrors({}); }}>{labels.previous}</button>}<button className="button button-primary" type="submit" disabled={fetcher.state !== 'idle'}>{step < 3 ? labels.next : locale === 'ar' ? 'إرسال الطلب' : 'Send inquiry'}</button></div>
     </form>
   </div></PublicShell>;
 }

@@ -27,7 +27,13 @@ export function publicRouter(db: PrismaClient, config: Config) {
       db.socialLink.findMany({ where: { published: true }, select: { label: true, url: true }, orderBy: { sortOrder: 'asc' } }),
       db.contentRevision.findMany({ where: { state: 'PUBLISHED', item: { kind: 'SETTINGS', archived: false } }, select: { locale: true, title: true, summary: true, body: true, data: true } }),
     ]);
-    res.json({ links, settings });
+    res.json({ links, settings: settings.map(item => {
+      const data = item.data && typeof item.data === 'object' && !Array.isArray(item.data) ? item.data as Record<string, unknown> : {};
+      return { locale: item.locale, title: item.title, summary: item.summary, body: item.body, data: {
+        siteUrl: data.siteUrl ?? '', contactEmail: data.contactEmail ?? '', contactPhone: data.contactPhone ?? '',
+        privacyText: data.privacyText ?? '', defaultLanguage: data.defaultLanguage ?? 'en',
+      } };
+    }) });
   });
   router.get('/media/:id', async (req, res) => {
     const id = z.string().uuid().safeParse(req.params.id);

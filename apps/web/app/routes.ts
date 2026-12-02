@@ -8,4 +8,5 @@ export default [
   route(':locale/start-a-project', 'routes/start-project.tsx'),
   route(':locale/privacy', 'routes/privacy.tsx'),
   route(':locale/preview/:destination', 'routes/preview.tsx'),
+  route('published-media/:id', 'routes/published-media.ts'),
 ] satisfies RouteConfig;

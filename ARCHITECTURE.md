@@ -1,5 +1,9 @@
 # Prototype architecture — Phase 1 / 1.1
 
+## Phase 5 public integration — 2 December 2026
+
+`apps/web/app/data/public-content.server.ts` is the server-only adapter for published API reads. Route loaders feed the existing presentation components localized content, projects, journey and résumé records; root settings supply published privacy/social fields. Public media goes through a same-origin resource route and remains subject to API publication state. `apps/web/app/services/inquiries.server.ts` forwards the four-step form to the API with a stable client-generated idempotency key and a 15-second timeout. The browser retains the key through a failed attempt and changes it when the payload changes. The API remains responsible for validation, file signatures, rate limits and durable transactions. No new dependency or migration was needed. `apps/api/src/public.ts` now projects settings into an explicit public field set so notification addresses are never returned by that endpoint. The original owner-supplied identity and UI labels remain as local fallback copy; unapproved projects, résumé entries and media no longer come from Phase 2 fixtures.
+
 ## Phase 4 private CMS — 2 December 2026
 
 `apps/admin` is a private React/Vite/strict-TypeScript SPA, independent of the server-rendered public `apps/web` bundle. Its API client keeps the CSRF token in memory and sends the HttpOnly session cookie through credentialed requests. The server, never the navigation state, enforces admin authorization. The CMS uses explicit locale-specific draft/save/publish workflows, six fixed homepage slots, focused editors for content, projects, media and inquiries, and authenticated previews. The admin origin is configured exactly; production cross-origin cookie behavior must be reviewed on the selected domains. `ADMIN_GUIDE.md` gives the operator workflow.

@@ -1,4 +1,6 @@
-# Phase 2 frontend data contracts
+# Public frontend data contracts — Phase 5 integration
+
+**Phase 5 local update, 2 December 2026:** `publicContentRepository` now calls the published API from server loaders. It maps published locale-specific project and journey records to view props, reads published résumé/PDF and settings, and proxies approved media through `/published-media/:id`. The four-step form posts to a same-origin server action and shows a receipt only after durable API success; retry keeps its idempotency key until the payload changes. Historical fixture notes below describe the prior Phase 2/3 boundary. No owner content or asset publication approval was inferred.
 
 **Phase 3 update, 2 December 2026:** `apps/api` and `packages/shared` now implement the published-data and durable-inquiry backend contracts described below. The Phase 2 frontend still uses development fixtures and deliberately disabled submission. Phase 5 will adapt these API response shapes to the existing `PublicContentRepository` and inquiry service after approved content and publication rights are available. See `API_DOCUMENTATION.md` and `DATABASE_SCHEMA.md`.
 

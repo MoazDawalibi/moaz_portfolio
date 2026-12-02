@@ -4,13 +4,13 @@ import { categoryNames, ui } from '../content/public';
 import { PublicShell } from '../components/PublicShell';
 import { ProjectVisual } from '../components/ProjectVisual';
 import { pageMeta, requireLocale } from './common';
-import { developmentContentRepository } from '../data/public-content.server';
+import { publicContentRepository } from '../data/public-content.server';
 
 export async function loader({ params }: Route.LoaderArgs) {
   const locale = requireLocale(params.locale);
-  const project = await developmentContentRepository.projectBySlug(locale, params.slug ?? '');
+  const project = await publicContentRepository.projectBySlug(locale, params.slug ?? '');
   if (!project) throw new Response('Not found', { status: 404 });
-  const related = (await developmentContentRepository.projectList(locale)).filter(item => item.id !== project.id && item.category === project.category).slice(0, 2);
+  const related = (await publicContentRepository.projectList(locale)).filter(item => item.id !== project.id && item.category === project.category).slice(0, 2);
   return { locale, project, related };
 }
 export function meta({ loaderData }: Route.MetaArgs) {

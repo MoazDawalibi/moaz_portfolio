@@ -1,4 +1,4 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useLocation, useRouteError } from 'react-router';
+import { Links, Meta, Outlet, Scripts, ScrollRestoration, isRouteErrorResponse, useLocation, useRouteError, useRouteLoaderData } from 'react-router';
 import type { ReactNode } from 'react';
 import { content } from './content/prototype';
 import { settings } from './content/public';
@@ -9,18 +9,26 @@ import '@fontsource/ibm-plex-sans-arabic/600.css';
 import './styles/tokens.css';
 import './styles/global.css';
 import './styles/phase2.css';
+import { apiGet } from './data/public-content.server';
+
+export type PublishedSettings = { links: { label: string; url: string }[]; settings: { locale: string; data: { siteUrl?: string; contactEmail?: string; contactPhone?: string; privacyText?: string } }[] };
+export async function loader() {
+  try { return await apiGet<PublishedSettings>('/v1/public/settings') ?? { links: [], settings: [] }; }
+  catch { return { links: [], settings: [] }; }
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   const pathname = useLocation().pathname;
+  const published = useRouteLoaderData<typeof loader>('root');
   const locale = pathname.split('/')[1] === 'ar' ? 'ar' : 'en';
   const suffix = pathname.replace(/^\/(en|ar)(?=\/|$)/, '');
-  const canonical = settings.siteUrl ? new URL(`/${locale}${suffix}`, settings.siteUrl).toString() : undefined;
-  const alternate = settings.siteUrl ? new URL(`/${locale === 'en' ? 'ar' : 'en'}${suffix}`, settings.siteUrl).toString() : undefined;
+  const siteUrl = published?.settings.find(item => item.locale === locale)?.data.siteUrl || settings.siteUrl;
+  const canonical = siteUrl ? new URL(`/${locale}${suffix}`, siteUrl).toString() : undefined;
+  const alternate = siteUrl ? new URL(`/${locale === 'en' ? 'ar' : 'en'}${suffix}`, siteUrl).toString() : undefined;
   return <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
     <head><meta charSet="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
       <meta name="theme-color" content="#050507" /><meta name="robots" content="noindex, nofollow" />
       <link rel="icon" type="image/svg+xml" href="/identity/md-favicon.svg" /><Meta /><Links />
-      {pathname === `/${locale}` && <link rel="preload" as="image" href="/media/moaz-480.webp" imageSrcSet="/media/moaz-480.webp 480w, /media/moaz-800.webp 800w" imageSizes="(max-width: 600px) 330px, (max-width: 1000px) 440px, 560px" />}
       {canonical && <link rel="canonical" href={canonical} />}
       {alternate && <link rel="alternate" hrefLang={locale === 'en' ? 'ar' : 'en'} href={alternate} />}
     </head><body><noscript><style>{'.menu-toggle {display:none!important} @media(max-width:850px){.site-header{height:auto;min-height:84px;flex-wrap:wrap;padding-block:16px}.navigation{display:flex;order:3;flex-basis:100%;flex-wrap:wrap;gap:8px 24px}.navigation a{padding-block:8px}.header-actions{margin-inline-start:auto}}'}</style></noscript>{children}<ScrollRestoration /><Scripts /></body>

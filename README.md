@@ -1,4 +1,15 @@
-# Moaz Dawalibi portfolio — local Phase 4 checkpoint
+# Moaz Dawalibi portfolio — local Phase 5 integration
+
+Phase 5 connects the public SSR routes to published API/CMS revisions and the four-step inquiry form to durable API persistence. Set `PUBLIC_API_URL` for the web server to the exact API origin (see `apps/web/.env.example`); it is required for public content. Use a newly named isolated PostgreSQL test database and media roots for local work. No real portrait, client media or unapproved factual claim was published. The local preview remains loopback-only and noindex. See `PHASE_5_REPORT.md` and `TEST_REPORT.md` for checks, limits and recovery evidence. Production deployment and Phase 6 are separate gates.
+
+For a local preview after the API and isolated database are running:
+
+```powershell
+$env:PUBLIC_API_URL='http://127.0.0.1:5180'
+npm run dev
+```
+
+The public form sends its payload through a same-origin server action, which forwards it to the API with a stable idempotency key. A receipt appears only after the API commits. Public images and PDFs use `/published-media/:id`, a same-origin proxy that keeps the API's publication check. The fallback hero is an original silhouette while portrait publication rights remain open. The following Phase 4 and Phase 2 sections are retained as historical setup context.
 
 Phase 4 adds a private bilingual CMS in `apps/admin` over the authenticated `apps/api` service. The public `apps/web` experience still reads Phase 2 fixtures, and its inquiry submit action remains unavailable until a separately authorized Phase 5. No production service or public portrait/client-media publication is implied by the isolated tests.
 

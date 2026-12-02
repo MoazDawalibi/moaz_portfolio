@@ -11,5 +11,6 @@ export function ProjectVisual({ project, locale }: { project: Project; locale: L
     {project.id === 'study-mate' && <div className="diagram-study"><span className="study-rule" /><b>STUDY<br />MATE</b><div><i /><i /><i /></div></div>}
     {project.id === 'basma-website' && <div className="diagram-basma"><span>BASMA</span><i /><p>Custom × Template</p></div>}
     {project.id === 'dayflow' && <div className="diagram-dayflow"><span>DAYFLOW</span><div><i /><i /><i /></div></div>}
+    {!['templates-platform', 'study-mate', 'basma-website', 'dayflow'].includes(project.id) && <div className="diagram-generic"><span>{project.title[locale]}</span></div>}
   </div>;
 }
