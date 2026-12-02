@@ -9,4 +9,5 @@ export default [
   route(':locale/privacy', 'routes/privacy.tsx'),
   route(':locale/preview/:destination', 'routes/preview.tsx'),
   route('published-media/:id', 'routes/published-media.ts'),
+  route('sitemap.xml', 'routes/sitemap.ts'),
 ] satisfies RouteConfig;

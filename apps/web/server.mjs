@@ -1,11 +1,22 @@
 import express from 'express';
+import compression from 'compression';
 import { createRequestHandler } from '@react-router/express';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 const buildDirectory = resolve(process.env.WEB_BUILD_DIRECTORY ?? 'build');
 const app = express();
 app.disable('x-powered-by');
-app.use((_req, res, next) => { res.set('X-Robots-Tag', 'noindex, nofollow'); next(); });
+app.use(compression());
+const publicUrl = (() => { try { const url = new URL(process.env.PUBLIC_SITE_URL); return process.env.PUBLIC_INDEXABLE === 'true' && url.protocol === 'https:' && !url.username && !url.password && url.pathname === '/' && !url.search && !url.hash ? url : null; } catch { return null; } })();
+app.use((_req, res, next) => {
+  if (!publicUrl) res.set('X-Robots-Tag', 'noindex, nofollow');
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+});
+app.get('/robots.txt', (_req, res) => res.type('text/plain').send(publicUrl ? `User-agent: *\nAllow: /\nSitemap: ${publicUrl.origin}/sitemap.xml\n` : 'User-agent: *\nDisallow: /\n'));
+app.use('/assets', express.static(join(buildDirectory, 'client', 'assets'), { maxAge: '1y', immutable: true }));
 app.use(express.static(join(buildDirectory, 'client')));
 app.use(createRequestHandler({ build: () => import(pathToFileURL(join(buildDirectory, 'server', 'index.js')).href) }));
 const port = Number(process.env.PORT ?? 5173);

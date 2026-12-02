@@ -14,7 +14,8 @@ export async function loader({ params }: Route.LoaderArgs) {
   const other = locale === 'en' ? 'ar' : 'en';
   const translation = (await publicContentRepository.projectList(other)).find(item => item.id === project.id);
   const alternatePath = translation ? `/${other}/projects/${translation.slug}` : `/${other}/projects`;
-  return { locale, project, related, alternatePath };
+  const translationPath = translation ? alternatePath : null;
+  return { locale, project, related, alternatePath, translationPath };
 }
 export function meta({ loaderData }: Route.MetaArgs) {
   return pageMeta(loaderData.locale, `${loaderData.project.title[loaderData.locale]} — Moaz Dawalibi`, loaderData.project.summary[loaderData.locale], `/projects/${loaderData.project.slug}`);
@@ -25,7 +26,7 @@ export default function ProjectDetail({ loaderData: { locale, project, related, 
     <article className="project-detail section-frame">
       <Link className="text-link" to={`/${locale}/projects`}>{labels.backToProjects}</Link>
       <header className="detail-header"><p className="eyebrow">{categoryNames[project.category][locale]} / {labels.projectStatus}</p><h1>{project.title[locale]}</h1><p>{project.summary[locale]}</p></header>
-      <div className="detail-art"><ProjectVisual project={project} locale={locale} /></div>
+      <div className="detail-art"><ProjectVisual project={project} locale={locale} priority /></div>
       <div className="detail-body"><div className="detail-main">
         <section><h2>{labels.projectOverview}</h2><p>{project.overview[locale]}</p></section>
         {project.challenge && <section><h2>{labels.projectChallenge}</h2><p>{project.challenge[locale]}</p></section>}

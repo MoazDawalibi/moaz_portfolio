@@ -42,7 +42,12 @@ export function ParticleStage({ copy }: { copy: Copy }) {
     let cancelled = false;
     let dispose: (() => void) | undefined;
     const element = host.current;
-    import("../scene/engine.client")
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /^(slow-2g|2g)$/.test(connection?.effectiveType ?? '')) {
+      setStatus('static');
+      return;
+    }
+    const start = () => import("../scene/engine.client")
       .then(({ createScene }) => {
         if (cancelled) return;
         dispose = createScene(element, () => setStatus("failed"));
@@ -51,8 +56,14 @@ export function ParticleStage({ copy }: { copy: Copy }) {
       .catch(() => {
         if (!cancelled) setStatus("failed");
       });
+    const idle = window as Window & { requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number; cancelIdleCallback?: (id: number) => void };
+    const idleId = smallViewport && idle.requestIdleCallback ? idle.requestIdleCallback(start, { timeout: 2500 }) : undefined;
+    const timerId = smallViewport && idleId === undefined ? window.setTimeout(start, 1200) : undefined;
+    if (!smallViewport) void start();
     return () => {
       cancelled = true;
+      if (idleId !== undefined) idle.cancelIdleCallback?.(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
       dispose?.();
     };
   }, [paused, reduced, smallViewport]);

@@ -5,7 +5,7 @@ const directory = `evidence/performance-${run}`;
 const base = process.env.TEST_BASE_URL ?? 'http://127.0.0.1:5173';
 await mkdir(directory, { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
-const report = { browser: browser.version(), build: 'production, loopback Express, no HTTP compression', conditions: '390×844, DPR 1, mobile/touch emulation, 4× CPU slowdown, 150 ms latency, 1.6 Mbps download / 750 Kbps upload, cold contexts with cache disabled', runs: [] };
+const report = { browser: browser.version(), build: 'production, loopback Express, HTTP compression', conditions: '390×844, DPR 1, mobile/touch emulation, 4× CPU slowdown, 150 ms latency, 1.6 Mbps download / 750 Kbps upload, cold contexts with cache disabled', runs: [] };
 try {
   for (const locale of ['en', 'ar']) {
     for (let index = 0; index < 3; index++) {

@@ -1,4 +1,16 @@
-# Technical handoff — Phase 6 local start
+# Technical handoff — Phase 6 local delivery
+
+**2 December 2026.** `codex/phase-6` contains the local optimization from clean Phase 5 checkpoint `427655f`. Coordinator: `06 - Optimization`; no parallel assignments. The phase is ready for owner review. Do not start Phase 7, enable public indexing or deploy without separate authorization.
+
+## Current evidence
+
+Read `PERFORMANCE_REPORT.md`, `TEST_REPORT.md`, `SECURITY_REPORT.md`, `ARCHITECTURE.md` and the three living records before further work. Final isolated build: `evidence/phase-6-final-web-build-2026-12-02`. Public browser: `evidence/review-2026-12-02T00-51-58-750Z/results.json` (18/18; ten EN/AR layouts without overflow/page errors/automated axe violations). Phase 6 SEO test passed with indexing off/on and translated project slugs. Mobile performance: `evidence/performance-2026-12-02T00-51-11-025Z/results.json` (median LCP 1,256 ms EN / 1,412 ms AR versus 2,072 ms / 2,084 ms Phase 5). Strict web/API/admin TypeScript, Prisma validation and geometry 5/5 passed. The isolated Phase 5 recheck PostgreSQL cluster was used on loopback for read-only SEO/performance and connected public browser checks; no migration or restore was performed in Phase 6. Retain all test data and evidence.
+
+## Open decisions
+
+Four high Prisma-chain advisories remain a production gate. The owner has not approved Phase 2/4 visuals, real bilingual project claims, portrait/client assets, current résumé/PDF, contact/Academy destinations, privacy/retention, host/storage/domain, backup failure domain, search indexing or deployment. Physical devices, screen readers, non-Chromium engines, field INP and Lighthouse scores are unverified. Next authorized action is review and refinement within the local Phase 6 scope; Phase 7 needs a new owner instruction.
+
+## Historical Phase 6 start note
 
 **2 December 2026.** The owner requested a full Phase 5 recheck and, if passing, local Phase 6 in a separate chat. The recheck found and fixed locale switching for translated project slugs; all final technical checks passed. The new Phase 6 chat is the coordinator, with no parallel assignments. It must inspect the current Git branch/HEAD, records and protected local state before work. Phase 2/4 visual approval, real content/media rights and production deployment remain pending. Phase 1.1 Direction B remains the approved design foundation.
 

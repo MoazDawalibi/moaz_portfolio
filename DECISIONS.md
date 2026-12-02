@@ -1,6 +1,20 @@
 # Project decisions
 
-**Current state, 2 December 2026: Phase 5 is locally integrated and reverified; the owner conditionally authorized local Phase 6 in a separate chat after passing checks. Phase 2/4 visual approval, real content/media rights, retention policy and production deployment remain pending. Historical approvals retain their original scope.**
+**Current state, 2 December 2026: Phase 6 local optimization is delivered for owner review. Phase 2/4 visual approval, real content/media rights, retention policy, Prisma remediation and production deployment remain pending. Historical approvals retain their original scope.**
+
+## 2 December 2026 — Phase 6 local implementation decisions
+
+Source: the owner's conditional authorization to start local Phase 6 after the passing Phase 5 recheck. These choices do not approve indexing or deployment.
+
+| Decision | Rationale and affected paths |
+| --- | --- |
+| Compress SSR and static text responses and cache fingerprinted assets immutably | The recorded mobile lab transferred over 1 MB per locale without HTTP compression. The final lab now transfers 321 KB EN / 518 KB AR under the same network and CPU throttling; the server condition changed. `apps/web/server.mjs`, `PERFORMANCE_REPORT.md`. |
+| Keep MD WebGL dynamic and use a static composition for data saver and 2G | Preserve the authored 3D direction on supported devices while avoiding decorative GPU/network cost on constrained connections. Mobile creation waits for browser idle; existing visibility pause, reduced-motion fallback and disposal remain. `ParticleStage.tsx`, `tests/browser.mjs`. |
+| Require an explicit HTTPS site URL and indexability flag for SEO exposure | Real domain, rights, privacy and content approvals remain pending. Keep local noindex; when explicitly configured, emit correct project-language URLs, published-only sitemap, metadata, structured data and an original MD sharing card. `seo.server.ts`, `root.tsx`, `sitemap.ts`, `server.mjs`, `tests/phase6-seo.mjs`. |
+| Preserve image dimensions and prioritize detail hero media | Reduce layout movement without changing the CMS rights gate or publishing an unapproved portrait. `ProjectVisual.tsx`, `project.tsx`. |
+| Add basic public server headers; retain Prisma security gate | Defense in depth for the SSR server. npm still reports four high advisories through the Prisma 6.19.3 production graph; major-version remediation requires migration/compatibility work. `server.mjs`, `SECURITY_REPORT.md`. |
+
+The final local browser run passed 18/18 and the Phase 6 lab results are in `PERFORMANCE_REPORT.md`. No approval for Phase 7, search indexing or production deployment is inferred.
 
 ## 2 December 2026 — Phase 5 recheck and Phase 6 local authorization
 

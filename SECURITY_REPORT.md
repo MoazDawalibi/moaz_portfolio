@@ -1,5 +1,12 @@
 # Phase 3 security review
 
+## Phase 6 local review — 2 December 2026
+
+The public web server now sends `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, and a restrictive camera/microphone/geolocation `Permissions-Policy`. Search indexing remains disabled unless an explicit flag and valid HTTPS site URL are both configured. Published-only sitemap content and canonical links were tested against isolated synthetic data. Existing API authentication, validation, private media and inquiry controls were not changed.
+
+`npm audit --omit=dev` still reports four high advisories: `prisma`, `@prisma/config`, `deepmerge-ts` and `effect`. `npm ls prisma --omit=dev` confirms Prisma CLI is in the production dependency graph through `@prisma/client@6.19.3`. npm offers Prisma 7.10.1 as a semver-major remediation candidate; the registry's `latest` tag was an 8.0.0 release candidate at this check. Neither was applied without migration and compatibility testing. This remains a production gate. Production domain/origin/cookie, CSP, backup failure domain, penetration, rights and retention reviews remain open.
+
+
 ## Phase 4 local update — 2 December 2026
 
 The CMS uses the Phase 3 Argon2id/session/CSRF/origin controls through real authenticated requests. There is no client-side-only privilege boundary or default password. All new administrative routes are installed after the auth and mutation-protection middleware. Browser DELETE preflight is limited to the exact admin origin. New content `data` rejects unknown fields, unsafe URLs and invalid references; publishing checks media rights plus localized alt text and referenced project availability. Published-content references prevent project archive/unpublish. Media previews, usage and inquiry attachments require the admin cookie. Exact-ID headers back project and unused-review-media deletion, with a matching confirmation UI. Inquiry deletion is denied until retention is approved. Settings cannot publish enabled notifications without a configured provider. React renders authored text as text; the CMS has no HTML/script editing path.

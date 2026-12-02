@@ -149,6 +149,18 @@ try {
       await reduced.close();
     });
   }
+  await verify('Data saver keeps the static composition without downloading WebGL', async () => {
+    const saved = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await saved.addInitScript(() => Object.defineProperty(navigator, 'connection', { configurable: true, value: { saveData: true, effectiveType: '4g' } }));
+    const p = await saved.newPage();
+    const requested = []; p.on('request', request => requested.push(request.url()));
+    await p.goto(`${base}/en`, { waitUntil: 'networkidle' });
+    await expect(p.locator('[data-scene-status]')).toHaveAttribute('data-scene-status', 'static');
+    await expect(p.locator('.static-sculpture')).toBeVisible();
+    await expect(p.locator('h1')).toContainText('Moaz');
+    expect(requested.filter(url => url.includes('engine.client'))).toHaveLength(0);
+    await saved.close();
+  });
   await verify('WebGL creation failure preserves readable content and static artwork', async () => {
     const failed = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     await failed.addInitScript(() => {

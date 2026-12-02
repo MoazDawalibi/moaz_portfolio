@@ -1,5 +1,10 @@
 # Prototype architecture — Phase 1 / 1.1
 
+## Phase 6 local optimization — 2 December 2026
+
+The Express SSR server compresses responses, caches fingerprinted assets immutably, and sets basic browser security headers. `apps/web/app/seo.server.ts` gates indexable metadata on an explicit flag and valid HTTPS root URL. `routes/sitemap.ts` reads only published project revisions; the shared root creates canonical and translated alternate links using the project loader's actual translation path. The default local build stays noindex. The existing dynamic Three.js chunk remains behind `ParticleStage`; mobile loading is scheduled at idle, and data saver/2G users receive the static MD artwork. `PERFORMANCE_REPORT.md` records measured effects and remaining limits.
+
+
 ## Phase 5 recheck corrections — 2 December 2026
 
 Project detail loaders resolve the alternate locale's published slug using the stable project ID and send that path to the shared header. If the translation is unpublished, the switch targets the other locale's project library. The public browser runner now uses an isolated API/database and the published-data contract; historical Phase 2 fixture checks remain evidence only. `WEB_BUILD_DIRECTORY` can direct a fresh public build and local server to an isolated retained output path, preserving earlier build artifacts during rechecks.

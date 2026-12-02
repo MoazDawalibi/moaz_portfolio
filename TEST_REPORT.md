@@ -1,5 +1,10 @@
 # Phase 3 test report
 
+## Phase 6 local optimization — 2 December 2026
+
+Final web build: `evidence/phase-6-final-web-build-2026-12-02` (new isolated directory). Strict web/API/admin TypeScript, web build, Prisma validation and geometry 5/5 passed. The public browser report `evidence/review-2026-12-02T00-51-58-750Z/results.json` passed 18/18, including data saver, reduced motion and failure fallbacks. Ten EN/AR responsive layouts had no overflow, page error or automated axe WCAG A/AA violation. `tests/phase6-seo.mjs` passed against the isolated published API with indexing disabled and enabled, including true translated project slugs, robots/sitemap, structured metadata, compression and security headers. Mobile performance conditions and baseline comparison are in `PERFORMANCE_REPORT.md`; final evidence is `evidence/performance-2026-12-02T00-51-11-025Z/results.json`. API 3/3, admin 11/11 and Phase 5 integration 11/11 remain the immediately preceding handoff evidence; the Phase 6 changes did not alter those interfaces. No physical device, screen reader, non-Chromium engine, Lighthouse score or field INP was tested.
+
+
 ## Phase 5 handoff recheck — 2 December 2026
 
 At clean `codex/phase-5` handoff `9907693`, the owner requested complete testing before local Phase 6 in a separate chat. A locale-switch failure with different EN/AR project slugs was corrected and added to the Phase 5 integration suite. The active public browser runner was updated to use published API content and the connected inquiry form. All final checks passed:
